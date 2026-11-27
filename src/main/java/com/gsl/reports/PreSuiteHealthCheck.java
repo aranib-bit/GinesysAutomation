@@ -187,6 +187,12 @@ public final class PreSuiteHealthCheck {
      * on a doomed run.
      */
     private static boolean checkViewport(ExtentReports extent) {
+        if (apiOnlyRun()) {
+            // -Dfw.type=API selects only the WebAPI tests: nothing in the run drives a browser, so a throwaway browser session would be pure waste.
+            extent.setSystemInfo("Health Check: Viewport", "SKIPPED - API-only run (-Dfw.type=API), no browser is used");
+            Log.info("[HealthCheck] Viewport: SKIPPED - API-only run (-Dfw.type=API), no browser is used");
+            return true;
+        }
         BrowserConfig browserCfg = ConfigFactory.getBrowserConfig();
         RunMode mode = browserCfg.runMode();
         Browser browser = com.gsl.config.BrowserResolver.current();
@@ -209,6 +215,16 @@ public final class PreSuiteHealthCheck {
             if (driver != null) {
                 try { driver.quit(); } catch (Exception ignored) {}
             }
+        }
+    }
+
+    /** True when the run is limited to API tests ({@code -Dfw.type=API} and nothing else). */
+    public static boolean apiOnlyRun() {
+        try {
+            return com.gsl.execution.config.TestExecutionConfigFactory.fromSystemProperties().types()
+                    .equals(java.util.Set.of(com.gsl.enums.TestType.API));
+        } catch (IllegalArgumentException invalidFwValue) {
+            return false;   // the interceptor reports invalid fw.* values; never let this probe break the health check
         }
     }
 

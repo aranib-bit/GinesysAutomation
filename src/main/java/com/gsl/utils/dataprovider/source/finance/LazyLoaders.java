@@ -21,8 +21,37 @@ public final class LazyLoaders {
         return TestDataSourceMode.from(ConfigFactory.getConfig().testDataSource()) == TestDataSourceMode.API;
     }
 
-    /** Runs {@code api} in API mode, {@code db} otherwise, inside a {@link DataLoadScope}. */
+    /**
+     * Runs {@code api} in API mode, {@code db} otherwise, inside a {@link DataLoadScope}. In API mode every API call of the load is also schema-validated
+     * ({@link com.gsl.api.validator.schema.SchemaValidationLog}); the findings get their own "Schema Validation (API data gathering)" step right after the load,
+     * and a blocking finding (validation.api.level) fails the test there. Not started when a test already collects (the AP API test does its own).
+     */
     public static <T> T route(Supplier<T> api, Supplier<T> db) {
-        return DataLoadScope.run(apiMode() ? api : db);
+        if (!apiMode()) {
+            return DataLoadScope.run(db);
+        }
+        boolean validate = com.gsl.validation.ValidationSwitches.run(com.gsl.validation.ValidationSwitches.Area.API)
+                && com.gsl.reports.ExtentManager.hasTest() && !com.gsl.api.validator.schema.SchemaValidationLog.isActive();
+        if (validate) com.gsl.api.validator.schema.SchemaValidationLog.begin();
+        try {
+            T loaded = DataLoadScope.run(api);
+            if (validate) reportGatheringValidation();
+            return loaded;
+        } finally {
+            if (validate) com.gsl.api.validator.schema.SchemaValidationLog.end();
+        }
+    }
+
+    private static void reportGatheringValidation() {
+        if (com.gsl.api.validator.schema.SchemaValidationLog.results().isEmpty()) return;
+        com.gsl.reports.StepExecutor.step("Schema Validation (API data gathering)", () -> {
+            java.util.Map<String, String> context = new java.util.LinkedHashMap<>();
+            context.put("Phase", "test data gathering through the API, before the UI steps");
+            com.gsl.reports.SchemaValidationReporter.render(context);
+            java.util.List<String> failures = com.gsl.api.validator.schema.SchemaValidationLog.blockingFailures();
+            if (!failures.isEmpty()) {
+                throw new AssertionError("Schema validation failed: " + String.join(" | ", failures));
+            }
+        });
     }
 }

@@ -417,24 +417,77 @@ public final class WaitUtils {
     private static boolean isGenuineMaskVisible(WebDriver driver) {
         if (driver == null) return false;
         try {
-            return (Boolean) ((JavascriptExecutor) driver).executeScript(
-                    "var m=document.querySelectorAll('.x-mask, .x-mask-msg');" +
-                    "for(var i=0;i<m.length;i++){" +
-                    "  var el=m[i];" +
-                    "  var r=el.getBoundingClientRect();" +
-                    "  if(r.width<=0||r.height<=0) continue;" +
-                    "  if(r.bottom<=0||r.right<=0||r.top>=window.innerHeight||r.left>=window.innerWidth) continue;" +
-                    "  var s=window.getComputedStyle(el);" +
-                    "  if(s.display==='none'||s.visibility==='hidden'||parseFloat(s.opacity)===0) continue;" +
-                    "  var cx=Math.min(Math.max((r.left+r.right)/2,0),window.innerWidth-1);" +
-                    "  var cy=Math.min(Math.max((r.top+r.bottom)/2,0),window.innerHeight-1);" +
-                    "  var top=document.elementFromPoint(cx,cy);" +
-                    "  if(top && (top===el || el.contains(top) || top.contains(el))) return true;" +
-                    "} return false;");
+            return Boolean.TRUE.equals(((JavascriptExecutor) driver).executeScript(
+                    MASK_SCAN_JS + "return findBlockingMask()!==null;"));
         } catch (Exception e) {
             return false;
         }
     }
+
+    /**
+     * Non-throwing description of the mask {@link #isGenuineMaskVisible} is reacting to
+     * (tag/class/id, parent class, message text) — logged when a mask wait gives up so the
+     * report names WHICH mask blocked instead of just "a mask". Returns {@code "none"} when
+     * nothing qualifies and {@code "unavailable"} on any evaluation error.
+     */
+    private static String describeBlockingMask(WebDriver driver) {
+        if (driver == null) return "unavailable";
+        try {
+            Object r = ((JavascriptExecutor) driver).executeScript(
+                    MASK_SCAN_JS +
+                    "var el=findBlockingMask(); if(el===null) return 'none';" +
+                    "var p=el.parentElement;" +
+                    "return el.tagName.toLowerCase()+'#'+el.id+'.'+el.className+" +
+                    "' | parent='+(p?p.className:'')+" +
+                    "' | text=\"'+(el.textContent||'').trim().substring(0,60)+'\"';");
+            return String.valueOf(r);
+        } catch (Exception e) {
+            return "unavailable";
+        }
+    }
+
+    /**
+     * JS shared by {@link #isGenuineMaskVisible} and {@link #describeBlockingMask}: defines
+     * {@code findBlockingMask()}, returning the first {@code .x-mask}/{@code .x-mask-msg} that is
+     * genuinely blocking (on-screen, visible, topmost) or {@code null}.
+     *
+     * <p>Third class of leftover mask it ignores, besides off-screen / opacity-faded /
+     * z-index-buried: the <b>disabled-component overlay</b>. ExtJS {@code maskOnDisable}
+     * containers (e.g. the Vendor TDS grids while "TDS Applicable" is unchecked) get a bare
+     * {@code .x-mask} child that is sized, on-screen and topmost for as long as the component is
+     * disabled — it dims the area, it is not a loader and will never "clear" by waiting. Skipped
+     * only when ALL hold, so a real loader can never be masked by it: the mask's host has
+     * {@code x-item-disabled}; the candidate is not a {@code loadmask-*} component; it contains no
+     * {@code .x-mask-loading}; and it carries no message text. A loader over the same host is a
+     * separate element and is still evaluated on its own; once the host is enabled the class is
+     * gone and nothing is skipped.
+     */
+    private static final String MASK_SCAN_JS =
+            "function isDisabledOverlay(el){" +
+            "  var mask=el.classList.contains('x-mask')?el:el.closest('.x-mask');" +
+            "  if(!mask||!mask.parentElement) return false;" +
+            "  if(!mask.parentElement.classList.contains('x-item-disabled')) return false;" +
+            "  if(mask.id&&mask.id.indexOf('loadmask-')===0) return false;" +
+            "  if(mask.classList.contains('x-mask-loading')||mask.querySelector('.x-mask-loading')) return false;" +
+            "  if((mask.textContent||'').trim()!=='') return false;" +
+            "  return true;" +
+            "}" +
+            "function findBlockingMask(){" +
+            "  var m=document.querySelectorAll('.x-mask, .x-mask-msg');" +
+            "  for(var i=0;i<m.length;i++){" +
+            "    var el=m[i];" +
+            "    var r=el.getBoundingClientRect();" +
+            "    if(r.width<=0||r.height<=0) continue;" +
+            "    if(r.bottom<=0||r.right<=0||r.top>=window.innerHeight||r.left>=window.innerWidth) continue;" +
+            "    var s=window.getComputedStyle(el);" +
+            "    if(s.display==='none'||s.visibility==='hidden'||parseFloat(s.opacity)===0) continue;" +
+            "    if(isDisabledOverlay(el)) continue;" +
+            "    var cx=Math.min(Math.max((r.left+r.right)/2,0),window.innerWidth-1);" +
+            "    var cy=Math.min(Math.max((r.top+r.bottom)/2,0),window.innerHeight-1);" +
+            "    var top=document.elementFromPoint(cx,cy);" +
+            "    if(top && (top===el || el.contains(top) || top.contains(el))) return el;" +
+            "  } return null;" +
+            "}";
 
     /**
      * Non-throwing query: is an ExtJS loading mask currently visible?
@@ -549,6 +602,8 @@ public final class WaitUtils {
                     actionLabel, poll, maxPolls, pollSeconds));
         }
 
+        ReportLogger.loaderWaitWarn("Loader wait [" + actionLabel + "]: blocking mask = "
+                + describeBlockingMask(getDriver()));
         logMaskWaitSummary(actionLabel, maxPolls, initialSeconds, pollSeconds,
                 initialSeconds + ((long) maxPolls * pollSeconds), false);
         return false;

@@ -43,7 +43,16 @@ public final class ExhaustedDocSchemeBackfill {
                                              long ownerSiteCode, DocSchemeMode mode) {
         String shortcode = domain.getMenuShortcode();
         if (mode != DocSchemeMode.EXHAUSTED) {
-            return DocSchemeResolver.resolve(jdbi, shortcode, siteCodes, ownerSiteCode, mode);
+            DocSchemeSelection selection = DocSchemeResolver.resolve(jdbi, shortcode, siteCodes, ownerSiteCode, mode);
+            if (mode == DocSchemeMode.AUTO) {
+                // one slot of the scheme's remaining numbers per concurrent test (UI and API alike); a nearly full scheme is not over-subscribed
+                try {
+                    com.gsl.api.integration.VoucherDocSchemeSupport.claimCapacity(selection.docName(), selection.docCode(), selection.getChosen().getRemaining());
+                } catch (IllegalStateException allClaimed) {
+                    throw new SkipException("Skipped due to lack of data: " + allClaimed.getMessage());
+                }
+            }
+            return selection;
         }
         try {
             return DocSchemeResolver.resolve(jdbi, shortcode, siteCodes, ownerSiteCode, mode);

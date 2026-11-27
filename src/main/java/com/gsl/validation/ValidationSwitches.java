@@ -26,13 +26,50 @@ public final class ValidationSwitches {
         return mode(area) != Mode.OFF;
     }
 
+    /**
+     * {@code validation.audit.enabled}: whether the dedicated audit-trail checks run (default yes). Audit checks that sit
+     * inside a combined DB snapshot comparison are not separable and keep following {@code validation.db.enabled}.
+     */
+    public static boolean auditEnabled() {
+        return flag(ConfigFactory.getConfig().validationAuditEnabled(), "validation.audit.enabled");
+    }
+
+    /**
+     * True for an audit-only run: {@code -Dfw.feature=AUDIT} and nothing else. Such a run keeps the audit checks and skips the
+     * UI validation and the non-audit API/DB checks, so the few AUDIT-tagged tests finish quickly.
+     */
+    public static boolean auditOnly() {
+        try {
+            return auditOnly(com.gsl.execution.config.TestExecutionConfigFactory.fromSystemProperties().features());
+        } catch (IllegalArgumentException invalidFwValue) {
+            return false;   // the interceptor reports invalid fw.* values; never let this probe break a validation call
+        }
+    }
+
+    /** Pure rule behind {@link #auditOnly()}, separated for unit testing. */
+    public static boolean auditOnly(java.util.Set<com.gsl.enums.AppFeature> requestedFeatures) {
+        return requestedFeatures.equals(java.util.Set.of(com.gsl.enums.AppFeature.AUDIT));
+    }
+
+    /** For a non-audit validation step: true (and a SKIP is reported) when this is an audit-only run — the step should return. */
+    public static boolean skipNonAudit() {
+        if (!auditOnly()) return false;
+        com.gsl.reports.ExtentLogger.skip("Skipped — audit-only run (-Dfw.feature=AUDIT): only the audit checks run");
+        return true;
+    }
+
+    /** {@code validation.api.level}: which failed API schema/contract checks fail the test (default {@link ApiValidationLevel#BLOCKING}, everything). */
+    public static ApiValidationLevel apiLevel() {
+        return ApiValidationLevel.parse(ConfigFactory.getConfig().validationApiLevel());
+    }
+
     public static Mode mode(Area area) {
         FrameworkConfig c = ConfigFactory.getConfig();
         ReportConfig r = ConfigFactory.getReportConfig();
         boolean run;
         boolean detail;
         switch (area) {
-            case UI -> { run = flag(c.validationUiEnabled(), "validation.ui.enabled"); detail = flag(r.validationUiDetail(), "report.validation.ui.enabled"); }
+            case UI -> { run = flag(c.validationUiEnabled(), "validation.ui.enabled") && !auditOnly(); detail = flag(r.validationUiDetail(), "report.validation.ui.enabled"); }
             case API -> { run = flag(c.validationApiEnabled(), "validation.api.enabled"); detail = flag(r.validationApiDetail(), "report.validation.api.enabled"); }
             default -> {
                 run = flag(c.validationDbEnabled(), "validation.db.enabled") && DbAvailability.isAvailable();

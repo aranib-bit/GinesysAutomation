@@ -52,6 +52,8 @@ public final class ApVoucherArBackfillStrategy implements BackfillStrategy {
     private final int ouCode;
     private final long empCode;
     private final boolean freshSubLedger;
+    /** How many different sub-ledgers the scenario needs documents on (Select Document with several sub-ledger rows); 1 = a single party is enough. */
+    private final int subLedgerGroups;
 
     /**
      * @param requiredClsCode the {@code admcls.clscode} the AP Voucher's sub-ledger must belong to
@@ -68,6 +70,15 @@ public final class ApVoucherArBackfillStrategy implements BackfillStrategy {
      *                       class, because documents added to an existing sub-ledger can never satisfy a claim while another scenario holds one of its documents
      */
     public ApVoucherArBackfillStrategy(long requiredClsCode, int ownerSiteCode, int ouCode, long empCode, boolean freshSubLedger) {
+        this(requiredClsCode, ownerSiteCode, ouCode, empCode, freshSubLedger, 1);
+    }
+
+    /**
+     * @param subLedgerGroups the number of different sub-ledgers the scenario needs documents on: the records are then split evenly over that many NEW
+     *                        parties of the class (a single party holding all of them would still leave the scenario short of sub-ledgers)
+     */
+    public ApVoucherArBackfillStrategy(long requiredClsCode, int ownerSiteCode, int ouCode, long empCode, boolean freshSubLedger, int subLedgerGroups) {
+        this.subLedgerGroups = Math.max(1, subLedgerGroups);
         this.requiredClsCode = requiredClsCode;
         this.ownerSiteCode = ownerSiteCode;
         this.ouCode = ouCode;
@@ -83,7 +94,10 @@ public final class ApVoucherArBackfillStrategy implements BackfillStrategy {
         Jdbi jdbi = dbAvailable ? DatabaseManager.getJdbi() : null;
         String workDate = LocalDate.now() + "T00:00:00";
 
-        if (requiredClsCode > 0 && !freshSubLedger) {
+        final boolean grouped = !freshSubLedger && requiredClsCode > 0 && subLedgerGroups > 1;
+        final int perGroup = grouped ? Math.max(1, (neededQuantity + subLedgerGroups - 1) / subLedgerGroups) : 1;
+        SubLedgerLookupResult[] groupSl = new SubLedgerLookupResult[1];
+        if (requiredClsCode > 0 && !freshSubLedger && !grouped) {
             StepExecutor.call("Ensure a party of class " + requiredClsCode + " exists", () -> {
                 PartyBackfill.ensurePartyOfClass(session, requiredClsCode, ownerSiteCode, ouCode, empCode, workDate);
                 return null;
@@ -95,7 +109,16 @@ public final class ApVoucherArBackfillStrategy implements BackfillStrategy {
             ExtentTest recordNode = StepExecutor.group("Record " + (idx + 1) + "/" + neededQuantity);
 
             SubLedgerLookupResult[] slHolder = new SubLedgerLookupResult[1];
-            if (freshSubLedger) {
+            if (grouped) {
+                StepExecutor.stepUnder(recordNode, idx % perGroup == 0
+                        ? "Create a new party of class " + requiredClsCode + " for sub-ledger " + (idx / perGroup + 1) + " of " + subLedgerGroups
+                        : "Reuse the party created for sub-ledger " + (idx / perGroup + 1), () -> {
+                    if (idx % perGroup == 0) {
+                        groupSl[0] = PartyBackfill.createFreshPartyOfClass(session, requiredClsCode, ownerSiteCode, ouCode, empCode, workDate);
+                    }
+                    slHolder[0] = groupSl[0];
+                });
+            } else if (freshSubLedger) {
                 StepExecutor.stepUnder(recordNode, "Create a new party of class " + requiredClsCode + " for this scenario", () ->
                         slHolder[0] = PartyBackfill.createFreshPartyOfClass(session, requiredClsCode, ownerSiteCode, ouCode, empCode, workDate));
             } else {

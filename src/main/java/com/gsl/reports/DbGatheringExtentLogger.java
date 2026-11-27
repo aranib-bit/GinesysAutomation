@@ -58,6 +58,56 @@ public final class DbGatheringExtentLogger {
         render(data.getDbGatheringLog());
     }
 
+    /**
+     * Procurement Vendor overload — renders the gathering node as a step-timeline child node.
+     * No-op when {@code data} is null, in Excel mode (dbGatheringLog is empty),
+     * or when no ExtentTest is active.
+     */
+    public static void log(com.gsl.testdata.dto.MergedProcurementVendorData data) {
+        if (data == null) return;
+        render(data.getDbGatheringLog());
+    }
+
+    /**
+     * Sales Customer overload — renders the gathering node as a step-timeline child node.
+     */
+    public static void log(com.gsl.testdata.dto.MergedSalesCustomerData data) {
+        if (data == null) return;
+        render(data.getDbGatheringLog());
+    }
+
+    /**
+     * Sub Ledger - Others overload — renders the gathering node as a step-timeline child node.
+     */
+    public static void log(com.gsl.testdata.dto.MergedSubLedgerOtherData data) {
+        if (data == null) return;
+        render(data.getDbGatheringLog());
+    }
+
+    /**
+     * Sub Ledger - Employees overload — renders the gathering node as a step-timeline child node.
+     */
+    public static void log(com.gsl.testdata.dto.MergedSubLedgerEmployeeData data) {
+        if (data == null) return;
+        render(data.getDbGatheringLog());
+    }
+
+    /**
+     * Sales Channel overload — renders the gathering node as a step-timeline child node.
+     */
+    public static void log(com.gsl.testdata.dto.MergedSalesChannelData data) {
+        if (data == null) return;
+        render(data.getDbGatheringLog());
+    }
+
+    /**
+     * Finance Ledger overload — renders the gathering node as a step-timeline child node.
+     */
+    public static void log(com.gsl.testdata.dto.MergedFinanceLedgerData data) {
+        if (data == null) return;
+        render(data.getDbGatheringLog());
+    }
+
     // ── Shared rendering ─────────────────────────────────────────────────────
 
     private static void render(List<String> lines) {

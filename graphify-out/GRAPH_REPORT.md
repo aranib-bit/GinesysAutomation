@@ -1,72 +1,72 @@
-# Graph Report - SeleniumFramework3.141_NEW  (2026-10-31)
+# Graph Report - SeleniumFramework3.141_NEW  (2026-11-03)
 
 ## Corpus Check
-- 1573 files · ~808,963 words
+- 1680 files · ~840,556 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 12820 nodes · 42005 edges · 533 communities (320 shown, 209 thin omitted)
-- Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 2427 edges (avg confidence: 0.81)
+- 13740 nodes · 44849 edges · 523 communities (306 shown, 212 thin omitted)
+- Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 2658 edges (avg confidence: 0.81)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `32ae0ad2`
+- Built from commit: `3e6421f1`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - VendorApiClient
 - lombok.Builder
-- .loginInternal
+- .toMap
 - .info
-- PendingArDocumentBackfillStrategy.java
-- VoucherSnapshot
-- StepExecutor.java
-- MergedFinanceArVoucherData
+- ItemApiScenarioType.java
+- com.gsl.testdata.Finance.Operations.Vouchers.GeneralVoucher.DocumentInformation
+- ApVoucherApprovalFacts
+- GeneralVoucherTag
 - WaitUtils
 - IVoucherGridColumnHeader
-- GoodsReceiveChallanAdd
+- DocumentMessageBox
 - ApiConfig
 - ExecutionContext
-- VoucherGridChrome
-- MergedFinanceGeneralVoucherData
-- .getExcelDataConfig
-- EditGeneralVoucher.java
-- .db
+- PartyContext
+- com.gsl.enums.CashBankType
+- lombok.Value
+- VoucherDomain.java
+- .classNameBoundaryLength
 - UiComponentValidator
-- com.gsl.enums.Finance.Operations.GeneralVoucher.GlLineType
+- com.gsl.testdata.dto.MergedFinanceGeneralVoucherData
 - Browser
 - TableRule
-- RuntimeExecutionProfile.java
+- ApVoucherScenarioType
 - .click
 - CoverageSheetWriter
-- .ensureLoggedIn
-- .randomReference
-- AccountClassLifecycle
-- NoDbApiSession
-- NetworkConfig
+- .stepUnder
+- MergedFinanceApVoucherData
+- DriverManager
+- ApprovalApiClient
+- NetworkTimingCapture.java
 - JavascriptExecutorUtils
 - lombok.Getter
 - DiagnosticSection
-- DbApVoucherDataSource.java
-- SnapshotValidationReporter.java
+- ApprovalAssignmentAndSessionUnitTest
+- GoodsReceiveChallanAdd
 - io.github.sskorol.data.Sheet
 - BaseFrontendSection
 - BulkDataProvisioner
-- AdminTopMenuComponent.java
+- TopModuleMenuComponent
 - com.gsl.pages.enums.Finance.Operations.Common.IVoucherListColumn
 - FinanceDomainReporter
+- Log.java
+- CoverageResult
 - ConfigFactory.java
-- FailureCategory
-- VoucherDomain
-- .onTestStart
-- ApVoucherExtentDescriptionLogger
-- ApiCheckRow
+- .warn
+- com.gsl.testdata.dto.MergedFinanceApVoucherData
+- SshLogFetcher
 - FinanceConfig
-- com.gsl.enums.CashBankType
-- io.github.sskorol.converters.IConverter
-- PaymentReferenceGenerator
-- SummaryReportBuilder
+- com.gsl.model.finance.AdmCls
+- ISubModule
+- PaymentReference
+- org.testng.ISuite
 - ApiClient
 - ApVoucherAdd
 - DiagnosticsConfig
@@ -74,101 +74,101 @@
 - NegativeStockMethodType
 - InventoryManagementType
 - .logMethod
-- ActualResultsHolder
-- ApiException.java
-- com.gsl.model.finance.AdmCls
+- .dataBackfill
+- ServiceInvoiceAdhocApiClient.java
+- PaymentInformationPopup
 - UiStyleBaseline
-- RunMode
+- VoucherDomain
 - BrowserConfig
 - UdfValueBuilder.buildUdfValues
 - RemoteLogConfig
-- AuditTrace
-- AdjustmentEntry
+- .displayString
+- ApprovalWorkflowExecutionUnitTest
 - ChequeNumberStrategy
-- ArVoucherTemplateLoader
+- MergedFinanceArVoucherData
 - NegativeValidation
 - Override
 - ValidationRule
-- PartyContext
-- com.gsl.enums.VoucherDomain
+- Completeness
+- ArVoucherAdd
 - DocSchemeSiteUpdateBodyTest
-- .selectApDocumentsAtomic
-- .infoLabeledTable
+- ApprovalRuleResolutionUnitTest
+- CategoryLevel
 - GeneralVoucherEditApiSourceUnitTest
-- ColumnDataType
+- ApprovalPolicyRetrievalUnitTest
 - AuditRow
-- XlsxBook
-- TdsMasterService
+- .bar
+- OSType
 - PickerUi
-- VoucherListPageBase
-- .diffAuditTable
+- GoodsReceiveChallanGeneral
+- ColumnRule
 - SshConnectionPool
-- TransferOutApiClient
+- ApiSessionBundle
 - VoucherFillUiRecorder
-- org.openqa.selenium.WebDriver
+- UiComponentSection
 - FrontendPerformanceSection
-- TableSnapshot
+- AuditComparator.java
 - RegularItemDetail
 - .classify
 - ValidityModeType
 - WaitConfig
-- org.jdbi.v3.core.Jdbi
-- .buildJson
-- .enforce
-- MaterialTypeType
+- AccountingPeriodResolver
+- PaymentSelectionType
+- ReportLogger.java
+- VoucherListFooterBase
 - RowUiPlan
 - GeneralVoucherExpenseIncomeDetail
-- .getExecutionConfig
-- TdsApplicableAmountFlow
-- OperationsMenuType
+- ConcurrentResultManager
+- .waitForExtJS
+- BrowserFingerprint
 - XlsxFill
-- GlLineType
+- MobileDriverData
 - MultiPriceActionType
 - RootCauseCategory
 - loginWithCredential
-- CoverageStats
-- ProductDefinitionSideMenuComponent
-- CombinedValidationError
+- LogFetchRequestValidator
+- ApprovalEligibilityUnitTest
+- CoverageWorkbookTest
 - LabelEnum
-- .getBrowserConfig
+- ExtentReport
 - JdbiSqlLogger
 - assembleServiceInvoiceAdhocData.ts
 - jquery.min.js
-- GeneralVoucherApiClient.java
-- PopupType
-- VoucherDomain.java
-- RemoteLogCollector
 - ChequeBookApiClient
-- GeneralVoucherTag
+- org.openqa.selenium.By
+- TdsMasterService
+- RemoteLogCollector
+- IVoucherGridAction
+- com.gsl.enums.GlAccountType
 - SetupMenuType
-- PricingManagementType
-- .stampInvocations
+- .edited
+- NetworkConfig
 - UserCredential
-- OperationsMenuType
-- BrowserFingerprint
-- StubApiServer
-- .waitForExtJS
+- TdsNameQuery
+- .validate
+- .respond
+- .sendKeys
 - LogFetchResponse
 - GeneralVoucherExtentDescriptionLogger
 - VoucherDocumentLabels
-- VoucherListFooterBase
-- TopModuleMenuComponent
+- .created
+- ApVoucherUiSpec
 - WaitAnalysisSection
 - testng-reports.js
 - UiValidationReporter
-- IVoucherGridAction
+- CoverageCatalog
 - .getExtentTest
 - EnvExcelPathConverter
 - LogCategory
 - TestExecutor
 - TargetOs
-- .state
-- TdsNameQuery
+- com.gsl.validation.ui.UiValidationFailure
+- org.jdbi.v3.sqlobject.statement.SqlQuery
 - ReservedDocumentKeyAware.getReservedDocumentKey
-- .getNetworkConfig
+- CdpNetworkCapture
 - VoucherType
 - UiElementType
-- ApVoucherEditPredicateFactory.java
+- AdjustmentMismatchPlan
 - ApVoucherTag
 - FrameworkConfig
 - HtmlCaptureSection
@@ -177,74 +177,74 @@
 - OperationsMenuType
 - .render
 - SnapshotValidationReporter
-- AccountGroupTreeNode.isLeafByTree
-- NetworkLogRecord
+- FailureCategory
+- ApiPattern
 - PageStylingSpec.java
 - ActualResultsLogger
 - ChangeClassification
 - AdmDocSchemeCandidate
 - Handover: Common UI validation (GV / AP / AR) + run stability
-- FoldableSectionRenderer
-- createGrcScaled.js
-- GeneralVoucherPaymentVariant
-- WmsBaseScreen
-- backfill/createChequeBook.js
+- SshLogFetcher.java
+- config.js
+- CashBankType
+- org.openqa.selenium.support.ui.WebDriverWait
+- endpoints.generated.js
 - ReportConfig
-- UiComponentSection
-- DataBaseConfig
-- GlAccountType
+- .mode
+- .error
+- NetworkTimingSection
 - WinRmLogFetcher
 - FieldStyleSpec
 - mvnw
 - apiGet
-- .build
-- PartyBulkDataFile.java
-- .warn
+- AppLogPathsConfig
+- VoucherSnapshot
+- DownloadUtils
 - BrowserLogRecord
 - xe
-- CoverageResult
-- com.gsl.testdata.Finance.Operations.Vouchers.Common.VoucherPaymentInfo
+- XlsxPivots.java
+- FinVchMain
 - ExecutionConfig
 - EventLogSection
 - PerformanceTimingSection
 - ThreadDumpSection
-- CoverageWorkbookTest
+- ChargeExtraTaxType
 - .getApiConfig
-- K6Result
+- K6Runner
 - ChequeEdgeCase
 - t
-- FinTagDao
-- DocumentMessageBox
+- .loadAll
+- .html
 - ActionTrailSection
-- ISubModule
+- ExpiryManagementType
 - VoucherReportData
-- ItemDetail
-- config.js
-- CommonVoucherListColumn
-- ColumnRule
+- data/business: files, readers, keys no reader mentions
+- verifyPerfUsers.js
+- ColumnDataType
+- DiffEngine.java
 - Javadoc pass progress
-- WMSSideMenuComponent
+- ServiceInvoiceAdhocApiScenarioType
 - DbQueryLogger
 - InventoryManagementSelectionOption
-- WMSMenuType
-- SlNameWithId model (external)
+- .service
+- org.testng.annotations.AfterClass
 - TestEnvironment
 - VoucherBulkProvisioner
 - BrowserLogMode
-- ActualResultsLogger.java
-- DetailLineEditTarget
-- VoucherSubLedgerInformationBase
-- .switchTo
+- DataLoadScope
+- EditShape
+- .getWaitConfig
+- HarFileGenerator
 - LogEntry
 - ft
-- GeneralVoucherEditVariant
+- MergedFinanceGeneralVoucherData
 - OrganizationMenuType
 - ExecutionType
 - w
 - OnAccountValues.java
-- endpoints.generated.js
+- MaterialTypeType
 - SuppressWarnings
-- SetupMenuType
+- GeneralVoucherApiAuditChecksUnitTest
 - PooledSession
 - CustomMetricsSection
 - VariantListPage
@@ -274,7 +274,7 @@
 - ServiceInvoiceAdhocListPage (stub)
 - ServiceInvoiceAgainstDocumentListPage (stub)
 - ServiceOrderListPage (stub)
-- PopupOutcome
+- TransferOutApiScenarioType.java
 - Config
 - DataProviderTransformer
 - createTransferOut.js (k6 flow)
@@ -292,85 +292,85 @@
 - OperationsSideMenuComponent
 - .fmtAmount
 - EnvResolver
-- CoverageCatalog
+- .authResultFor
 - Windows Grid readiness
 - FlakySummarySection
-- AddAccountClassFieldLabel
+- PricingManagementType
 - SqlLogger
-- GeneralVoucherAdd
-- org.openqa.selenium.By
-- .getDriver
-- .debug
-- VoucherSaveFlowSteps.java
+- .node
+- java.lang.annotation.Retention
+- PaymentReferenceGenerator
+- com.gsl.annotations.LogStep
+- org.testng.asserts.SoftAssert
 - com.gsl.api.model.generalvoucher.GeneralVoucherDocSchemeRef
-- GeneralVoucherScenarioType
-- .resolveDocumentAdjustmentCandidate
+- GvPaymentInformationPopup
+- LogFileNameDateFilter
 - UniqueNameGenerator.batchOrSerialCode
 - UniqueNameGenerator.itemName
 - Comment-Tag Convention (Better Comments)
 - PricingData.jittered
 - AccountGroupTreeNode.flatten
 - com.gsl.api.model.generalvoucher.GeneralVoucherOwnerSite
-- .ensureCreatedAndMenuTagged
+- GeneralVoucherApiStateChecksUnitTest
 - Region
-- FinanceVoucherLookupClient
-- PerformanceSummaryStats
-- .load
-- apiPost
+- RawPropertyReader
+- .elementDisappear
+- ServerUtilSection
+- useSharedAuth
 - BackfillStepLabel
 - InvGrpDao (deprecated stub)
 - HrEmpOuDao.findOuCodesByEcode
 - HrEmpOuDao.findSiteCodesByEcode
 - DbIdQueue.getNextId
 - DbQueryBuffer.flush
-- Product_DefintionMenuType
-- Completeness
+- Secrets
+- PartyBulkDataFile.java
 - ReferenceSiteAmountRegistry.releaseCurrentThread
 - ReferenceSiteAmountRegistry.tryReserve
 - ScreenshotMetadata.toAnnotation
 - ResultCollector
-- ReportLogger.java
-- MergedFinanceApVoucherData
-- .validateCommonHeaderFields
+- DbAvailabilityConfigTest.java
+- FinanceVoucherListPageHeader
+- .state
 - SetupMenuType
 - VoucherReleaseStatus.java
-- ApiSessionBundle
-- GeneralVoucherExecutionGroup
+- Counts
+- ComparisonStrategy
 - DocSchemeAdminApiClient
-- VoucherRevertOutcome
+- GeneralVoucherListPage
 - MergedReceiptData
 - UiValidationFailure
-- GridColumnKind.java
+- FakerUtils
 - ItemItemDetail
 - SerialItemDetail
 - DocPartialKind
-- WebApiSessionClient.java
+- MergedReceiptDataSupplier
 - FinanceVoucherAddEditPageHeader
-- PartyBulkProvisioner
-- CashBankParent
-- CoverageSheetWriter.java
+- com.github.javafaker.Faker
+- .fillCommonFields
+- Kind
 - UI validation: one common stage for every voucher
 - ItemSelectionType
 - ArVoucherExecutionGroup
 - VoucherEditDateVariant
 - CommonButton
-- com.gsl.utils.dataprovider.fixture.finance.ApVoucherScenarioType
-- ActualResultsHolder
+- RunMode
+- .getNetworkConfig
 - com.gsl.pages.Finance.Operations.Common.PaymentInfoCheckWarning
 - org.testng.annotations.Test
-- OSType
+- .captureOnce
 - ButtonText
 - AuditTableCheckResult
 - ColumnCheckResult
-- org.assertj.core.api.SoftAssertions
+- AuditFk
 - ARVoucherDocumentInformation
 - ItemDetail.java
 - com.gsl.driver.ExecutionContext
-- com.gsl.utils.dataprovider.fixture.LiveGvDbRefs
+- StampableInvocationData
 - .receiptsDataTest
 - ARVoucherFooter
 - RunMeta
-- .resolve
+- SubLedgerLookupResult
 - com.gsl.pages.enums.Finance.MainMenuType
 - GeneralVoucherApiClient
 - com.gsl.validation.db.finance.ApVoucherDbContext
@@ -378,51 +378,51 @@
 - com.gsl.pages.enums.Inventory.MainMenuType
 - com.gsl.pages.enums.Inventory.Product_Definition.Product_DefintionMenuType
 - PostSaveSpec
-- org.openqa.selenium.WebElement
+- ApprovalReporter.java
 - Status
 - VoucherExtentDescriptionLogger
 - com.gsl.pages.pagecomponent.Finance.Operations.GeneralVoucher.GeneralVoucherExpenseIncomeDetail
 - CommonVoucherListColumn
 - IndianIdentifiers
-- flows/importEcommerceBilling.js
+- checkEnvelope
 - .fillToCap
-- .assertKnownChequeIssued
-- ActiveGroupFilters
+- GridColumnMenuItem
+- .render
 - SuppressWarnings
-- .currentToken
+- PaymentPanelField.java
 - .tryReserve
-- DriverCapabilitiesSection
+- GeneralVoucherPaymentVariant
 - com.gsl.validation.snapshot.audit.AuditFieldCheckResult
 - ApVoucherDbContext
 - com.gsl.validation.snapshot.ExpectedChangeSet
-- AppiumProvider.java
+- GridColumnKind.java
 - flows/bulkPost.js
-- org.jdbi.v3.sqlobject.statement.SqlQuery
-- com.gsl.validation.ui.UiValidationFailure
+- .close
+- FormSection
 - DiffResult
 - HomePage
-- SubLedgerLookupResult
+- GeneralVoucherApiClient.java
 - createSsoUsers.js
 - java.util.concurrent.TimeoutException
-- VendorCreateBodyUnitTest.java
+- AdmCls
 - org.openqa.selenium.devtools.v150.network.model.Cookie
 - org.openqa.selenium.devtools.v150.network.model.Headers
 - org.openqa.selenium.devtools.v150.network.Network
 - DbIdQueue.register
 - DbQueryBuffer.add
 - DbQueryBuffer.isActive
-- com.gsl.testdata.dto.MergedFinanceArVoucherData
+- Config.LoadPolicy
 - AdmClsQuery.countDistinctSlCodesByClsCode (external)
 - AdmClsQuery.findSlNamesWithPendingARByClsCode (external)
-- JsErrorCategory
+- Config.Sources
 - PaymentInfoLabel
-- FinAccClassDbValidator.java
+- StepTimelineSection
 - Override
-- OracleDialect
+- org.jdbi.v3.core.Jdbi
 - Deprecated
-- PoolAttributionStats
-- .parseSheet
-- DocumentAdjustmentBulk
+- .loadFreshForScenarioInternal
+- DataFormatter
+- K6Result
 - AllowPriceChangeType
 - AutoQtyPopupType
 - SubLedgerInformation
@@ -430,81 +430,56 @@
 - Builder
 - Builder
 - ValidationFailure
-- ChargeExtraTaxType
-- SetupSideMenuComponent
-- ExpiryManagementType
-- .validate
+- CombinedValidationError
+- DefaultValue
+- Key
+- PendingSlDocument
 - PaymentInfoDateScenario.java
-- .pick
-- SshLogFetcher
-- LogFetchRequestValidator
-- testLoginLogout.js
+- createGrcScaled.js
+- ApiAuthStrategy
+- .getExcelDataConfig
+- AuthResult
 - com.gsl.pages.pagecomponent.Finance.Operations.GeneralVoucher.GeneralVoucherMainGrid
-- VendorSpec
-- .infoTable
+- NetworkLogRecord
+- .logSelectDocsTable
 - com.gsl.diagnostics.RootCauseInputs
-- .next
-- Log.java
-- PartyDataUnitTest
-- Site
+- Inputs
+- DatabaseManager.java
+- ScanItem
 - FunctionalInterface
-- VoucherEditFlowSteps
-- com.gsl.utils.dataprovider.fixture.finance.SelectDocumentVariant
 - PerformanceRuns
-- ARVoucherListColumn
+- .saveScreenshotWithMetadata
 - com.gsl.testdata.dto.VoucherReportData
 - Jenkins profiles — mandatory & regression (AR / AP / GV)
-- .getJdbi
-- ChequeInstrumentResolver
-- ApVoucherEditScenarioType
-- com.gsl.database.SelectorRequest
-- UiKnownIssue
-- FinanceApiPattern
-- com.gsl.enums.AdjustmentType
-- LogisticsMenuType.java
+- ExcelEnumValidator
+- UiKnownIssues
+- serviceInvoiceAdhoc.js
 - PlatformType
 - VoucherType
 - ArVoucherLiveDbRefs
 - GeneralVoucherPaymentVariant
 - SiteAllocation
-- MainMenuType
 - GeneralVoucherIncomeExpenseRowView
-- .logSubLedgersTable
-- VoucherDbContextBuilder
-- .renderStepSummary
-- RemoteModeType
-- LogFileNameDateFilter
-- PartyDataConfig
-- RawPropertyReader
-- PaymentMode
-- DataLoadScope
+- AdjustmentType
+- ActivePopupSection
+- FooterMode
+- Align
 - GeneralVoucherDocumentInformation
-- FinanceSaveHeaderType.java
-- AccountGroupContextMenu
-- AuditFk
-- SessionDownloadDirectory
-- SubLedgerNotFoundException
-- SubLedgerGridButtonLabel
-- .render
-- HeaderFieldScope
-- RefSiteMode
+- DocumentContext
+- CaptureMode
+- PartyDataUnitTest
+- FoldableSectionRenderer
+- DbStateSection
 - performance/
-- Decision
 - ApVoucherTagState
-- GridRelation
-- DocSchemeDefaults.java
-- ServiceInvoiceDefaults.java
-- AppiumProvider
-- CoverageRow.java
+- NetworkCapture
+- DeltaRecoveryRunner.java
+- ApVoucherDetailLineEditTarget
 - ApVoucherEditScenarioType
-- AuthResult
 - CapturedTag
 - ChequeResolution
-- com.gsl.api.client.SubLedgerOthersApiClient
-- com.gsl.api.core.ApiClient
-- com.gsl.api.core.ApiSessionBundle
+- .getDriver
 - com.gsl.api.model.apvoucher.ApVoucherRevertResponse
-- com.gsl.api.model.arvoucher.ArVoucherCreateRequest
 - com.gsl.api.model.arvoucher.CashBankLedgerLookupResult
 - com.gsl.api.model.arvoucher.DocNumberSchemeEntry
 - com.gsl.api.model.arvoucher.ReferenceSiteLookupResult
@@ -512,28 +487,24 @@
 - com.gsl.api.model.generalvoucher.GeneralVoucherActionRequest
 - com.gsl.api.model.generalvoucher.GeneralVoucherActionResponse
 - com.gsl.api.model.generalvoucher.GeneralVoucherCreateRequest
-- com.gsl.api.model.generalvoucher.GeneralVoucherRootView
 - com.gsl.flow.Finance.Operations.Common.VoucherSaveCtx
 - com.gsl.pages.enums.Finance.Operations.APVoucher.APVoucherRevertOutcome
 - com.gsl.pages.enums.Finance.Operations.GeneralVoucher.GeneralVoucherRevertOutcome
 - com.gsl.pages.Finance.Operations.ApVoucherAdd
 - com.gsl.testdata.Finance.Operations.Vouchers.ARVoucher.ReferenceSitewiseFIFOsetoff
 - com.gsl.testdata.Finance.Operations.Vouchers.ARVoucher.SubLedgerInformation
-- com.gsl.utils.dataprovider.fixture.finance.ArVoucherScenarioType
 - com.gsl.utils.dataprovider.MergedFinApVoucherDataSupplier
 - com.gsl.utils.dataprovider.MergedFinArVoucherDataSupplier
-- Config.LoadPolicy
-- Config.Sources
-- DbGeneralVoucherDataSource
-- DefaultValue
+- .resetAccumulator
+- ApiSessionBundle
+- AuthWireTest
 - GeneralVoucherMainGrid
 - GridRelation
 - HeaderFieldScope
-- Key
+- ApiSessionBundle
 - Override
 - Site
-- ApiSessionBundle
-- ApiSessionBundle
+- CommonVoucherListColumn
 - APVoucherDocumentInformation
 - APVoucherFooter
 - VoucherPaymentInfo
@@ -544,30 +515,48 @@
 - ScenarioType
 - ScenarioType
 - TdsAndNetPayable
+- SelectDocumentPopup
+- DocumentPopup
+- Inputs
+- Sheet
+- TdsResolution
+- BooleanSupplier
+- Result
+- ApVoucherDbContext
+- .info
+- DocumentMessageBox
+- ApVoucherApiClient
+- .call
+- DbApVoucherDataSource
+- RemoteModeType
+- ApproverSession
+- GeneralVoucherExecutionGroup
+- DocSchemeDefaults.java
+- DbGeneralVoucherDataSource
 
 ## God Nodes (most connected - your core abstractions)
-1. `ConfigFactory` - 169 edges
-2. `MergedFinanceApVoucherData` - 169 edges
-3. `MergedFinanceGeneralVoucherData` - 150 edges
-4. `ReportLogger` - 143 edges
-5. `JavascriptExecutorUtils` - 119 edges
-6. `SeleniumUtils` - 99 edges
-7. `MergedFinanceArVoucherData` - 94 edges
-8. `GeneralVoucherApiClient` - 87 edges
-9. `ApiConfig` - 87 edges
-10. `SubLedgerLookupResult` - 84 edges
+1. `MergedFinanceApVoucherData` - 158 edges
+2. `ConfigFactory` - 153 edges
+3. `MergedFinanceGeneralVoucherData` - 138 edges
+4. `ReportLogger` - 136 edges
+5. `JavascriptExecutorUtils` - 117 edges
+6. `SeleniumUtils` - 100 edges
+7. `ApiConfig` - 93 edges
+8. `MergedFinanceArVoucherData` - 84 edges
+9. `GeneralVoucherExpenseIncomeDetail` - 79 edges
+10. `Log` - 75 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Deferred Logout` --references--> `ApVoucherPredicateFactory`  [EXTRACTED]
-  docs/Login-Once-Per-Module-Design.md → src/main/java/com/gsl/utils/dataprovider/fixture/finance/ApVoucherPredicateFactory.java
 - `ThreadLocal Isolation` --references--> `DriverManager`  [EXTRACTED]
   docs/Login-Once-Per-Module-Design.md → src/main/java/com/gsl/driver/DriverManager.java
-- `Utility Layering Convention` --references--> `ApiClient`  [EXTRACTED]
-  docs/conventions/utility-layering.md → src/main/java/com/gsl/api/core/ApiClient.java
-- `Deferred Logout` --references--> `ArVoucherPredicateFactory`  [EXTRACTED]
-  docs/Login-Once-Per-Module-Design.md → src/main/java/com/gsl/utils/dataprovider/fixture/finance/ArVoucherPredicateFactory.java
-- `Utility Layering Convention` --references--> `TestDataSource`  [EXTRACTED]
-  docs/conventions/utility-layering.md → src/main/java/com/gsl/utils/dataprovider/source/TestDataSource.java
+- `Deferred Logout` --references--> `ApVoucherPredicateFactory`  [EXTRACTED]
+  docs/Login-Once-Per-Module-Design.md → src/main/java/com/gsl/utils/dataprovider/fixture/finance/ApVoucherPredicateFactory.java
+- `Graduated Recovery Levels` --references--> `RecoveryManager`  [EXTRACTED]
+  docs/Login-Once-Per-Module-Design.md → src/main/java/com/gsl/driver/RecoveryManager.java
+- `OptionalColumnMerger Case Study` --rationale_for--> `OptionalColumnMerger`  [EXTRACTED]
+  docs/conventions/utility-layering.md → src/main/java/com/gsl/utils/io/OptionalColumnMerger.java
+- `Utility Layering Convention` --references--> `XlsxWriter`  [EXTRACTED]
+  docs/conventions/utility-layering.md → src/main/java/com/gsl/utils/io/XlsxWriter.java
 
 ## Import Cycles
 - None detected.
@@ -712,259 +701,259 @@
 - **Voucher before/after DB snapshot + audit-trail validation engine** — src_test_java_com_tests_finance_operations_vouchers_deletearvoucher, src_test_java_com_tests_finance_operations_vouchers_editarvoucher, src_test_java_com_tests_finance_operations_vouchers_editgeneralvoucher, src_test_java_com_tests_finance_operations_vouchers_revertgeneralvoucher [INFERRED 0.85]
 - **Runtime Execution Profile Build-Hold-Render Pipeline** — src_main_java_com_gsl_reports_runtimeprofilebuilder, src_main_java_com_gsl_reports_runtimeprofileholder, src_main_java_com_gsl_reports_reportconfigrenderer, src_main_java_com_gsl_reports_profile_runtimeexecutionprofile [INFERRED 0.95]
 
-## Communities (533 total, 209 thin omitted)
+## Communities (523 total, 212 thin omitted)
 
 ### Community 0 - "VendorApiClient"
-Cohesion: 0.09
-Nodes (13): com.gsl.enums.Finance.Operations.APVoucher.TdsNatureMode, ExtinctPartyFilter, EnvCodes, SuppressWarnings, OuRef, TdsNature, TdsNatureRef, Vendor (+5 more)
+Cohesion: 0.06
+Nodes (27): com.gsl.api.core.ApiSessionBundle, com.gsl.api.model.common.SubLedgerLookupResult, com.gsl.enums.Finance.Operations.APVoucher.TdsNatureMode, com.gsl.utils.dataprovider.fixture.finance.ApVoucherFixtureOptions, Owner, SlNameWithId, ExtinctPartyFilter, EnvCodes (+19 more)
 
 ### Community 1 - "lombok.Builder"
-Cohesion: 0.05
-Nodes (113): com.fasterxml.jackson.annotation.JsonIgnoreProperties, Site Applicable inferred from non-empty ledgerSiteInfo (no boolean flag), POST /EmployeeMaster/CreateFinanceSubLedgerOther endpoint, POST /Ledger/Create endpoint, lombok.AllArgsConstructor, lombok.Builder, lombok.Data, lombok.NoArgsConstructor (+105 more)
+Cohesion: 0.04
+Nodes (132): com.fasterxml.jackson.annotation.JsonIgnoreProperties, DB re-check (FinAccGrpDao.countChildren) as authoritative leaf test over in-memory tree shape, Site Applicable inferred from non-empty ledgerSiteInfo (no boolean flag), POST /EmployeeMaster/CreateFinanceSubLedgerOther endpoint, POST /Ledger/Create endpoint, lombok.AllArgsConstructor, lombok.Builder, lombok.Data (+124 more)
 
-### Community 2 - ".loginInternal"
-Cohesion: 0.09
-Nodes (5): WebApiSessionClient, AuthDefaults, LoginError, AuthWireTest, WebApiLoginResult
+### Community 2 - ".toMap"
+Cohesion: 0.18
+Nodes (3): SuppressWarnings, WebApiLoginResult, WebApiSessionClient
 
 ### Community 3 - ".info"
-Cohesion: 0.10
-Nodes (21): com.gsl.annotations.FrameworkAnnotation, com.gsl.annotations.TestCaseId, com.gsl.testdata.dto.MergedFinanceGeneralVoucherData, com.gsl.testdata.UserCredential, com.gsl.utils.dataprovider.MergedFinGeneralVoucherDataSupplier, PostSaveSpec, VoucherSaveCtx, VoucherSaveFlowSteps (+13 more)
+Cohesion: 0.04
+Nodes (45): com.gsl.annotations.FrameworkAnnotation, com.gsl.annotations.TestCaseId, com.gsl.testdata.Finance.Operations.Vouchers.Common.CapturedTag, com.gsl.testdata.UserCredential, com.gsl.utils.dataprovider.MergedFinGeneralVoucherDataSupplier, ConcurrentLinkedQueue, Fragment, Override (+37 more)
 
-### Community 4 - "PendingArDocumentBackfillStrategy.java"
+### Community 4 - "ItemApiScenarioType.java"
 Cohesion: 0.05
-Nodes (19): com.gsl.api.model.common.PricingData, k6 timestamp+thread+iteration isolation scheme, DataSetupException, UniqueNameGenerator, UniqueNameGenerator, getKind(), DcDataSetup, GrcDataSetup (+11 more)
+Nodes (31): com.gsl.api.model.common.PricingData, com.gsl.api.model.item.ItemCreateRequest, com.gsl.api.model.item.ItemCreateResponse, com.gsl.api.model.item.ItemLookupData, com.gsl.enums.ItemManagementMode, com.tests.MultiContextTest, k6 timestamp+thread+iteration isolation scheme, ItemApiClient (+23 more)
 
-### Community 5 - "VoucherSnapshot"
-Cohesion: 0.12
-Nodes (9): AmountPair, Builder, RowExpectation, ScopedRule, APVoucherRevertChangeSets, GeneralVoucherCreateChangeSets, GeneralVoucherRevertChangeSets, VoucherEditChangeSets (+1 more)
-
-### Community 6 - "StepExecutor.java"
+### Community 6 - "ApVoucherApprovalFacts"
 Cohesion: 0.03
-Nodes (63): ArVoucherFixtureContext, com.gsl.utils.Selenium.ScreenshotMetadata, org.testng.asserts.SoftAssert, ArVoucherApiFixtureFactory, ArVoucherApiScenarioType, CREATE_AR_VOUCHER_NEGATIVE_MISSING_MANDATORY_FIELDS, CREATE_AR_VOUCHER_POSITIVE, FETCH_CASH_BANK_LEDGERS_NEGATIVE_INVALID_SITE (+55 more)
+Nodes (62): ApprovalConditionEvaluator, ApprovalEvaluationException, Kind, BAD_VALUE, BASIS_MISMATCH, MISSING_FACT, UNKNOWN_VARIABLE, UNSUPPORTED_OPERATOR (+54 more)
 
-### Community 7 - "MergedFinanceArVoucherData"
-Cohesion: 0.05
-Nodes (35): com.gsl.pages.Finance.Operations.ArVoucherAdd, com.gsl.utils.dataprovider.fixture.finance.ArVoucherExecutionGroup, com.gsl.utils.dataprovider.fixture.finance.ArVoucherFixtureOptions, Deferred Logout, HrEmpOuDao, DocumentInformation, GridRelation, Override (+27 more)
+### Community 7 - "GeneralVoucherTag"
+Cohesion: 0.07
+Nodes (25): GeneralVoucherCombinationFilter, GeneralVoucherExecutionGroup, GeneralVoucherTag, ASSET, CREDIT_SIDE, DEBIT_SIDE, EXPENSE, INCOME (+17 more)
 
 ### Community 8 - "WaitUtils"
-Cohesion: 0.06
-Nodes (13): FinanceConfig, FluentWait, ConfigCache, SuppressWarnings, Override, TdsPayableClearConfirmHandler, Actions, By (+5 more)
+Cohesion: 0.08
+Nodes (13): com.gsl.utils.ElementMeta, FluentWait, PaymentInfoCheckWarning, AP_VOUCHER, AR_VOUCHER, GV_VOUCHER, NegativeValidationSteps, ExtJsQuickTipUtils (+5 more)
 
 ### Community 9 - "IVoucherGridColumnHeader"
 Cohesion: 0.05
-Nodes (45): com.gsl.pages.enums.Finance.Operations.Common.GridColumnKind, APVoucherGridColumnHeader, AMOUNT_DR, DEDUCT_TDS, GENERAL_LEDGER, LEDGER_NARRATION, SUB_LEDGER, columnIdXPath() (+37 more)
+Nodes (46): com.gsl.pages.enums.Finance.Operations.Common.GridColumnKind, APVoucherGridColumnHeader, AMOUNT_DR, DEDUCT_TDS, GENERAL_LEDGER, LEDGER_NARRATION, SUB_LEDGER, columnIdXPath() (+38 more)
 
-### Community 10 - "GoodsReceiveChallanAdd"
-Cohesion: 0.06
-Nodes (14): GoodsReceiveChallanFooter, GoodsReceiveChallanGeneral, GoodsReceiveChallanItemDetails, BatchDetailsPopup, CopyChallanPage, CopyChallanPage, ScanItemPage, SelectItemPage (+6 more)
+### Community 10 - "DocumentMessageBox"
+Cohesion: 0.04
+Nodes (41): AccountClassListPage, com.gsl.pages.Finance.Setup.AccountClassListPage, com.gsl.pages.Inventory.Product_Definition.ItemListPage, com.gsl.pages.Procurement.Operations.ReceiptsListPage, ItemListPage, ReceiptsListPage, TdsAutoReleaseBusinessLogic, TdsAutoReleaseAction (+33 more)
 
 ### Community 11 - "ApiConfig"
-Cohesion: 0.07
-Nodes (7): PlatformType, Override, ApiConfig, Config.LoadPolicy, Config.Sources, DefaultValue, Key
+Cohesion: 0.06
+Nodes (7): PlatformType, ApiConfig, Config.LoadPolicy, Config.Sources, DefaultValue, Key, Override
 
 ### Community 12 - "ExecutionContext"
-Cohesion: 0.05
-Nodes (15): Bounded Lease Gridlock (Risk 2), Graduated Recovery Levels, Session Lease, ThreadLocal Isolation, SetupMenuType, Checkpoint, LOGIN, MODULE (+7 more)
+Cohesion: 0.04
+Nodes (23): Bounded Lease Gridlock (Risk 2), Failure Classification, Graduated Recovery Levels, Session Lease, ThreadLocal Isolation, Checkpoint, LOGIN, MODULE (+15 more)
 
-### Community 14 - "MergedFinanceGeneralVoucherData"
-Cohesion: 0.05
-Nodes (22): com.gsl.pages.Finance.Operations.GeneralVoucherAdd, com.gsl.reports.GeneralVoucherIncomeExpenseRowView, ExpenseIncomeDetail, GeneralVoucherDocumentInformation, GeneralVoucherOperationMode, ReservedDocumentKeyAware, GeneralVoucherDescriptionBuilder, PaymentInfoDiff (+14 more)
+### Community 13 - "PartyContext"
+Cohesion: 0.04
+Nodes (42): java.util.function.BooleanSupplier, EnvCodes, PartyBulkDataFile, PartyBulkProvisioner, Result, Customer, CustomerApiClient, CustomerSpec (+34 more)
 
-### Community 15 - ".getExcelDataConfig"
-Cohesion: 0.10
-Nodes (17): ExcelDataConfig, io.github.sskorol.core.DataProviderTransformer, io.github.sskorol.core.DataSupplier, java.lang.reflect.Constructor, java.lang.reflect.Method, one.util.streamex.StreamEx, org.testng.annotations.ITestAnnotation, org.testng.IMethodInterceptor (+9 more)
-
-### Community 16 - "EditGeneralVoucher.java"
-Cohesion: 0.10
-Nodes (33): com.gsl.annotations.ApiFlow, com.gsl.model.finance.FinVchDet, com.gsl.pages.Finance.Operations.GeneralVoucherListPage, com.gsl.pages.HomePage, com.gsl.reports.ActualResultsHolder, com.gsl.testdata.Finance.Operations.Vouchers.APVoucher.ApVoucherDetailLineEditTarget, com.gsl.utils.dataprovider.fixture.finance.GeneralVoucherPaymentVariant, com.gsl.validation.snapshot.DocumentContext (+25 more)
-
-### Community 17 - ".db"
+### Community 14 - "com.gsl.enums.CashBankType"
 Cohesion: 0.09
-Nodes (14): APVoucherDbValidator, ApVoucherDbContext, ARVoucherDbValidator, VoucherDbContext, FinPostValidator, VoucherDbContext, FinTagApValidator, ApVoucherDbContext (+6 more)
+Nodes (17): com.gsl.enums.CashBankType, com.gsl.enums.Finance.Operations.APVoucher.TdsApplicableAmountBehaviour, com.gsl.model.finance.PendingSlDocument, com.gsl.model.finance.SlNameWithId, com.gsl.model.finance.TdsResolution, com.gsl.testdata.Finance.Operations.Vouchers.APVoucher.TdsAndNetPayable, ReferenceSitewiseFIFOsetoff, SelectorRequest (+9 more)
+
+### Community 15 - "lombok.Value"
+Cohesion: 0.05
+Nodes (40): ExecutionSet, lombok.Value, ApprovalRuleResolver, ApprovalEntity, ApprovalRequest, ApprovalRule, ApprovalStatus, APPROVED (+32 more)
+
+### Community 16 - "VoucherDomain.java"
+Cohesion: 0.04
+Nodes (77): ApiPattern, com.gsl.annotations.ApiFlow, com.gsl.database.dao.finance.FinGlDao, com.gsl.model.finance.FinVchDet, com.gsl.pages.enums.Finance.Operations.Common.CommonVoucherGridColumnHeader, com.gsl.pages.enums.Finance.Operations.Common.CommonVoucherListColumn, com.gsl.pages.Finance.Operations.GeneralVoucherListPage, com.gsl.pages.HomePage (+69 more)
+
+### Community 17 - ".classNameBoundaryLength"
+Cohesion: 0.18
+Nodes (4): FinAccClassDao, TestDataUniqueifier, FinAccClassDbValidator, AccountClassDbContext
 
 ### Community 18 - "UiComponentValidator"
 Cohesion: 0.11
-Nodes (7): com.gsl.utils.ui.FieldStyleSpec, UiValidationFailure, FieldSnapshot, Pattern, UiValidationFailure, UiValidationLevel, UiComponentValidator
+Nodes (5): com.gsl.utils.ui.FieldStyleSpec, Pattern, UiValidationFailure, UiValidationLevel, UiComponentValidator
 
-### Community 19 - "com.gsl.enums.Finance.Operations.GeneralVoucher.GlLineType"
-Cohesion: 0.20
-Nodes (5): com.gsl.enums.Finance.Operations.GeneralVoucher.GlLineType, GeneralVoucherPaymentVariant, GeneralVoucherFixtureOptions, ApiGeneralVoucherDataSource, GlAccountType
+### Community 19 - "com.gsl.testdata.dto.MergedFinanceGeneralVoucherData"
+Cohesion: 0.05
+Nodes (33): com.gsl.pages.Finance.Operations.GeneralVoucherAdd, com.gsl.testdata.dto.MergedFinanceGeneralVoucherData, com.gsl.utils.dataprovider.fixture.LiveGvDbRefs, GeneralVoucherDocumentInformation, SiteAllocation, ChequeBankMatch, DIFFERENT_BANK, SAME_BANK (+25 more)
 
 ### Community 20 - "Browser"
 Cohesion: 0.04
-Nodes (37): ChromeOptions, com.gsl.enums.Browser, EdgeOptions, ExecutionProvider, FirefoxOptions, org.openqa.selenium.chrome.ChromeOptions, org.openqa.selenium.edge.EdgeOptions, org.openqa.selenium.firefox.FirefoxOptions (+29 more)
+Nodes (41): ChromeOptions, com.gsl.driver.MobileDriverData, com.gsl.enums.Browser, com.gsl.enums.PlatformType, EdgeOptions, ExecutionProvider, FirefoxOptions, org.openqa.selenium.chrome.ChromeOptions (+33 more)
 
 ### Community 21 - "TableRule"
-Cohesion: 0.12
-Nodes (7): RowMatchStrategy, AuditChangeReconstructor, AuditChange, AuditOperation, VoucherPersistenceMapFactory, TableRule, VoucherPersistenceMap
+Cohesion: 0.11
+Nodes (9): RowMatchStrategy, AuditChangeReconstructor, AuditChange, AuditOperation, Aud2AuditStateResolver, VoucherPersistenceMapFactory, TableRule, TableSnapshot (+1 more)
 
-### Community 22 - "RuntimeExecutionProfile.java"
-Cohesion: 0.12
-Nodes (11): BrowserConfig, DatabaseConfig, DiagnosticsConfig, ExecutionConfig, NetworkConfig, PerformanceConfig, RemoteLogConfig, RemoteServerConfig (+3 more)
+### Community 22 - "ApVoucherScenarioType"
+Cohesion: 0.04
+Nodes (48): com.gsl.utils.dataprovider.fixture.finance.SelectDocumentVariant, FinanceConfig, ApVoucherFixtureFactory, ApVoucherLiveDbRefs, ArVoucherFixtureFactory, ApVoucherScenarioType, ADVANCE_MULTI_SL_WITH_PAYMENT, ADVANCE_NO_TDS (+40 more)
 
 ### Community 23 - ".click"
-Cohesion: 0.04
-Nodes (21): AccountClassListPage, com.gsl.enums.LogCategory, com.gsl.pages.Finance.Setup.AccountClassListPage, com.gsl.pages.Inventory.Product_Definition.ItemListPage, com.gsl.pages.Procurement.Operations.ReceiptsListPage, ItemListPage, ReceiptsListPage, AccountClassListPage (+13 more)
+Cohesion: 0.06
+Nodes (14): AccountClassListPage, Override, Loc, AccountGroupListPage, AddAccountClassPage, GroupListPage, OperationsSideMenuComponent, OperationsHomePage (+6 more)
 
 ### Community 24 - "CoverageSheetWriter"
-Cohesion: 0.16
-Nodes (4): org.apache.poi.xssf.usermodel.XSSFSheet, CoverageSheetWriter, CellRangeAddress, TableOptions
+Cohesion: 0.09
+Nodes (13): org.apache.poi.ss.usermodel.Cell, org.apache.poi.xssf.usermodel.XSSFCellStyle, org.apache.poi.xssf.usermodel.XSSFColor, org.apache.poi.xssf.usermodel.XSSFFont, org.apache.poi.xssf.usermodel.XSSFSheet, CoverageSheetWriter, CellRangeAddress, TableOptions (+5 more)
 
-### Community 25 - ".ensureLoggedIn"
-Cohesion: 0.12
-Nodes (5): DataFormatter, SessionLogger, ExportedExcelReader, TestDataUniqueifier, AccountClassLifecycle
-
-### Community 26 - ".randomReference"
-Cohesion: 0.14
-Nodes (14): com.gsl.testdata.Finance.Operations.Vouchers.APVoucher.PaymentInformation, com.gsl.testdata.Finance.Operations.Vouchers.APVoucher.SelectDocument, com.gsl.testdata.Finance.Operations.Vouchers.APVoucher.TdsAndNetPayable, com.gsl.utils.dataprovider.fixture.ApVoucherLiveDbRefs, SubLedgerInformation, ApVoucherTemplateLoader, DocumentInformation, MasterTestData (+6 more)
-
-### Community 27 - "AccountClassLifecycle"
-Cohesion: 0.05
-Nodes (58): Direct Logout Bypass (Risk 1), Login Once Per Module Architecture, Navigation Caching, Session Reuse, HomePage, FrameworkAnnotation, InvocationEnabled, Retention (+50 more)
-
-### Community 28 - "NoDbApiSession"
-Cohesion: 0.18
-Nodes (3): AuditApiReader, Before, NoDbApiSession
-
-### Community 29 - "NetworkConfig"
+### Community 25 - ".stepUnder"
 Cohesion: 0.08
-Nodes (19): org.openqa.selenium.devtools.DevTools, org.openqa.selenium.devtools.v153.network.model.Cookie, org.openqa.selenium.devtools.v153.network.model.Headers, org.openqa.selenium.devtools.v153.network.Network, Request, Config.LoadPolicy, Config.Sources, DefaultValue (+11 more)
+Nodes (7): ApiResponseValidator, DcApiValidator, GrcApiValidator, ExtentApprovalReporter, Override, Override, PendingArDocumentBackfillStrategy
+
+### Community 26 - "MergedFinanceApVoucherData"
+Cohesion: 0.09
+Nodes (28): AdjustmentMismatchPlan, ApVoucherDetailLineEditTarget, ApVoucherPaymentInfoEditTarget, com.gsl.testdata.Finance.Operations.Vouchers.APVoucher.PaymentInformation, com.gsl.testdata.Finance.Operations.Vouchers.APVoucher.SelectDocument, com.gsl.utils.dataprovider.fixture.ApVoucherLiveDbRefs, ApVoucherEditScenarioType, CapturedTag (+20 more)
+
+### Community 27 - "DriverManager"
+Cohesion: 0.04
+Nodes (67): BaseTest, Direct Logout Bypass (Risk 1), Login Once Per Module Architecture, Navigation Caching, Session Reuse, HomePage, FrameworkAnnotation, InvocationEnabled (+59 more)
+
+### Community 28 - "ApprovalApiClient"
+Cohesion: 0.04
+Nodes (31): com.tests.API.support.StubApiServer, Kind, ApprovalApiClient, Result, ApiApprovalConfigurationGateway, Override, ApiApprovalPolicyGateway, Level (+23 more)
+
+### Community 29 - "NetworkTimingCapture.java"
+Cohesion: 0.19
+Nodes (12): org.openqa.selenium.devtools.DevTools, org.openqa.selenium.devtools.v153.network.model.Cookie, org.openqa.selenium.devtools.v153.network.model.Headers, org.openqa.selenium.devtools.v153.network.Network, Request, NetworkTimingSection, CallFrameEntry, NetworkTimingSnapshot (+4 more)
 
 ### Community 30 - "JavascriptExecutorUtils"
-Cohesion: 0.06
-Nodes (7): Loc, SelectDocumentPopup, By, SuppressWarnings, WebDriver, WebElement, JavascriptExecutorUtils
+Cohesion: 0.07
+Nodes (5): By, SuppressWarnings, WebDriver, WebElement, JavascriptExecutorUtils
 
 ### Community 31 - "lombok.Getter"
-Cohesion: 0.05
-Nodes (69): com.fasterxml.jackson.annotation.JsonInclude, com.gsl.api.model.serviceinvoiceadhoc.SimpleServiceCharge, com.gsl.api.model.serviceinvoiceadhoc.TagSite, com.gsl.api.model.subledgerothers.FinSlGlEntry, lombok.experimental.SuperBuilder, lombok.Getter, lombok.Setter, ReferenceSiteQueryBuilder (+61 more)
+Cohesion: 0.03
+Nodes (109): com.fasterxml.jackson.annotation.JsonAnyGetter, com.fasterxml.jackson.annotation.JsonInclude, com.gsl.api.core.ApiEnvelopeBase, lombok.Getter, lombok.Setter, lombok.ToString, ApiEnvelopeBase, WebApiLoginResult (+101 more)
 
 ### Community 32 - "DiagnosticSection"
-Cohesion: 0.06
-Nodes (15): DiagnosticsConfig, DiagnosticReport, DiagnosticSection, DiagnosticSection, FailureBundleOrchestrator, ActivePopupSection, Override, DbStateSection (+7 more)
+Cohesion: 0.14
+Nodes (5): DiagnosticsConfig, DiagnosticReport, DiagnosticSection, DiagnosticSection, FailureBundleOrchestrator
 
-### Community 33 - "DbApVoucherDataSource.java"
-Cohesion: 0.06
-Nodes (34): com.gsl.database.dao.finance.FinGlDao, com.gsl.database.dao.finance.FinSlDao, com.gsl.database.DocumentSelectionResult, com.gsl.enums.DocumentSelectionMode, com.gsl.enums.Finance.Operations.APVoucher.TdsApplicableAmountBehaviour, com.gsl.model.finance.FinGl, com.gsl.model.finance.PendingSlDocument, com.gsl.model.finance.SlNameWithId (+26 more)
+### Community 33 - "ApprovalAssignmentAndSessionUnitTest"
+Cohesion: 0.08
+Nodes (10): Override, DirectoryPage, DirectoryUser, UserDirectory, UserDirectoryGateway, ApprovalAssignmentAndSessionUnitTest, Fixture, Override (+2 more)
 
-### Community 34 - "SnapshotValidationReporter.java"
-Cohesion: 0.05
-Nodes (22): com.gsl.model.finance.FinSlGl, org.jdbi.v3.sqlobject.config.RegisterBeanMapper, AdmDocSchemeDao, AdmOuYearDao, AdmSiteDao, AdmSiteOuDao, FinGlSiteDao, FinSlDao (+14 more)
+### Community 34 - "GoodsReceiveChallanAdd"
+Cohesion: 0.08
+Nodes (20): org.openqa.selenium.interactions.Actions, GoodsReceiveChallanFooter, GoodsReceiveChallanItemDetails (external), GoodsReceiveChallanItemDetails, BatchDetailsPopup, CopyChallanPage, CopyChallanPage, ScanItemPage (+12 more)
 
 ### Community 35 - "io.github.sskorol.data.Sheet"
-Cohesion: 0.02
-Nodes (89): com.gsl.enums.Finance.Operations.APVoucher.OnAccountClearConfirmAction, com.gsl.testdata.Finance.Operations.Vouchers.Common.VoucherDocumentHeader, com.gsl.testdata.Finance.Operations.Vouchers.Common.VoucherSelectDocRow, Converter, io.github.sskorol.converters.DefaultConverter, io.github.sskorol.data.Sheet, BigDecimalConverter, Override (+81 more)
+Cohesion: 0.03
+Nodes (80): com.gsl.enums.Finance.Operations.APVoucher.OnAccountClearConfirmAction, com.gsl.testdata.Finance.Operations.Vouchers.Common.VoucherDocumentHeader, com.gsl.testdata.Finance.Operations.Vouchers.Common.VoucherSelectDocRow, Converter, io.github.sskorol.converters.DefaultConverter, io.github.sskorol.converters.IConverter, io.github.sskorol.data.Sheet, BigDecimalConverter (+72 more)
 
 ### Community 36 - "BaseFrontendSection"
 Cohesion: 0.07
 Nodes (12): AngularPerformanceSection, Override, SuppressWarnings, BaseFrontendSection, Override, SuppressWarnings, ExtJsPerformanceSection, Override (+4 more)
 
-### Community 38 - "AdminTopMenuComponent.java"
-Cohesion: 0.12
-Nodes (13): MainMenuType, FINANCE, ORGANIZATION, SECURITY, UTILITIES, AdminHomePage, AdminTopMenuComponent, SuppressWarnings (+5 more)
+### Community 38 - "TopModuleMenuComponent"
+Cohesion: 0.05
+Nodes (33): com.gsl.pages.VerifiablePage, Page-Identity Verification, DashboardFactory, DashboardFactory, MainMenuType, FINANCE, ORGANIZATION, SECURITY (+25 more)
 
 ### Community 39 - "com.gsl.pages.enums.Finance.Operations.Common.IVoucherListColumn"
-Cohesion: 0.13
-Nodes (6): com.gsl.pages.enums.Finance.Operations.Common.FilterMatchMode, com.gsl.pages.enums.Finance.Operations.Common.GridColumnMenuItem, com.gsl.pages.enums.Finance.Operations.Common.IVoucherListColumn, MandatoryColumnException, GridColumnMenu, SortSpec
+Cohesion: 0.06
+Nodes (16): com.gsl.pages.enums.Finance.Operations.Common.FilterMatchMode, com.gsl.pages.enums.Finance.Operations.Common.GridColumnMenuItem, com.gsl.pages.enums.Finance.Operations.Common.IVoucherListColumn, com.gsl.utils.dataprovider.fixture.finance.DocumentSearchStrategy, DocumentSearchStrategy's Deliberate Fixture-to-Pages Layering Exception, MandatoryColumnException, GridColumnMenu, SortSpec (+8 more)
 
 ### Community 40 - "FinanceDomainReporter"
 Cohesion: 0.06
-Nodes (11): AccountGroupLifecycleDescriptionBuilder, AccountGroupLifecycleDescriptionBuilder, ApVoucherDescriptionBuilder, ArVoucherDescriptionBuilder, DomainReporter, DomainReporterRegistry, TestResultsAccumulator, TestResultsRenderer (+3 more)
+Nodes (12): AccountGroupLifecycleDescriptionBuilder, AccountGroupLifecycleDescriptionBuilder, ApVoucherDescriptionBuilder, ArVoucherDescriptionBuilder, DomainReporter, DomainReporterRegistry, DomainReporterRegistry, TestResultsAccumulator (+4 more)
 
-### Community 41 - "ConfigFactory.java"
+### Community 41 - "Log.java"
 Cohesion: 0.03
-Nodes (58): BulkDataProvisioner, com.aventstack.extentreports.ExtentTest, com.gsl.config.ExecutionConfig, java.util.regex.Pattern, JavascriptExecutor, lombok.Value, org.aeonbits.owner.Config, org.testng.IRetryAnalyzer (+50 more)
+Nodes (52): com.gsl.browser.BrowserLogRecord, com.gsl.config.ExecutionConfig, com.gsl.network.NetworkLogRecord, FunctionalInterface, io.github.sskorol.core.DataProviderTransformer, java.lang.reflect.Constructor, org.slf4j.Logger, org.testng.annotations.ITestAnnotation (+44 more)
 
-### Community 42 - "FailureCategory"
-Cohesion: 0.09
-Nodes (17): FailureCategory, APP_REJECTION, ASSERTION, CIRCUIT_BREAKER, CLICK_BLOCKED, DATA_SHORTAGE, DB_ERROR, DB_VALIDATION (+9 more)
+### Community 42 - "CoverageResult"
+Cohesion: 0.07
+Nodes (22): com.gsl.utils.dataprovider.fixture.finance.CoverageRow, GeneralVoucherVariant, org.apache.poi.xssf.usermodel.XSSFWorkbook, CoverageResult, CoverageStats, RowState, DB_EXPANDED, FAIL (+14 more)
 
-### Community 43 - "VoucherDomain"
-Cohesion: 0.05
-Nodes (25): com.gsl.pages.enums.Finance.Operations.Common.VoucherDocumentLabels, VoucherDomain, popupWindowLocator(), windowScopeXpath(), columnIdXPath(), CommonVoucherGridColumnHeader, ADJUSTED_AMOUNT, REFERENCE_SITE (+17 more)
+### Community 43 - "ConfigFactory.java"
+Cohesion: 0.03
+Nodes (70): com.aventstack.extentreports.ExtentTest, com.aventstack.extentreports.markuputils.Markup, com.gsl.enums.VoucherDomain, com.gsl.enums.WaitType, com.gsl.pages.Common.DocumentMessageBox, com.gsl.pages.enums.Finance.Operations.Common.PaymentPanelField, com.gsl.pages.Finance.Operations.Common.AdjustmentAmountSnapshot, com.gsl.pages.Finance.Operations.Common.DocumentPopup (+62 more)
 
-### Community 44 - ".onTestStart"
-Cohesion: 0.08
-Nodes (7): org.testng.annotations.AfterMethod, org.testng.annotations.BeforeMethod, Driver, UserPoolStatusRow, TestContextManager, Override, MobileTest
+### Community 44 - ".warn"
+Cohesion: 0.06
+Nodes (16): org.testng.annotations.AfterMethod, Driver, SessionDownloadDirectory, TestExecution, API, MOBILE, WEB, TestContextManager (+8 more)
 
-### Community 45 - "ApVoucherExtentDescriptionLogger"
-Cohesion: 0.28
+### Community 45 - "com.gsl.testdata.dto.MergedFinanceApVoucherData"
+Cohesion: 0.20
 Nodes (3): com.gsl.testdata.dto.MergedFinanceApVoucherData, ApVoucherExtentDescriptionLogger, Override
 
-### Community 46 - "ApiCheckRow"
-Cohesion: 0.13
-Nodes (4): ApiValidationReporter, Mode, ValidationBuffer (external), ApiCheckRow
+### Community 46 - "SshLogFetcher"
+Cohesion: 0.26
+Nodes (8): com.gsl.remote.filter.LogFilter, com.gsl.remote.parser.LogParser, LogFetcher, LogFetchRequest, LogFetchResponse, Override, ParseResult, SshLogFetcher
 
 ### Community 47 - "FinanceConfig"
-Cohesion: 0.17
-Nodes (5): FinanceConfig, Config.LoadPolicy, Config.Sources, DefaultValue, Key
+Cohesion: 0.15
+Nodes (6): FinanceConfig, Config.LoadPolicy, Config.Sources, DefaultValue, Key, ExhaustedDocSchemeBackfill
 
-### Community 48 - "com.gsl.enums.CashBankType"
-Cohesion: 0.05
-Nodes (40): com.gsl.enums.CashBankType, com.gsl.utils.dataprovider.fixture.finance.ApVoucherTag, ApVoucherFixtureFactory, ApVoucherLiveDbRefs, ApVoucherFixtureOptions, PaymentMode, ApVoucherScenarioType, ADVANCE_MULTI_SL_WITH_PAYMENT (+32 more)
+### Community 48 - "com.gsl.model.finance.AdmCls"
+Cohesion: 0.10
+Nodes (27): com.gsl.model.finance.AdmCls, SelectDocumentCombinations, AmountMode, FULL, MIX, PARTIAL, DateMode, BACK_DATED (+19 more)
 
-### Community 49 - "io.github.sskorol.converters.IConverter"
-Cohesion: 0.21
-Nodes (10): io.github.sskorol.converters.IConverter, InventoryItemConverter, Override, buildErrorMessage(), fromExcel(), InventoryItemType, NO, YES (+2 more)
+### Community 49 - "ISubModule"
+Cohesion: 0.02
+Nodes (123): org.testng.IMethodInstance, org.testng.IMethodInterceptor, ISubModule, SubModuleResolver, AnnotationMethodInterceptor, Override, getGroup(), getName() (+115 more)
 
-### Community 50 - "PaymentReferenceGenerator"
-Cohesion: 0.07
-Nodes (13): PaymentDataProvider, Override, PaymentReference, PaymentReferenceFactory, PaymentReferenceFixture, PaymentReferenceGenerator, PaymentReferenceValidator, ReferenceMutator (+5 more)
+### Community 50 - "PaymentReference"
+Cohesion: 0.11
+Nodes (9): PaymentDataProvider, Override, PaymentReference, PaymentReferenceFactory, PaymentReferenceFixture, PaymentReferenceValidator, ReferenceMutator, PaymentReferenceTest (+1 more)
 
-### Community 51 - "SummaryReportBuilder"
-Cohesion: 0.13
-Nodes (7): com.gsl.pages.enums.topmenucomponent.MainModuleType, Deprecated, Entry, ShardKey, SuiteCircuitBreaker, ShardStats, SummaryReportBuilder
+### Community 51 - "org.testng.ISuite"
+Cohesion: 0.09
+Nodes (10): Deprecated, Entry, java.util.concurrent.atomic.LongAdder, LongAdder, org.testng.ISuite, ShardKey, SuiteCircuitBreaker, PoolAttributionStats (+2 more)
 
 ### Community 52 - "ApiClient"
-Cohesion: 0.03
-Nodes (51): com.gsl.api.model.dc.DcCreateRequest, com.gsl.api.model.dc.DcCreateResponse, com.gsl.api.model.grc.GrcCreateRequest, com.gsl.api.model.grc.GrcCreateResponse, com.gsl.api.model.grc.VendorTaxRegion, com.gsl.api.model.item.ItemCreateRequest, com.gsl.api.model.item.ItemCreateResponse, com.gsl.api.model.item.ItemLookupData (+43 more)
+Cohesion: 0.05
+Nodes (17): CashBankLedgerQueryBuilder, io.restassured.response.Response, io.restassured.specification.RequestSpecification, AuditDoc, AuditLogApiClient, ModuleState, FinanceVoucherLookupClient, ApiClient (+9 more)
 
 ### Community 53 - "ApVoucherAdd"
-Cohesion: 0.06
-Nodes (15): APVoucherDocumentInformation, APVoucherFooter, APVoucherTdsAndNetPayable, com.gsl.pages.pagecomponent.Finance.Operations.APVoucher.APVoucherDocumentInformation, com.gsl.pages.pagecomponent.Finance.Operations.APVoucher.APVoucherFooter, com.gsl.pages.pagecomponent.Finance.Operations.APVoucher.APVoucherTdsAndNetPayable, com.gsl.testdata.Finance.Operations.Vouchers.APVoucher.DocumentInformation, ApVoucherAdd (+7 more)
+Cohesion: 0.04
+Nodes (25): APVoucherDocumentInformation, APVoucherFooter, APVoucherTdsAndNetPayable, com.gsl.pages.pagecomponent.Finance.Operations.APVoucher.APVoucherTdsAndNetPayable, com.gsl.testdata.Finance.Operations.Vouchers.APVoucher.DocumentInformation, ApVoucherAdd, Override, Override (+17 more)
 
 ### Community 54 - "DiagnosticsConfig"
 Cohesion: 0.11
 Nodes (5): DiagnosticsConfig, Config.LoadPolicy, Config.Sources, DefaultValue, Key
 
 ### Community 55 - "ReportLogger"
-Cohesion: 0.08
-Nodes (5): Centralizing Negative-Validation Assertion Steps Fixes GV's Missing Stop: Marker, PerformanceLogger, ReportLogger, TestLogger, NegativeValidationSteps
+Cohesion: 0.06
+Nodes (8): PublicApiAvailabilityChecker, Captured, Override, SessionTokens, SessionTokenCapture, PopupOutcome, ReportLogger, TestLogger
 
 ### Community 56 - "NegativeStockMethodType"
 Cohesion: 0.19
 Nodes (11): Override, NegativeStockMethodConverter, buildErrorMessage(), fromExcel(), Override, NegativeStockMethodType, IGNORE, PROFILE (+3 more)
 
 ### Community 57 - "InventoryManagementType"
-Cohesion: 0.21
+Cohesion: 0.20
 Nodes (10): InventoryManagementConverter, Override, buildErrorMessage(), fromExcel(), InventoryManagementType, BATCH_WISE, ITEM_WISE, SERIAL_WISE (+2 more)
 
 ### Community 58 - ".logMethod"
-Cohesion: 0.10
-Nodes (9): org.aspectj.lang.annotation.Around, org.aspectj.lang.annotation.Aspect, org.aspectj.lang.ProceedingJoinPoint, AuditLoggingAspect, LoggingAspect, ElementMeta, CurrentLocatorHolder, SensitiveDataMasker (+1 more)
+Cohesion: 0.17
+Nodes (6): org.aspectj.lang.annotation.Around, org.aspectj.lang.annotation.Aspect, org.aspectj.lang.ProceedingJoinPoint, AuditLoggingAspect, LoggingAspect, ReportOnceTest
 
-### Community 59 - "ActualResultsHolder"
-Cohesion: 0.12
-Nodes (24): com.gsl.database.dao.finance.FinPostDao, com.gsl.model.finance.FinChqDet, com.gsl.model.finance.FinChqMain, com.gsl.model.finance.FinCostTag, com.gsl.model.finance.FinNar, com.gsl.model.finance.FinPost, com.gsl.reports.contract.TestResultsAccumulator, com.gsl.validation.snapshot.finance.AuditStateSummary (+16 more)
+### Community 59 - ".dataBackfill"
+Cohesion: 0.05
+Nodes (19): UdfValueBuilder, ApVoucherDataSetup, ApVoucherApiValidator, BackfillStrategy, DataAvailabilityGuard, BackfillStrategy, DataSourceRouter, ApVoucherArBackfillStrategy (+11 more)
 
-### Community 60 - "ApiException.java"
+### Community 60 - "ServiceInvoiceAdhocApiClient.java"
 Cohesion: 0.03
-Nodes (68): com.gsl.api.fixture.core.ScenarioKind, com.gsl.api.fixture.core.ScenarioOutcome, com.gsl.api.model.serviceinvoiceadhoc.AdmSchemeDocEntry, com.gsl.api.model.serviceinvoiceadhoc.CalculateServiceChargesResult, com.gsl.api.model.serviceinvoiceadhoc.GetOtherDetailsResult, com.gsl.api.model.serviceinvoiceadhoc.OwnerSiteDetail, com.gsl.api.model.serviceinvoiceadhoc.SaveHeaderCharge, com.gsl.api.model.serviceinvoiceadhoc.ServiceChargeDetail (+60 more)
+Nodes (55): com.gsl.api.fixture.core.ScenarioKind, com.gsl.api.model.dc.DcCreateRequest, com.gsl.api.model.dc.DcCreateResponse, com.gsl.api.model.grc.GrcCreateRequest, com.gsl.api.model.grc.GrcCreateResponse, com.gsl.api.model.grc.VendorTaxRegion, com.gsl.api.model.serviceinvoiceadhoc.AdmSchemeDocEntry, com.gsl.api.model.serviceinvoiceadhoc.CalculateServiceChargesResult (+47 more)
 
-### Community 61 - "com.gsl.model.finance.AdmCls"
-Cohesion: 0.21
-Nodes (11): com.gsl.model.finance.AdmCls, SelectDocumentCombinations, AmountMode, FULL, MIX, PARTIAL, DateMode, BACK_DATED (+3 more)
+### Community 61 - "PaymentInformationPopup"
+Cohesion: 0.06
+Nodes (11): com.gsl.pages.Finance.Operations.Common.ApPaymentInformationPopup, ApPaymentInformationPopup, ApPaymentInformationPopup, ArPaymentInformationPopup, Override, ChequeRegisterPaymentInformationPopup, Override, GvReceiptPaymentInformationPopup (+3 more)
 
 ### Community 62 - "UiStyleBaseline"
 Cohesion: 0.18
 Nodes (9): ComponentRow, Data, Kind, MISSING, NOT_CHECKED, VALUE, Resolved, SheetData (+1 more)
 
-### Community 63 - "RunMode"
-Cohesion: 0.17
-Nodes (10): MasterDriverFactory, ExecutionProviderRegistry, RemoteModeType, RunMode, BROWSERSTACK, DOCKER_GRID, LAMBDATEST, LOCAL (+2 more)
+### Community 63 - "VoucherDomain"
+Cohesion: 0.07
+Nodes (20): com.gsl.pages.enums.Finance.Operations.Common.VoucherDocumentLabels, VoucherDomain, APVoucherFooter, APVoucherFooter, APVoucherListGridHeader, APVoucherListGridHeader, ARVoucherFooter, ARVoucherListGridHeader (+12 more)
 
 ### Community 64 - "BrowserConfig"
-Cohesion: 0.12
-Nodes (12): com.gsl.config.converter.StringToBrowserConverter, com.gsl.config.converter.StringToRunModeConverter, com.gsl.enums.RunMode, Config.ConverterClass, org.aeonbits.owner.Converter, BrowserConfig, Config.LoadPolicy, Config.Sources (+4 more)
+Cohesion: 0.16
+Nodes (9): com.gsl.config.converter.StringToBrowserConverter, com.gsl.config.converter.StringToRunModeConverter, com.gsl.enums.RunMode, Config.ConverterClass, BrowserConfig, Config.LoadPolicy, Config.Sources, DefaultValue (+1 more)
 
 ### Community 65 - "UdfValueBuilder.buildUdfValues"
 Cohesion: 0.25
@@ -974,21 +963,21 @@ Nodes (8): UdfValueBuilder.buildUdfValues, UdfValueBuilder.defaultUdfValue, UdfV
 Cohesion: 0.13
 Nodes (5): Config.LoadPolicy, Config.Sources, DefaultValue, Key, RemoteLogConfig
 
-### Community 67 - "AuditTrace"
-Cohesion: 0.12
-Nodes (14): com.gsl.validation.snapshot.AuditSnapshotDao, java.lang.annotation.Retention, java.lang.annotation.Target, AuditTrace, FrameworkValidation, LogStep, TestCaseId, AuditAssertion (+6 more)
+### Community 67 - ".displayString"
+Cohesion: 0.17
+Nodes (5): AuditEvent, com.gsl.validation.snapshot.AuditSnapshotDao, AuditAssertion, AuditRepository, ExcludedAuditColumnsResolver
 
-### Community 68 - "AdjustmentEntry"
-Cohesion: 0.05
-Nodes (14): AdjustmentAmountSnapshot, com.gsl.pages.pagecomponent.Finance.Common.AdjustmentEntryParent, com.gsl.testdata.Finance.Operations.Vouchers.Common.AdjustmentMismatchPlan, com.gsl.testdata.Finance.Operations.Vouchers.Common.AdjustmentSpec, PaymentInfoCheckWarning, ReferenceSiteWiseFIFOPopup, SelectDocumentPopup, AdjustmentFlowSteps (+6 more)
+### Community 68 - "ApprovalWorkflowExecutionUnitTest"
+Cohesion: 0.18
+Nodes (3): ApprovalWorkflowExecutionUnitTest, Capture, Users
 
 ### Community 69 - "ChequeNumberStrategy"
 Cohesion: 0.10
 Nodes (16): java.security.SecureRandom, AlphaNumericChequeStrategy, Override, ChequeNumberStrategy, ChequeStrategyRotator, IndiaChequeStrategy, Override, UniqueChequeGenerator (+8 more)
 
-### Community 70 - "ArVoucherTemplateLoader"
-Cohesion: 0.10
-Nodes (18): AmountMode, com.gsl.testdata.Finance.Operations.Vouchers.ARVoucher.PaymentInformation, com.gsl.testdata.Finance.Operations.Vouchers.ARVoucher.SelectDocument, com.gsl.utils.dataprovider.fixture.ArVoucherLiveDbRefs, SubLedgerInformation, ArTemplateLookups, ChequeResolution, ArVoucherTemplateLoader (+10 more)
+### Community 70 - "MergedFinanceArVoucherData"
+Cohesion: 0.05
+Nodes (35): AmountMode, com.gsl.enums.AdjustmentType, com.gsl.enums.PaymentSelectionType, com.gsl.pages.Finance.Operations.ArVoucherAdd, com.gsl.testdata.Finance.Operations.Vouchers.ARVoucher.PaymentInformation, com.gsl.testdata.Finance.Operations.Vouchers.ARVoucher.SelectDocument, com.gsl.testdata.Finance.Operations.Vouchers.ARVoucher.SubLedgerInformationBase, com.gsl.utils.dataprovider.fixture.ArVoucherLiveDbRefs (+27 more)
 
 ### Community 71 - "NegativeValidation"
 Cohesion: 0.08
@@ -996,142 +985,134 @@ Nodes (24): NegativeValidation, AMOUNT_EXCEEDS_PENDING, BLANK_CASHBANK, BLANK_CA
 
 ### Community 72 - "Override"
 Cohesion: 0.08
-Nodes (13): com.gsl.pages.enums.Finance.Operations.Common.CommonVoucherGridColumnHeader, com.gsl.pages.enums.Finance.Operations.Common.FinanceVoucherAddEditPageHeader, com.gsl.pages.enums.Finance.Operations.Common.FinanceVoucherListPageHeader, com.gsl.pages.enums.Finance.Operations.Common.IVoucherGridColumnHeader, excludesCommonColumn(), getSubLedgerColumnHeader(), Override, overrideCommonColumn() (+5 more)
+Nodes (10): com.gsl.pages.enums.Finance.Operations.Common.FinanceVoucherAddEditPageHeader, com.gsl.pages.enums.Finance.Operations.Common.FinanceVoucherListPageHeader, com.gsl.pages.enums.Finance.Operations.Common.IVoucherGridColumnHeader, getSubLedgerColumnHeader(), Override, AP, AR, COMMON (+2 more)
 
 ### Community 73 - "ValidationRule"
 Cohesion: 0.11
-Nodes (22): org.testng.annotations.Parameters, RuleGroup, ALL, GROUP_1, GROUP_2, MANDATORY, getDomain(), getGroup() (+14 more)
+Nodes (21): org.testng.annotations.Parameters, RuleGroup, ALL, GROUP_1, GROUP_2, MANDATORY, getDomain(), getGroup() (+13 more)
 
-### Community 74 - "PartyContext"
-Cohesion: 0.04
-Nodes (44): com.gsl.api.core.ApiException, java.util.function.BooleanSupplier, EnvCodes, PartyBulkDataFile, Customer, CustomerApiClient, CustomerSpec, EnvCodes (+36 more)
+### Community 74 - "Completeness"
+Cohesion: 0.11
+Nodes (13): Config.LoadPolicy, Config.Sources, DefaultValue, Key, PartyDataConfig, atLeast(), Completeness, FULL (+5 more)
 
-### Community 75 - "com.gsl.enums.VoucherDomain"
-Cohesion: 0.05
-Nodes (25): com.gsl.enums.VoucherDomain, com.gsl.pages.pagecomponent.Finance.Operations.ARVoucher.ARVoucherDocumentInformation, com.gsl.pages.pagecomponent.Finance.Operations.ARVoucher.ARVoucherFooter, chevronLocator(), FormSection, ADJUSTMENT_INFORMATION, ALLOCATE_SITES_ALLOCATED_SITES, ALLOCATE_SITES_QUICK_SITE_ALLOCATE (+17 more)
+### Community 75 - "ArVoucherAdd"
+Cohesion: 0.11
+Nodes (8): com.gsl.pages.pagecomponent.Finance.Operations.ARVoucher.ARVoucherDocumentInformation, com.gsl.pages.pagecomponent.Finance.Operations.ARVoucher.ARVoucherFooter, ArVoucherAdd, ARVoucherDocumentInformation, ARVoucherFooter, Override, ArVoucherUiSpec, Override
 
 ### Community 76 - "DocSchemeSiteUpdateBodyTest"
-Cohesion: 0.24
+Cohesion: 0.20
 Nodes (4): com.gsl.api.model.udf.UdfFieldMetadata, SuppressWarnings, DocSchemeSiteUpdateBodyTest, SuppressWarnings
 
-### Community 77 - ".selectApDocumentsAtomic"
-Cohesion: 0.14
-Nodes (8): com.gsl.database.dialect.DbDialect, DbDialect, PendingSlDocument, SlNameWithId, PendingAdjQuery, ReferenceSiteQuery, DocumentSelectionResult, PendingSlDocument
+### Community 78 - "CategoryLevel"
+Cohesion: 0.07
+Nodes (18): CategoryLevel, CAT1, CAT2, CAT3, CAT4, CAT5, CAT6, field() (+10 more)
 
 ### Community 79 - "GeneralVoucherEditApiSourceUnitTest"
-Cohesion: 0.19
+Cohesion: 0.20
 Nodes (4): Edge, Range, ValidDateRangeFinder, GeneralVoucherEditApiSourceUnitTest
 
-### Community 80 - "ColumnDataType"
-Cohesion: 0.08
-Nodes (32): APVoucherListColumn, APVoucherListColumn, BRS_DATE, ON_ACCOUNT, PAYMENT_AMT_CR, SL_NAME, SLID, columnIdXPath() (+24 more)
+### Community 80 - "ApprovalPolicyRetrievalUnitTest"
+Cohesion: 0.20
+Nodes (5): Quorum, ALL, CUSTOM, ApprovalRuleSet, ApprovalPolicyRetrievalUnitTest
 
 ### Community 81 - "AuditRow"
-Cohesion: 0.06
-Nodes (14): com.gsl.api.model.generalvoucher.GeneralVoucherDetailLine, DecimalFormat, GeneralVoucherExpenseIncomeDetail, AuditRow, ApiChecks, ApiLineTitles, Capture, GeneralVoucherApiAuditChecks (+6 more)
+Cohesion: 0.16
+Nodes (6): ApiChecks, com.gsl.validation.api.AuditApiReader.Capture, com.gsl.validation.api.GeneralVoucherApiStateChecks.Result, Result, AuditRow, Capture
 
-### Community 82 - "XlsxBook"
-Cohesion: 0.13
-Nodes (13): org.apache.poi.ss.usermodel.Cell, org.apache.poi.xssf.usermodel.XSSFCellStyle, org.apache.poi.xssf.usermodel.XSSFColor, org.apache.poi.xssf.usermodel.XSSFFont, Override, XlsxBook, Align, CENTER (+5 more)
+### Community 82 - ".bar"
+Cohesion: 0.39
+Nodes (4): org.apache.poi.ss.util.CellRangeAddress, org.apache.poi.xssf.usermodel.XSSFChart, Series, XlsxCharts
 
-### Community 83 - "TdsMasterService"
-Cohesion: 0.06
-Nodes (22): Result, Result, TdsBulkProvisioner, Context, TdsMasterApiClient, TdsMasterDefaults, TdsMasterRequestFactory, AgencyUdfValue (+14 more)
+### Community 83 - "OSType"
+Cohesion: 0.15
+Nodes (6): OsDetector, Credentials, LogFetchRequest, OSType, LINUX, WINDOWS
 
 ### Community 84 - "PickerUi"
 Cohesion: 0.16
 Nodes (6): GridCellLocator, UiValidationFailure, Observation, PickerUi, Snapshot, PickerAndCellLocatorTest
 
-### Community 85 - "VoucherListPageBase"
-Cohesion: 0.10
-Nodes (3): com.gsl.utils.dataprovider.fixture.finance.DocumentSearchStrategy, Override, VoucherListPageBase
-
-### Community 86 - ".diffAuditTable"
-Cohesion: 0.12
-Nodes (13): ChangeExpectation, DELETE, IGNORE, INSERT, MANDATORY, MUST_CHANGE, MUST_NOT_CHANGE, RECREATED (+5 more)
+### Community 86 - "ColumnRule"
+Cohesion: 0.11
+Nodes (9): Severity, ColumnRule, ColumnRuleEngine, ColumnCheckResult, DiffEngine, AuditTableCheckResult, ColumnCheckResult, DiffResult (+1 more)
 
 ### Community 87 - "SshConnectionPool"
 Cohesion: 0.14
 Nodes (12): com.gsl.remote.model.Credentials, GenericObjectPool, net.schmizz.sshj.SSHClient, org.apache.commons.pool2.BasePooledObjectFactory, org.apache.commons.pool2.impl.GenericObjectPool, org.apache.commons.pool2.PooledObject, SSHClient, Holder (+4 more)
 
-### Community 88 - "TransferOutApiClient"
-Cohesion: 0.07
-Nodes (14): com.gsl.api.model.transferout.TransferOutCreateResponse, TransferOutApiClient, TransferOutDataSetup, ApiResponseValidator, ApVoucherApiValidator, ArVoucherApiValidator, TransferOutApiValidator, Override (+6 more)
+### Community 88 - "ApiSessionBundle"
+Cohesion: 0.05
+Nodes (41): AuditLogApiClient, AuthResult, com.gsl.api.client.ApVoucherApiClient, com.gsl.api.client.ArVoucherApiClient, com.gsl.api.client.CustomerApiClient, com.gsl.api.client.DcApiClient, com.gsl.api.client.DocumentAdjustmentApiClient, com.gsl.api.client.GrcApiClient (+33 more)
 
 ### Community 89 - "VoucherFillUiRecorder"
 Cohesion: 0.12
 Nodes (9): AdjustmentEntryUi, UiValidationFailure, Snapshot, PaymentPopupUi, UiValidationFailure, PopupUi, Override, UiValidationFailure (+1 more)
 
-### Community 90 - "org.openqa.selenium.WebDriver"
-Cohesion: 0.05
-Nodes (39): FrontendDiagnosticsInjector, org.apache.logging.log4j.Logger, org.openqa.selenium.JavascriptExecutor, org.openqa.selenium.WebDriver, AdvancedJsLogger, CustomMetricsObserverInjector, CustomMetricsObserverInjector, AngularFrontendInjector (+31 more)
-
 ### Community 91 - "FrontendPerformanceSection"
-Cohesion: 0.09
-Nodes (10): FrontendPerformanceSection, FrontendPerformanceSectionFactory, Classification, FRONTEND_RENDERING, MIXED, NETWORK, UNKNOWN, Contributor (+2 more)
+Cohesion: 0.10
+Nodes (9): FrontendPerformanceSection, Classification, FRONTEND_RENDERING, MIXED, NETWORK, UNKNOWN, Contributor, Override (+1 more)
 
-### Community 92 - "TableSnapshot"
-Cohesion: 0.07
-Nodes (34): com.gsl.validation.snapshot.ColumnCheckResult, com.gsl.validation.snapshot.ValidationFailure, AuditChange, AuditChange, AuditComparator, ExpectedAuditChange, AuditChange, AuditOperation (+26 more)
+### Community 92 - "AuditComparator.java"
+Cohesion: 0.08
+Nodes (28): com.gsl.validation.snapshot.ColumnCheckResult, com.gsl.validation.snapshot.ValidationFailure, AuditChange, AuditChange, AuditComparator, ExpectedAuditChange, AuditChange, AuditOperation (+20 more)
 
 ### Community 94 - ".classify"
-Cohesion: 0.15
-Nodes (4): RootCauseInputs, RootCause, RootCauseClassifier, RootCauseInputs
+Cohesion: 0.09
+Nodes (15): RootCauseInputs, JsErrorCategory, ASYNC_CALLBACK_FAILURE, DOM_REFERENCE_FAILURE, EXTJS_COMPONENT_LIFECYCLE, NETWORK_RESPONSE_FAILURE, RACE_CONDITION, STORE_LOAD_FAILURE (+7 more)
 
 ### Community 95 - "ValidityModeType"
 Cohesion: 0.19
 Nodes (11): Override, ValidityModeConverter, buildErrorMessage(), fromExcel(), Override, toString(), ValidityModeType, DAY (+3 more)
 
 ### Community 96 - "WaitConfig"
-Cohesion: 0.13
+Cohesion: 0.12
 Nodes (5): Config.LoadPolicy, Config.Sources, DefaultValue, Key, WaitConfig
 
-### Community 97 - "org.jdbi.v3.core.Jdbi"
-Cohesion: 0.04
-Nodes (40): com.gsl.enums.PeriodDomain, com.gsl.model.finance.FinVchMain, com.gsl.utils.dataprovider.source.finance.common.AccountingPeriodCache, com.zaxxer.hikari.HikariDataSource, org.jdbi.v3.core.Jdbi, AdmMonthDao, AdmOuMonthDao, AdmYearDao (+32 more)
+### Community 97 - "AccountingPeriodResolver"
+Cohesion: 0.06
+Nodes (19): com.gsl.enums.PeriodDomain, java.util.concurrent.ConcurrentLinkedQueue, org.testng.ISuiteListener, org.testng.xml.XmlTest, AdmYearDao, DbIdQueue, MenuOperationKey (external ref), MenuOperationKey (+11 more)
 
-### Community 98 - ".buildJson"
-Cohesion: 0.27
-Nodes (5): com.gsl.browser.BrowserLogRecord, com.gsl.network.NetworkLogRecord, FunctionalInterface, JsErrorJsonExporter, StringSupplier
+### Community 98 - "PaymentSelectionType"
+Cohesion: 0.15
+Nodes (16): Override, PaymentModeConverter, Override, PaymentSelectionConverter, buildErrorMessage(), fromDbCode(), fromExcel(), PaymentSelectionType (+8 more)
 
-### Community 99 - ".enforce"
-Cohesion: 0.09
-Nodes (12): com.gsl.config.BrowserConfig, Selenium Chrome Standalone Service, BiDiViewportPinner, Override, CdpViewportPinner, Override, Override, OuterSizeViewportPinner (+4 more)
+### Community 99 - "ReportLogger.java"
+Cohesion: 0.03
+Nodes (56): com.gsl.config.BrowserConfig, Selenium Chrome Standalone Service, FrontendDiagnosticsInjector, JavascriptExecutor, org.apache.logging.log4j.Logger, org.openqa.selenium.JavascriptExecutor, org.openqa.selenium.WebDriver, AdvancedJsLogger (+48 more)
 
-### Community 100 - "MaterialTypeType"
-Cohesion: 0.20
-Nodes (10): Override, MaterialTypeConverter, buildErrorMessage(), fromExcel(), Override, MaterialTypeType, FINISHED_GOODS, RAW_MATERIALS (+2 more)
+### Community 100 - "VoucherListFooterBase"
+Cohesion: 0.08
+Nodes (7): APVoucherListFooter, ARVoucherListFooter, ARVoucherListFooter, VoucherGridPaginationFinder, VoucherListFooterBase, ContraVoucherListFooter, GeneralVoucherListFooter
 
 ### Community 101 - "RowUiPlan"
-Cohesion: 0.15
-Nodes (9): org.testng.annotations.DataProvider, RowUiPlan, ApVoucherUiValidation, ArVoucherUiValidation, GeneralVoucherUiValidation, ExpenseIncomeDetail, SiteAllocation, NetAmountExpectation (+1 more)
+Cohesion: 0.16
+Nodes (8): org.testng.annotations.DataProvider, RowUiPlan, ApVoucherUiValidation, GeneralVoucherUiValidation, ExpenseIncomeDetail, SiteAllocation, NetAmountExpectation, UserData
 
 ### Community 102 - "GeneralVoucherExpenseIncomeDetail"
-Cohesion: 0.06
-Nodes (6): com.gsl.pages.Finance.Operations.Common.PaymentInformationPopup, AllocateSitesPopup, GeneralVoucherExpenseIncomeDetail, AllocateSitesPopup, Override, BooleanSupplier
+Cohesion: 0.05
+Nodes (11): com.gsl.pages.Finance.Operations.Common.AllocateSitesPopup, com.gsl.pages.Finance.Operations.Common.PaymentInformationPopup, com.gsl.pages.pagecomponent.Finance.Operations.GeneralVoucher.GeneralVoucherDocumentInformation, com.gsl.pages.pagecomponent.Finance.Operations.GeneralVoucher.GeneralVoucherFooter, GeneralVoucherFooter, GeneralVoucherAdd, GeneralVoucherDocumentInformation, FillUiListener (+3 more)
 
-### Community 103 - ".getExecutionConfig"
-Cohesion: 0.08
-Nodes (6): ExecutionConfig, org.testng.annotations.AfterClass, ConcurrentResultManager, ConcurrentSyncManager, Override, BaseSetTwoTest
+### Community 103 - "ConcurrentResultManager"
+Cohesion: 0.12
+Nodes (3): ConcurrentResultManager, ConcurrentSyncManager, BaseSetTwoTest
 
-### Community 104 - "TdsApplicableAmountFlow"
-Cohesion: 0.16
-Nodes (12): TdsApplicableAmountBusinessLogic, TdsApplicableAmountBusinessLogic, TdsApplicableAmountBehaviour, fromString(), TdsApplicableAmountBehaviour, CLEAR_ERROR_THEN_PARTIAL_EDIT, GROSS_EQUALS_TDS, PARTIAL_EDIT (+4 more)
+### Community 104 - ".waitForExtJS"
+Cohesion: 0.07
+Nodes (14): TdsApplicableAmountBusinessLogic, TdsApplicableAmountBusinessLogic, TdsApplicableAmountBehaviour, fromString(), TdsApplicableAmountBehaviour, CLEAR_ERROR_THEN_PARTIAL_EDIT, GROSS_EQUALS_TDS, PARTIAL_EDIT (+6 more)
 
-### Community 105 - "OperationsMenuType"
-Cohesion: 0.11
-Nodes (19): getGroup(), getName(), getShortCode(), Override, OperationsMenuType, APVOUCHER, ARAPJOURNAL, ARVOUCHER (+11 more)
+### Community 105 - "BrowserFingerprint"
+Cohesion: 0.12
+Nodes (3): org.openqa.selenium.Capabilities, BrowserFingerprint, UiKnownIssue
 
 ### Community 106 - "XlsxFill"
 Cohesion: 0.12
-Nodes (15): org.apache.poi.ss.usermodel.CellStyle, org.apache.poi.ss.usermodel.DataFormatter, org.apache.poi.ss.usermodel.IndexedColors, org.apache.poi.ss.usermodel.Row, org.apache.poi.ss.usermodel.Sheet, org.apache.poi.ss.usermodel.Workbook, ExcelSheetReader, DataFormatter (+7 more)
+Nodes (16): org.apache.poi.ss.usermodel.CellStyle, org.apache.poi.ss.usermodel.DataFormatter, org.apache.poi.ss.usermodel.IndexedColors, org.apache.poi.ss.usermodel.Row, org.apache.poi.ss.usermodel.Sheet, org.apache.poi.ss.usermodel.Workbook, ExcelSheetReader, DataFormatter (+8 more)
 
-### Community 107 - "GlLineType"
-Cohesion: 0.17
-Nodes (11): fromFlags(), GlLineType, TYPE1_NONE, TYPE2_SITE_ONLY, TYPE3_SITE_AND_SUBLEDGER, GeneralVoucherCombinations, GeneralVoucherExecutionGroup, GeneralVoucherPaymentVariant (+3 more)
+### Community 107 - "MobileDriverData"
+Cohesion: 0.40
+Nodes (6): MobileDriverData, MobileDriverData, PlatformType, ANDROID, IOS, WEB
 
 ### Community 108 - "MultiPriceActionType"
-Cohesion: 0.20
+Cohesion: 0.21
 Nodes (10): Override, MultiPriceActionConverter, buildErrorMessage(), fromExcel(), Override, MultiPriceActionType, APPLY_LAST_PRICE_FROM_LIST, APPLY_PRICE_FROM_MASTER (+2 more)
 
 ### Community 109 - "RootCauseCategory"
@@ -1139,31 +1120,23 @@ Cohesion: 0.08
 Nodes (26): RootCause, RootCauseCategory, APP_SAVE_REJECTED, ASSERTION_FAILURE, CLICK_INTERCEPTED, DB_VALIDATION_FAILURE, DOM_REBUILT, ELEMENT_NEVER_APPEARED (+18 more)
 
 ### Community 110 - "loginWithCredential"
-Cohesion: 0.09
-Nodes (58): resolveConnectedAppInfo(), loginWithCredential(), useSharedAuth(), insecureSkipTLSVerify, buildHtmlReport(), buildTextSummary(), formatMs(), handleSummary() (+50 more)
+Cohesion: 0.07
+Nodes (62): authMode, debugLog(), killSession(), loginWithCredential(), parseErrorDescription(), performLogin(), redactTokens(), insecureSkipTLSVerify (+54 more)
 
-### Community 111 - "CoverageStats"
-Cohesion: 0.16
-Nodes (10): Counts, CoverageStats, RowState, DB_EXPANDED, FAIL, NOT_RUN, NOT_SELECTED, PASS (+2 more)
-
-### Community 112 - "ProductDefinitionSideMenuComponent"
-Cohesion: 0.27
-Nodes (5): OperationsSideMenuComponent, OperationsHomePage, OperationsSideMenuComponent, ProductDefinitionHomePage, ProductDefinitionSideMenuComponent
-
-### Community 113 - "CombinedValidationError"
-Cohesion: 0.22
-Nodes (7): Area, CombinedValidationError, Kind, DATABASE, OTHER, SNAPSHOT, UI
+### Community 113 - "CoverageWorkbookTest"
+Cohesion: 0.10
+Nodes (4): TestTitle, CoverageWorkbookSampleTest, CoverageCatalogFixtures, CoverageWorkbookTest
 
 ### Community 114 - "LabelEnum"
 Cohesion: 0.11
 Nodes (19): BatchDetailsFormLabel, BATCH_NO, MFG_DATE, getLabelText(), getSection(), Override, getLabelText(), getSection() (+11 more)
 
-### Community 115 - ".getBrowserConfig"
-Cohesion: 0.07
-Nodes (13): ActiveGroupFilters, BrowserConfig, com.aventstack.extentreports.ExtentReports, java.util.zip.ZipOutputStream, org.testng.ITestListener, Override, TestListener, DomainReporterRegistry (+5 more)
+### Community 115 - "ExtentReport"
+Cohesion: 0.04
+Nodes (30): ActiveGroupFilters, com.gsl.enums.AppOperation, com.gsl.enums.ISubModule, com.gsl.pages.enums.topmenucomponent.MainModuleType, ExtentReports, java.util.zip.ZipOutputStream, org.testng.ITestListener, AppOperation (+22 more)
 
 ### Community 116 - "JdbiSqlLogger"
-Cohesion: 0.10
+Cohesion: 0.11
 Nodes (9): com.gsl.reports.contract.TestResultsRenderer, org.jdbi.v3.core.argument.Argument, org.jdbi.v3.core.statement.SqlLogger, org.jdbi.v3.core.statement.StatementContext, DbQueryBuffer, Logger, Override, JdbiSqlLogger (+1 more)
 
 ### Community 117 - "assembleServiceInvoiceAdhocData.ts"
@@ -1174,77 +1147,81 @@ Nodes (48): assembleServiceInvoiceAdhocData(), chargeGlCode(), chargeRate(), rou
 Cohesion: 0.09
 Nodes (3): A(), qe(), Ze()
 
-### Community 119 - "GeneralVoucherApiClient.java"
-Cohesion: 0.07
-Nodes (29): CashBankLedgerQueryBuilder, com.fasterxml.jackson.annotation.JsonAnyGetter, com.fasterxml.jackson.annotation.JsonAnySetter, com.fasterxml.jackson.databind.ObjectMapper, com.gsl.api.model.generalvoucher.GeneralVoucherListRequest, CostCenterSiteQueryBuilder, GeneralVoucherDocSchemeRef, GeneralVoucherOwnerSite (+21 more)
+### Community 119 - "ChequeBookApiClient"
+Cohesion: 0.19
+Nodes (8): ChequeBookService, Settings, ChequeBookApiClient, ChequeBookDefaults, ChequeBookRequestFactory, DuplicateChequeRequest, CreateChequeBookResponse, DuplicateChequeResponse
 
-### Community 120 - "PopupType"
-Cohesion: 0.07
-Nodes (26): org.openqa.selenium.support.ui.FluentWait, org.openqa.selenium.TimeoutException, DeductTdsClearConfirmAction, DeductTdsClearConfirmAction, CANCEL, PROCEED, fromString(), OnAccountClearConfirmAction (+18 more)
+### Community 120 - "org.openqa.selenium.By"
+Cohesion: 0.03
+Nodes (90): com.gsl.enums.LogCategory, org.openqa.selenium.By, org.openqa.selenium.Keys, org.openqa.selenium.WebElement, FrameworkConstants, ModuleContainers, FinanceSaveHeaderType, RESULT (+82 more)
 
-### Community 121 - "VoucherDomain.java"
-Cohesion: 0.07
-Nodes (28): com.gsl.pages.enums.Finance.Operations.Common.CommonVoucherActionsMenu, com.gsl.pages.enums.Finance.Operations.Common.CommonVoucherListColumn, com.gsl.pages.enums.Finance.Operations.Common.IVoucherGridAction, com.gsl.validation.snapshot.TableRule, additionalPersistenceTables(), excludesCommonAction(), excludesCommonListColumn(), getAddEditPageHeaderEnum() (+20 more)
+### Community 121 - "TdsMasterService"
+Cohesion: 0.09
+Nodes (7): Result, TdsBulkProvisioner, Context, TdsMasterApiClient, TdsMasterService, FakeTds, Override
 
 ### Community 122 - "RemoteLogCollector"
 Cohesion: 0.17
 Nodes (10): com.gsl.diagnostics.section.ServerRole, com.gsl.remote.fetcher.LogFetcher, LogParser, RemoteLogConfig, Override, RegexLogParser, Credentials, LogFetchRequest (+2 more)
 
-### Community 123 - "ChequeBookApiClient"
-Cohesion: 0.08
-Nodes (13): com.fasterxml.jackson.databind.JsonNode, BulkDataFiles, FinanceBulkDataFile, ChequeBookService, Settings, ChequeBookApiClient, ChequeBookDefaults, ChequeBookRequestFactory (+5 more)
+### Community 123 - "IVoucherGridAction"
+Cohesion: 0.12
+Nodes (18): APVoucherActionsMenu, APVoucherActionsMenu, WORKBENCH, dbOperationShortcode(), Override, CommonVoucherActionsMenu, CommonVoucherActionsMenu, ADD (+10 more)
 
-### Community 124 - "GeneralVoucherTag"
-Cohesion: 0.08
-Nodes (25): GeneralVoucherCombinationFilter, GeneralVoucherExecutionGroup, GeneralVoucherTag, ASSET, CREDIT_SIDE, DEBIT_SIDE, EXPENSE, INCOME (+17 more)
+### Community 124 - "com.gsl.enums.GlAccountType"
+Cohesion: 0.09
+Nodes (22): com.gsl.api.model.common.SimpleResultResponse, com.gsl.api.model.ledger.AccountGroupTreeNode, com.gsl.api.model.ledger.LedgerCreateRequest, com.gsl.api.model.ledger.LedgerCreationOutcome, com.gsl.api.model.ledger.LedgerSiteInfo, com.gsl.api.model.ledger.SiteLookupResult, com.gsl.enums.GlAccountType, Ledger ext hardcoded N to prevent extinct/hidden ledgers (+14 more)
 
 ### Community 125 - "SetupMenuType"
 Cohesion: 0.13
 Nodes (16): getGroup(), getName(), getShortCode(), Override, SetupMenuType, ASSIGN_ORGANIZATION_SITE, CHARGE, FORMS (+8 more)
 
-### Community 126 - "PricingManagementType"
-Cohesion: 0.22
-Nodes (9): Override, PricingManagementConverter, buildErrorMessage(), fromExcel(), Override, PricingManagementType, BATCH_SERIAL_WISE, ITEM_LEVEL (+1 more)
+### Community 126 - ".edited"
+Cohesion: 0.21
+Nodes (3): com.gsl.api.model.audit.AuditRow, ScenarioType, GeneralVoucherApiAuditChecks
 
-### Community 127 - ".stampInvocations"
-Cohesion: 0.15
-Nodes (8): GeneralVoucherEditCombinationFilter, GeneralVoucherEditCombinations, GeneralVoucherEditExecutionGroup, MANDATORY, REGRESSION_PHASE1, GeneralVoucherEditFixtureFactory, Override, Override
+### Community 127 - "NetworkConfig"
+Cohesion: 0.22
+Nodes (5): Config.LoadPolicy, Config.Sources, DefaultValue, Key, NetworkConfig
 
 ### Community 128 - "UserCredential"
-Cohesion: 0.07
-Nodes (33): ActiveUserEntry, EditGeneralVoucher, RevertGeneralVoucher, java.util.concurrent.LinkedBlockingQueue, org.openqa.selenium.support.events.WebDriverListener, ApiAuthStrategy, WebApiTokenAuthStrategy, FrontendDiagnosticsInjectorFactory (+25 more)
+Cohesion: 0.06
+Nodes (39): ActiveUserEntry, com.gsl.testdata.ExecutionSet, DataFormatter, EditGeneralVoucher, RevertGeneralVoucher, java.util.concurrent.locks.Condition, java.util.concurrent.locks.ReentrantLock, org.openqa.selenium.support.events.WebDriverListener (+31 more)
 
-### Community 129 - "OperationsMenuType"
-Cohesion: 0.13
-Nodes (15): OperationsMenuType, CANCEL_PURCHASE_ORDER, CANCEL_SERVICE_ORDER, CREDIT_NOTE, DEBIT_NOTE, DN_CN_RECONCILIATION, PURCHASE_INVOICE, PURCHASE_ORDER (+7 more)
+### Community 129 - "TdsNameQuery"
+Cohesion: 0.16
+Nodes (16): FinTdsExceptionDao, FinTdsExceptionDao, FinTdsTypeDao, FinTdsTypeDao, TdsNameQuery, TdsNameQuery, TdsNatureMode, TdsNatureMode (+8 more)
 
-### Community 131 - "StubApiServer"
-Cohesion: 0.10
-Nodes (8): com.sun.net.httpserver.HttpServer, org.testng.annotations.BeforeClass, ApiException, ChequeBookApiClientUnitTest, Canned, Seen, StubApiServer, VoucherLookupClientUnitTest
+### Community 130 - ".validate"
+Cohesion: 0.19
+Nodes (6): com.gsl.api.model.generalvoucher.GeneralVoucherDetailLine, DecimalFormat, GeneralVoucherExpenseIncomeDetail, ApiLineTitles, GeneralVoucherEditApiValidator, Result
 
-### Community 132 - ".waitForExtJS"
+### Community 131 - ".respond"
+Cohesion: 0.06
+Nodes (10): com.gsl.api.core.ApiException, com.sun.net.httpserver.HttpServer, org.testng.annotations.BeforeClass, org.testng.annotations.BeforeMethod, ApiException, ChequeBookApiClientUnitTest, Canned, Seen (+2 more)
+
+### Community 132 - ".sendKeys"
 Cohesion: 0.03
-Nodes (13): com.gsl.enums.WaitType, com.gsl.utils.ElementMeta, lombok.extern.slf4j.Slf4j, ItemAdd, APVoucherTdsAndNetPayable, ItemAddCategoryDescription, ItemAddFooter, ItemAddGeneral (+5 more)
+Nodes (11): lombok.extern.slf4j.Slf4j, ItemAdd, ItemAddCategoryDescription, ItemAddGeneral, ItemAddInventoryTracking, ItemAddOthers, ItemAddPOSBehaviour, ItemAddPricing (+3 more)
 
 ### Community 133 - "LogFetchResponse"
-Cohesion: 0.12
-Nodes (12): RemoteLogSection, Override, RemoteLogSection, HtmlLogFormatter, Override, LogFormatter, LogFetchResponse, LogFetchResponse (+4 more)
+Cohesion: 0.14
+Nodes (11): RemoteLogSection, Override, RemoteLogSection, HtmlLogFormatter, Override, LogFetchResponse, LogFetchResponse, SkipReason (+3 more)
 
 ### Community 134 - "GeneralVoucherExtentDescriptionLogger"
-Cohesion: 0.17
+Cohesion: 0.16
 Nodes (3): ChequeBankMatch, GeneralVoucherExtentDescriptionLogger, Override
 
 ### Community 135 - "VoucherDocumentLabels"
 Cohesion: 0.11
 Nodes (4): TdsNetPayableFieldAttribute, ARIA_VALUE_NOW, VoucherDocumentLabels, VoucherDocumentLabels
 
-### Community 136 - "VoucherListFooterBase"
-Cohesion: 0.08
-Nodes (9): APVoucherListFooter, ARVoucherListFooter, ARVoucherListFooter, VoucherGridPaginationFinder, VoucherListFooterBase, ContraVoucherListFooter, ContraVoucherListFooter, GeneralVoucherListFooter (+1 more)
+### Community 136 - ".created"
+Cohesion: 0.16
+Nodes (5): com.gsl.api.model.generalvoucher.CostCenterAllocation, ApiCheckRow, ApiChecks, GeneralVoucherApiStateChecks, Result
 
-### Community 137 - "TopModuleMenuComponent"
-Cohesion: 0.11
-Nodes (19): Page-Identity Verification, DashboardFactory, DashboardFactory, DashboardTitle, FinanceHomePage, FinanceTopMenuComponent, InventoryHomePage, InventoryTopMenuComponent (+11 more)
+### Community 137 - "ApVoucherUiSpec"
+Cohesion: 0.20
+Nodes (5): com.gsl.pages.pagecomponent.Finance.Operations.APVoucher.APVoucherDocumentInformation, com.gsl.pages.pagecomponent.Finance.Operations.APVoucher.APVoucherFooter, ApVoucherUiSpec, Override, UserColumn
 
 ### Community 138 - "WaitAnalysisSection"
 Cohesion: 0.20
@@ -1256,35 +1233,39 @@ Nodes (12): bullet_point.png (blue list-item bullet icon), collapseall.gif (coll
 
 ### Community 140 - "UiValidationReporter"
 Cohesion: 0.11
-Nodes (5): Pattern, UiValidationFailure, Node, UiValidationReporter, UiKnownIssue
+Nodes (4): Pattern, UiValidationFailure, Node, UiValidationReporter
 
-### Community 141 - "IVoucherGridAction"
-Cohesion: 0.08
-Nodes (23): java.util.concurrent.ConcurrentLinkedQueue, DbIdQueue, MenuOperationKey, APVoucherActionsMenu, APVoucherActionsMenu, WORKBENCH, dbOperationShortcode(), Override (+15 more)
+### Community 141 - "CoverageCatalog"
+Cohesion: 0.28
+Nodes (3): CoverageRow, CoverageCatalog, GeneralVoucherVariant
 
 ### Community 142 - ".getExtentTest"
 Cohesion: 0.15
-Nodes (13): com.gsl.config.AppLogPathsConfig, com.gsl.config.DataBaseConfig, com.gsl.config.ExcelDataConfig, com.gsl.reports.profile.BrowserConfig, com.gsl.reports.profile.DatabaseConfig, com.gsl.reports.profile.DiagnosticsConfig, com.gsl.reports.profile.NetworkConfig, com.gsl.reports.profile.PerformanceConfig (+5 more)
+Nodes (14): com.gsl.config.AppLogPathsConfig, com.gsl.config.DataBaseConfig, com.gsl.config.ExcelDataConfig, com.gsl.reports.profile.BrowserConfig, com.gsl.reports.profile.DatabaseConfig, com.gsl.reports.profile.DiagnosticsConfig, com.gsl.reports.profile.ExecutionConfig, com.gsl.reports.profile.NetworkConfig (+6 more)
 
 ### Community 143 - "EnvExcelPathConverter"
 Cohesion: 0.26
 Nodes (7): ConverterClass, EnvExcelPathConverter, ExcelDataConfig, Config.LoadPolicy, Config.Sources, DefaultValue, Key
 
 ### Community 144 - "LogCategory"
-Cohesion: 0.07
-Nodes (30): com.aventstack.extentreports.markuputils.Markup, com.gsl.enums.ReportSeverity, defaultSeverity(), LogCategory, BUSINESS, CONTEXT_SWITCH, DATA_BACKFILL, DB (+22 more)
+Cohesion: 0.04
+Nodes (46): com.gsl.enums.ReportSeverity, defaultSeverity(), LogCategory, BUSINESS, CONTEXT_SWITCH, DATA_BACKFILL, DB, FIELD_ENTRY (+38 more)
 
 ### Community 146 - "TargetOs"
-Cohesion: 0.11
-Nodes (10): org.openqa.selenium.Platform, SeleniumGridProvider, ConcurrencyCap, TargetOsResolver, DockerGridProvider, Override, parse(), TargetOs (+2 more)
+Cohesion: 0.08
+Nodes (13): com.gsl.diagnostics.DiagnosticSection, org.openqa.selenium.Platform, SeleniumGridProvider, ConcurrencyCap, TargetOsResolver, DriverCapabilitiesSection, Override, DockerGridProvider (+5 more)
 
-### Community 148 - "TdsNameQuery"
-Cohesion: 0.16
-Nodes (16): FinTdsExceptionDao, FinTdsExceptionDao, FinTdsTypeDao, FinTdsTypeDao, TdsNameQuery, TdsNameQuery, TdsNatureMode, TdsNatureMode (+8 more)
+### Community 147 - "com.gsl.validation.ui.UiValidationFailure"
+Cohesion: 0.07
+Nodes (13): com.gsl.pages.pagecomponent.Finance.Operations.Common.VoucherFooterBase, com.gsl.utils.ui.UiFieldState, com.gsl.validation.ui.UiComponentValidator.FieldSnapshot, com.gsl.validation.ui.UiValidationFailure, com.gsl.validation.ui.UiValidationLevel, FieldSnapshot, UiValidationFailure, VoucherDocumentInformationBase (+5 more)
 
-### Community 150 - ".getNetworkConfig"
+### Community 148 - "org.jdbi.v3.sqlobject.statement.SqlQuery"
 Cohesion: 0.05
-Nodes (18): Network, NetworkConfig, org.openqa.selenium.bidi.module.Network, org.openqa.selenium.bidi.network.Header, SuppressWarnings, PatternMatcherEngine, SeverityClassifier, BiDiNetworkCapture (+10 more)
+Nodes (21): org.jdbi.v3.sqlobject.statement.SqlQuery, AdmSiteOuDao, FinAccGrpDao, FinChqDetDao, FinChqMainDao, FinCostTagDao, FinPostDao, FinTagDao (+13 more)
+
+### Community 150 - "CdpNetworkCapture"
+Cohesion: 0.24
+Nodes (4): CdpNetworkCapture, Override, SuppressWarnings, PendingEntry
 
 ### Community 151 - "VoucherType"
 Cohesion: 0.16
@@ -1294,17 +1275,17 @@ Nodes (10): VoucherType, AmountPair, expectedHeaderAmount(), fromCode(), Overrid
 Cohesion: 0.13
 Nodes (17): detect(), parse(), parseAll(), UiElementType, BUTTON, CHECKBOX, DATE_FIELD, DISPLAY_FIELD (+9 more)
 
-### Community 153 - "ApVoucherEditPredicateFactory.java"
-Cohesion: 0.09
-Nodes (15): AdjustmentMismatchAction, ADJUST_MORE, NONE, UPDATE_PAYMENT_AMOUNT, SubLedgerRowIdentity, ApVoucherDetailLineEditTarget, EditShape, ADJUSTMENT_AMOUNT_CHANGE (+7 more)
+### Community 153 - "AdjustmentMismatchPlan"
+Cohesion: 0.14
+Nodes (8): AdjustmentMismatchAction, ADJUST_MORE, NONE, UPDATE_PAYMENT_AMOUNT, AdjustmentMismatchPlan, Step, AdjustmentSpec, DocAmount
 
 ### Community 154 - "ApVoucherTag"
 Cohesion: 0.09
 Nodes (21): ApVoucherExecutionGroup, ApVoucherExecutionGroup, MANDATORY, REGRESSION_PHASE1, REGRESSION_PHASE2, REGRESSION_PHASE3, ApVoucherTag, ADVANCE (+13 more)
 
 ### Community 155 - "FrameworkConfig"
-Cohesion: 0.14
-Nodes (7): com.gsl.reports.profile.ExecutionConfig, ConfigValidator, FrameworkConfig, Config.LoadPolicy, Config.Sources, DefaultValue, Key
+Cohesion: 0.08
+Nodes (12): AppLogPathsConfig, DataBaseConfig, ExecutionConfig, ReportConfig, SuppressWarnings, ConfigValidator, FrameworkConfig, Config.LoadPolicy (+4 more)
 
 ### Community 157 - "ReturnBehaviourType"
 Cohesion: 0.19
@@ -1314,69 +1295,77 @@ Nodes (11): Override, ReturnBehaviourConverter, buildErrorMessage(), fromExcel()
 Cohesion: 0.16
 Nodes (13): getGroup(), getName(), getShortCode(), Override, OperationsMenuType, AUDIT_ENTRY, AUDIT_PLAN, BUNDLE (+5 more)
 
-### Community 161 - "SnapshotValidationReporter"
-Cohesion: 0.12
-Nodes (11): AuditFieldCheckResult, AuditFieldShape, DELETE_ONLY, FULL, INSERT_ONLY, ROW_LEVEL, AuditTableCheckResult, ColumnCheckResult (+3 more)
+### Community 160 - ".render"
+Cohesion: 0.13
+Nodes (3): com.gsl.diagnostics.RootCause, FailureSummaryRenderer, ValidationBuffer (external)
 
-### Community 163 - "NetworkLogRecord"
-Cohesion: 0.07
-Nodes (18): NetworkLogSection, Override, NetworkLogSection, HarFileGenerator, NetworkJsErrorCorrelator, NetworkLogRecord, AdminApiPattern, PLACEHOLDER (+10 more)
+### Community 161 - "SnapshotValidationReporter"
+Cohesion: 0.11
+Nodes (12): AuditFieldCheckResult, AuditOperation, AuditFieldShape, DELETE_ONLY, FULL, INSERT_ONLY, ROW_LEVEL, AuditTableCheckResult (+4 more)
+
+### Community 162 - "FailureCategory"
+Cohesion: 0.09
+Nodes (18): com.gsl.validation.CombinedValidationError, FailureCategory, APP_REJECTION, ASSERTION, CIRCUIT_BREAKER, CLICK_BLOCKED, DATA_SHORTAGE, DB_ERROR (+10 more)
+
+### Community 163 - "ApiPattern"
+Cohesion: 0.12
+Nodes (13): Override, NetworkLogSection, AdminApiPattern, PLACEHOLDER, displayName(), Override, urlPatterns(), ApiPattern (+5 more)
 
 ### Community 164 - "PageStylingSpec.java"
 Cohesion: 0.25
 Nodes (4): PageStylingSpec, BREADCRUMB, READONLY_DISPLAY_FIELD, WINDOW_TITLE
 
 ### Community 165 - "ActualResultsLogger"
-Cohesion: 0.12
-Nodes (6): com.gsl.reports.FoldableSectionRenderer.Status, ActualResultsLogger, Mode, Pattern, Tally, UiNode
+Cohesion: 0.10
+Nodes (9): com.gsl.model.finance.FinCostTag, com.gsl.reports.FoldableSectionRenderer.Status, com.gsl.validation.snapshot.finance.AuditStateSummary, ActualResultsHolder, ActualResultsLogger, Mode, Pattern, Tally (+1 more)
 
 ### Community 166 - "ChangeClassification"
-Cohesion: 0.25
-Nodes (8): ChangeClassification, AUDIT_CHANGE, CASCADE_CHANGE, IGNORED, KNOWN_ISSUE, SYSTEM_CHANGE, UNEXPECTED_CHANGE, USER_CHANGE
+Cohesion: 0.15
+Nodes (9): ChangeClassification, AUDIT_CHANGE, CASCADE_CHANGE, IGNORED, KNOWN_ISSUE, SYSTEM_CHANGE, UNEXPECTED_CHANGE, USER_CHANGE (+1 more)
 
 ### Community 167 - "AdmDocSchemeCandidate"
-Cohesion: 0.14
-Nodes (9): VoucherDocSchemeSupport, ExhaustedDocSchemeBackfill, AdmDocSchemeCandidate, DocSchemeMode, AUTO, EXHAUSTED, MANUAL, DocSchemeResolver (+1 more)
+Cohesion: 0.16
+Nodes (8): VoucherDocSchemeSupport, AdmDocSchemeCandidate, DocSchemeMode, AUTO, EXHAUSTED, MANUAL, DocSchemeResolver, DocSchemeSelection
 
 ### Community 168 - "Handover: Common UI validation (GV / AP / AR) + run stability"
 Cohesion: 0.12
 Nodes (16): 1. Goals (as set by the user), 2. Working rules agreed with the user, 3. Build and run, 4. Architecture of the UI-validation standard, 5. Stability fixes made this session (rounds 17-23), 6. Facts verified in the database (staging idealdb, 172.22.4.4), 7. Open items (not started), 8. Debugging tips that worked (+8 more)
 
-### Community 169 - "FoldableSectionRenderer"
-Cohesion: 0.17
-Nodes (6): FoldableSectionRenderer, Status, FAIL, KNOWN_ISSUE, PASS, SKIP
+### Community 169 - "SshLogFetcher.java"
+Cohesion: 0.22
+Nodes (5): RemoteCommandException, LogFetcher (interface), LogFetcher, LogParser (interface), RetryPolicy
 
-### Community 170 - "createGrcScaled.js"
+### Community 170 - "config.js"
 Cohesion: 0.11
-Nodes (31): businessDataArr, runCreateDcFlow(), workDate(), businessDataArr, randomFallbackRate(), runCreateGrcFlow(), runCreateGrcFlowMulti(), uniqueSerial() (+23 more)
+Nodes (34): businessDataArr, runCreateDcFlow(), workDate(), businessDataArr, randomFallbackRate(), runCreateGrcFlow(), runCreateGrcFlowMulti(), uniqueSerial() (+26 more)
 
-### Community 171 - "GeneralVoucherPaymentVariant"
-Cohesion: 0.40
-Nodes (5): GeneralVoucherPaymentVariant, CASH, CHEQUE, NEFT_RTGS, NONE
+### Community 171 - "CashBankType"
+Cohesion: 0.11
+Nodes (14): CashBankType, CashBankType, BANK, CASH, fromSrctype(), GlAccountType, fromCode(), GlAccountType (+6 more)
 
-### Community 172 - "WmsBaseScreen"
-Cohesion: 0.27
-Nodes (7): io.appium.java_client.AppiumDriver, WmsBaseScreen, By, WebDriverWait, WmsBaseScreen, WmsLoginScreen, WmsLoginScreen
+### Community 172 - "org.openqa.selenium.support.ui.WebDriverWait"
+Cohesion: 0.26
+Nodes (8): io.appium.java_client.AppiumDriver, org.openqa.selenium.support.ui.WebDriverWait, WmsBaseScreen, By, WebDriverWait, WmsBaseScreen, WmsLoginScreen, WmsLoginScreen
 
-### Community 173 - "backfill/createChequeBook.js"
-Cohesion: 0.07
-Nodes (30): auditHistoryCalls, auditHistoryMs, auditListMs, runAuditReadsFlow(), stamp(), TABLES, chequeBookCount(), chequeBooksCreated (+22 more)
+### Community 173 - "endpoints.generated.js"
+Cohesion: 0.04
+Nodes (51): auditHistoryCalls, auditHistoryMs, auditListMs, runAuditReadsFlow(), stamp(), TABLES, chequeBookCount(), chequeBooksCreated (+43 more)
 
 ### Community 174 - "ReportConfig"
-Cohesion: 0.11
-Nodes (15): Config.LoadPolicy, Config.Sources, DefaultValue, Key, ReportConfig, Area, API, DB (+7 more)
+Cohesion: 0.26
+Nodes (5): Config.LoadPolicy, Config.Sources, DefaultValue, Key, ReportConfig
 
-### Community 176 - "DataBaseConfig"
-Cohesion: 0.27
-Nodes (4): DataBaseConfig, Config.LoadPolicy, Config.Sources, Key
+### Community 175 - ".mode"
+Cohesion: 0.16
+Nodes (10): Area, API, DB, UI, Mode, FAILURES_ONLY, FULL, OFF (+2 more)
 
-### Community 177 - "GlAccountType"
-Cohesion: 0.18
-Nodes (9): GlAccountType, fromCode(), GlAccountType, ASSET, EXPENSE, INCOME, LIABILITY, ExpenseIncomeDetailBase (+1 more)
+### Community 176 - ".error"
+Cohesion: 0.14
+Nodes (8): BrowserConfig, com.aventstack.extentreports.ExtentReports, BrowserResolver, DataBaseConfig, Config.LoadPolicy, Config.Sources, Key, PreSuiteHealthCheck
 
 ### Community 178 - "WinRmLogFetcher"
-Cohesion: 0.24
-Nodes (8): com.gsl.remote.filter.LogFilter, com.gsl.remote.parser.LogParser, LogFetcher, LogFetchRequest, LogFetchResponse, Override, ParseResult, WinRmLogFetcher
+Cohesion: 0.27
+Nodes (6): LogFetchRequest, LogFetchResponse, Override, ParseResult, WinRmLogFetcher, LogParser
 
 ### Community 179 - "FieldStyleSpec"
 Cohesion: 0.11
@@ -1387,52 +1376,48 @@ Cohesion: 0.38
 Nodes (8): mvnw script, clean(), die(), exec_maven(), hash_string(), set_java_home(), trim(), verbose()
 
 ### Community 181 - "apiGet"
-Cohesion: 0.11
-Nodes (35): attachmentFiles, businessDataArr, resolveEmpCode(), runCreateGeneralVoucherFlow(), workDate(), dc(), resolveUserMasterData(), runCreateUserFlow() (+27 more)
+Cohesion: 0.19
+Nodes (21): apBody(), arBody(), businessDataArr, fetchCashBank(), fetchReferenceSite(), fetchSubLedger(), fetchUdfValues(), fillCreated (+13 more)
 
-### Community 182 - ".build"
+### Community 182 - "AppLogPathsConfig"
+Cohesion: 0.32
+Nodes (5): org.aeonbits.owner.Config.DefaultValue, org.aeonbits.owner.Config.Key, AppLogPathsConfig, Config.LoadPolicy, Config.Sources
+
+### Community 183 - "VoucherSnapshot"
 Cohesion: 0.15
-Nodes (8): AppLogPathsConfig, org.aeonbits.owner.Config.DefaultValue, org.aeonbits.owner.Config.Key, ReportConfig, AppLogPathsConfig, Config.LoadPolicy, Config.Sources, RuntimeProfileBuilder
-
-### Community 183 - "PartyBulkDataFile.java"
-Cohesion: 0.11
-Nodes (11): UdfValueEntry, CityRef, PartyDefaults, Identity, PartyRequestFactory, TdsException, VendorMasterCreateRequest, BooleanResultResponse (+3 more)
-
-### Community 184 - ".warn"
-Cohesion: 0.07
-Nodes (13): AuditEvent, ConcurrentLinkedQueue, org.testng.xml.XmlTest, Override, SuiteDataLoader, Override, Override, DownloadUtils (+5 more)
+Nodes (7): AmountPair, Builder, RowExpectation, ScopedRule, GeneralVoucherCreateChangeSets, VoucherEditChangeSets, VoucherSnapshot
 
 ### Community 185 - "BrowserLogRecord"
-Cohesion: 0.12
-Nodes (9): BrowserLogRecord, FunctionalImpactAnalyzer, LogAttachment, LogSeverity, CRITICAL, IGNORE, INFO, WARNING (+1 more)
+Cohesion: 0.08
+Nodes (16): SuppressWarnings, BrowserLogRecord, Decision, FAIL, PASS, WARN, FunctionalImpactAnalyzer, LogAttachment (+8 more)
 
 ### Community 186 - "xe"
 Cohesion: 0.29
 Nodes (10): b(), ce(), le(), pe(), Re(), se(), Te(), ve() (+2 more)
 
-### Community 187 - "CoverageResult"
-Cohesion: 0.13
-Nodes (8): com.gsl.utils.dataprovider.fixture.finance.CoverageRow, com.gsl.validation.CombinedValidationError, org.apache.poi.xssf.usermodel.XSSFWorkbook, CoverageResult, CoverageWorkbookBuilder, JoinResult, Matched, CoverageCatalogTest
-
-### Community 188 - "com.gsl.testdata.Finance.Operations.Vouchers.Common.VoucherPaymentInfo"
-Cohesion: 0.09
-Nodes (11): ApVoucherDbContext, com.gsl.database.dao.finance.FinChqDetDao, com.gsl.database.dao.finance.FinChqMainDao, com.gsl.database.dao.finance.FinVchDetDao, com.gsl.model.finance.FinSl, com.gsl.testdata.Finance.Operations.Vouchers.APVoucher.SubLedgerInformation, com.gsl.testdata.Finance.Operations.Vouchers.Common.VoucherPaymentInfo, FinVchDetApValidator (+3 more)
+### Community 188 - "FinVchMain"
+Cohesion: 0.03
+Nodes (64): ActualResultsHolder, ApVoucherDbContext, com.gsl.database.dao.finance.FinChqDetDao, com.gsl.database.dao.finance.FinChqMainDao, com.gsl.database.dao.finance.FinPostDao, com.gsl.database.dao.finance.FinSlDao, com.gsl.database.dao.finance.FinTagDao, com.gsl.database.dao.finance.FinVchDetDao (+56 more)
 
 ### Community 189 - "ExecutionConfig"
 Cohesion: 0.21
 Nodes (5): ExecutionConfig, Config.LoadPolicy, Config.Sources, DefaultValue, Key
 
-### Community 193 - "CoverageWorkbookTest"
-Cohesion: 0.10
-Nodes (5): TestTitle, VoucherReportRows, CoverageWorkbookSampleTest, CoverageCatalogFixtures, CoverageWorkbookTest
+### Community 191 - "PerformanceTimingSection"
+Cohesion: 0.20
+Nodes (3): Override, PerformanceTimingSection, PerformanceLogger
+
+### Community 193 - "ChargeExtraTaxType"
+Cohesion: 0.23
+Nodes (9): ChargeExtraTaxConverter, Override, buildErrorMessage(), ChargeExtraTaxType, NO, YES, fromExcel(), Override (+1 more)
 
 ### Community 194 - ".getApiConfig"
-Cohesion: 0.22
-Nodes (4): K6Scripts, Kind, BACKFILL, PERFORMANCE
+Cohesion: 0.14
+Nodes (7): BulkDataProvisioner, Override, K6ProcessBulkDataProvisioner, K6Scripts, Kind, BACKFILL, PERFORMANCE
 
-### Community 195 - "K6Result"
-Cohesion: 0.10
-Nodes (11): FinanceBulkProvisioner, K6Result, K6Runner, fromExitCode(), K6Status, OTHER_FAILURE, PASSED, SCRIPT_ERROR (+3 more)
+### Community 195 - "K6Runner"
+Cohesion: 0.16
+Nodes (4): com.gsl.api.bulk.K6Result, K6Result, K6Runner, K6RunnerUnitTest
 
 ### Community 196 - "ChequeEdgeCase"
 Cohesion: 0.25
@@ -1442,49 +1427,53 @@ Nodes (3): ChequeEdgeCase, Override, ChequeEdgeCases
 Cohesion: 0.31
 Nodes (9): Bt(), l(), $e(), Ee(), l(), M(), R(), t() (+1 more)
 
-### Community 198 - "FinTagDao"
-Cohesion: 0.09
-Nodes (7): FinTagDao, CapturedTag, FinTag, AdjAmtCascadeValidator, VoucherDbContext, AdjustmentTotalsValidator, FinTagValidator
-
-### Community 199 - "DocumentMessageBox"
-Cohesion: 0.05
-Nodes (31): TdsAutoReleaseBusinessLogic, TdsAutoReleaseAction, CONTINUE, NO, DocumentMessageBoxMessage, ADJUSTMENT_AMOUNT_MISMATCH_CONFIRMATION, AUTO_POST_SAME_USER_ALERT, AUTO_TDS_JOURNAL_PROMPT (+23 more)
+### Community 198 - ".loadAll"
+Cohesion: 0.21
+Nodes (5): K6UsersExport, compare(), UserPairDataSupplier, K6UsersExportTest, SuppressWarnings
 
 ### Community 200 - "ActionTrailSection"
 Cohesion: 0.36
 Nodes (3): ActionTrailSection, ActionTrailSection, Override
 
-### Community 201 - "ISubModule"
-Cohesion: 0.04
-Nodes (39): org.testng.IMethodInstance, AppOperation, ADD, AUTORELEASE, DELETE, EDITGRP, EDITLEGGRP, EDITLEGSEQ (+31 more)
+### Community 201 - "ExpiryManagementType"
+Cohesion: 0.11
+Nodes (18): ExpiryManagementConverter, Override, InventoryItemConverter, Override, buildErrorMessage(), ExpiryManagementType, NO, YES (+10 more)
 
-### Community 204 - "config.js"
+### Community 202 - "VoucherReportData"
+Cohesion: 0.11
+Nodes (8): forDomain(), PostSaveDialogHandler, AP, AR, GV, VoucherReportData, VoucherScenarioType, VoucherScenarioType
+
+### Community 203 - "data/business: files, readers, keys no reader mentions"
 Cohesion: 0.12
-Nodes (27): listAllAppUsers(), verifyPerfTestLogin(), workDate(), authHeaders(), authMode, debugLog(), killSession(), parseErrorDescription() (+19 more)
+Nodes (16): attachments (tracked in git), data/business: files, readers, keys no reader mentions, dc.json  readers: flows/createDc.js, ecommerceBillingByBrand.json  readers: flows/importEcommerceBilling.js, erp/config + other files and who references them, generalVoucher.json  readers: flows/createGeneralVoucher.js, flows/fillDocSchemeVoucher.js, grc.json  readers: flows/createGrc.js, scenarios/backfill/createGrcScaled.js, item.json  readers: flows/createItem.js (+8 more)
 
-### Community 205 - "CommonVoucherListColumn"
-Cohesion: 0.09
-Nodes (27): CommonVoucherListColumn, columnIdXPath(), dataType(), headerText(), Override, mandatory(), resolveFor(), IVoucherListColumn (+19 more)
+### Community 204 - "verifyPerfUsers.js"
+Cohesion: 0.36
+Nodes (6): listAllAppUsers(), verifyPerfTestLogin(), workDate(), businessDataArr, NAME_PATTERN, options
 
-### Community 206 - "ColumnRule"
-Cohesion: 0.07
-Nodes (27): Severity, ColumnRule, ColumnRuleEngine, ColumnCheckResult, compareOrdered(), ComparisonStrategy, CURRENT_TIMESTAMP_TOLERANCE, CURRENT_USER (+19 more)
+### Community 205 - "ColumnDataType"
+Cohesion: 0.05
+Nodes (54): APVoucherListColumn, APVoucherListColumn, BRS_DATE, ON_ACCOUNT, PAYMENT_AMT_CR, SL_NAME, SLID, columnIdXPath() (+46 more)
+
+### Community 206 - "DiffEngine.java"
+Cohesion: 0.08
+Nodes (25): com.gsl.validation.snapshot.RowMatchStrategy, ChangeExpectation, DELETE, IGNORE, INSERT, MANDATORY, MUST_CHANGE, MUST_NOT_CHANGE (+17 more)
 
 ### Community 207 - "Javadoc pass progress"
 Cohesion: 0.17
 Nodes (11): Enums, Flagged for human review (TODO-confirm notes), Foundational, Javadoc pass progress, Model/API, New/drifted packages (discovered 2026-09-26 audit — not in original plan), Pages, Testdata (+3 more)
 
+### Community 208 - "ServiceInvoiceAdhocApiScenarioType"
+Cohesion: 0.07
+Nodes (26): ServiceInvoiceAdhocApiFixtureFactory, ServiceInvoiceAdhocApiScenarioType, CALCULATE_SERVICE_CHARGES_NEGATIVE_INVALID_VENDOR_SITE, CALCULATE_SERVICE_CHARGES_POSITIVE, CALCULATE_TDS_RATE_AND_AMOUNT_NEGATIVE_INVALID_VENDOR, CALCULATE_TDS_RATE_AND_AMOUNT_POSITIVE, CHECK_LEDGER_TAGGED_NEGATIVE_INVALID_GLCODE, CHECK_LEDGER_TAGGED_POSITIVE (+18 more)
+
 ### Community 210 - "InventoryManagementSelectionOption"
 Cohesion: 0.33
 Nodes (4): InventoryManagementSelectionOption, BATCH_WISE, ITEM_WISE, SERIAL_WISE
 
-### Community 211 - "WMSMenuType"
-Cohesion: 0.14
-Nodes (15): getGroup(), getName(), getShortCode(), Override, WMSMenuType, BIN_ADJUSTMENT, BIN_ASSORTMENT, BIN_COUNT (+7 more)
-
-### Community 212 - "SlNameWithId model (external)"
-Cohesion: 0.83
-Nodes (3): DocumentSelectionResult, PendingSlDocument model (external), SlNameWithId model (external)
+### Community 211 - ".service"
+Cohesion: 0.33
+Nodes (3): ChequeBookServiceUnitTest, FakeClient, Override
 
 ### Community 213 - "TestEnvironment"
 Cohesion: 0.10
@@ -1498,33 +1487,25 @@ Nodes (16): java.util.function.LongFunction, Action, CREATE, DELETE, RELEASE, RE
 Cohesion: 0.40
 Nodes (4): BrowserLogMode, AUDIT, SMART, STRICT
 
-### Community 216 - "ActualResultsLogger.java"
+### Community 217 - "EditShape"
+Cohesion: 0.40
+Nodes (5): EditShape, ADD_NEW_LINE, GL_TYPE_TRANSITION, IN_PLACE, SITE_SPLIT_ONLY
+
+### Community 218 - ".getWaitConfig"
 Cohesion: 0.04
-Nodes (53): com.gsl.enums.Finance.Operations.APVoucher.DeductTdsClearConfirmAction, com.gsl.enums.PaymentSelectionType, com.gsl.testdata.Finance.Operations.Vouchers.ARVoucher.SubLedgerInformationBase, com.gsl.testdata.Finance.Operations.Vouchers.Common.VoucherSubLedgerRow, com.gsl.testdata.InvocationData, com.gsl.testdata.MasterTestData, com.gsl.utils.dataprovider.fixture.finance.NegativeValidation, com.gsl.utils.dataprovider.fixture.finance.VoucherEditEntryMethod (+45 more)
-
-### Community 217 - "DetailLineEditTarget"
-Cohesion: 0.33
-Nodes (6): DetailLineEditTarget, EditShape, ADD_NEW_LINE, GL_TYPE_TRANSITION, IN_PLACE, SITE_SPLIT_ONLY
-
-### Community 218 - "VoucherSubLedgerInformationBase"
-Cohesion: 0.04
-Nodes (21): com.gsl.enums.Finance.Operations.APVoucher.OnAccountMode, com.gsl.pages.Finance.Operations.Common.ApPaymentInformationPopup, com.gsl.pages.Finance.Operations.Common.DocumentPopup, Observation, ApPaymentInformationPopup, DocumentPopup, ChequeRegisterPaymentInformationPopup, Override (+13 more)
-
-### Community 219 - ".switchTo"
-Cohesion: 0.11
-Nodes (13): com.gsl.enums.PlatformType, com.gsl.enums.TestExecution, ContextOrchestrator, TestExecution, API, MOBILE, WEB, BaseTest (+5 more)
+Nodes (20): AdjustmentAmountSnapshot, AdjustmentEntry, com.gsl.pages.pagecomponent.Finance.Common.AdjustmentEntryParent, com.gsl.testdata.Finance.Operations.Vouchers.Common.AdjustmentMismatchPlan, com.gsl.testdata.Finance.Operations.Vouchers.Common.AdjustmentSpec, DocumentMessageBox, DocumentPopup, PaymentInfoCheckWarning (+12 more)
 
 ### Community 220 - "LogEntry"
 Cohesion: 0.11
-Nodes (20): LogFilter, Override, KeywordTimeWindowFilter, LogFilter (interface), FunctionalInterface, LogFilter, LogEntry, LogFormat (+12 more)
+Nodes (19): LogFilter, Override, KeywordTimeWindowFilter, LogFilter (interface), FunctionalInterface, LogFilter, LogFormatter, LogEntry (+11 more)
 
 ### Community 221 - "ft"
 Cohesion: 0.40
 Nodes (5): ct(), ft(), U(), ut(), X()
 
-### Community 222 - "GeneralVoucherEditVariant"
-Cohesion: 0.07
-Nodes (26): com.gsl.testdata.Finance.Operations.Vouchers.GeneralVoucher.DetailLineEditTarget, com.gsl.testdata.Finance.Operations.Vouchers.GeneralVoucher.ExpenseIncomeDetail, com.gsl.utils.dataprovider.fixture.finance.GeneralVoucherEditVariant, EditShape, GeneralVoucherEditExecutionGroup, PaymentInfoDateScenario, PaymentModeShape, GeneralVoucherEditVariant (+18 more)
+### Community 222 - "MergedFinanceGeneralVoucherData"
+Cohesion: 0.03
+Nodes (73): com.gsl.model.finance.FinVchMain, com.gsl.reports.GeneralVoucherIncomeExpenseRowView, com.gsl.testdata.Finance.Operations.Vouchers.GeneralVoucher.DetailLineEditTarget, com.gsl.testdata.Finance.Operations.Vouchers.GeneralVoucher.ExpenseIncomeDetail, com.gsl.testdata.Finance.Operations.Vouchers.GeneralVoucher.PaymentInfoEditTarget, com.gsl.testdata.Finance.Operations.Vouchers.GeneralVoucher.SiteAllocation, com.gsl.testdata.InvocationData, com.gsl.testdata.MasterTestData (+65 more)
 
 ### Community 223 - "OrganizationMenuType"
 Cohesion: 0.15
@@ -1542,169 +1523,153 @@ Nodes (4): be(), Dt(), p(), w()
 Cohesion: 0.22
 Nodes (8): OnAccountMode, OnAccountMode, ADVANCE, DOCUMENT, from(), OnAccountValues, NO, YES
 
-### Community 227 - "endpoints.generated.js"
-Cohesion: 0.07
-Nodes (26): dataArr, docAdjPendingMs, docAdjReads, docAdjReferenceMs, runDocumentAdjustmentReadsFlow(), targetCount(), Audit, Auth (+18 more)
-
-### Community 229 - "SetupMenuType"
-Cohesion: 0.13
-Nodes (15): SetupMenuType, ACCOUNTCLASS, ACCOUNTGROUP, CHEQUEBOOK, FINANCIALBUDGET, LEDGER, NARRATION, OPENINGLEDGER (+7 more)
+### Community 227 - "MaterialTypeType"
+Cohesion: 0.20
+Nodes (10): Override, MaterialTypeConverter, buildErrorMessage(), fromExcel(), Override, MaterialTypeType, FINISHED_GOODS, RAW_MATERIALS (+2 more)
 
 ### Community 230 - "PooledSession"
-Cohesion: 0.07
-Nodes (13): Failure Classification, PooledSession, FailureCategory, BROWSER_FAILURE, ENVIRONMENT_FAILURE, NAVIGATION_FAILURE, SESSION_FAILURE, TEST_FAILURE (+5 more)
+Cohesion: 0.10
+Nodes (6): java.util.concurrent.LinkedBlockingQueue, PooledSession, PooledSession, SessionPool, UserPoolAcquisitionTimeoutException, ColdStartTimeoutTest
 
 ### Community 231 - "CustomMetricsSection"
 Cohesion: 0.22
 Nodes (3): CustomMetricsSection, Override, SuppressWarnings
 
-### Community 259 - "PopupOutcome"
-Cohesion: 0.50
-Nodes (4): PopupOutcome, EXPECTED, MAYBE, UNEXPECTED
+### Community 259 - "TransferOutApiScenarioType.java"
+Cohesion: 0.09
+Nodes (19): com.gsl.api.model.transferout.DcSearchResult, com.gsl.api.model.transferout.TransferOutCreateRequest, com.gsl.api.model.transferout.TransferOutCreateResponse, TransferOutApiClient, TransferOutApiFixtureFactory, execute(), getKind(), TransferOutApiScenarioType (+11 more)
 
 ### Community 276 - "EnvResolver"
-Cohesion: 0.11
-Nodes (5): DataBaseConfig, Override, EnvResolver, Secrets, EnvScopedPath
+Cohesion: 0.18
+Nodes (3): Override, EnvResolver, EnvScopedPath
 
-### Community 277 - "CoverageCatalog"
-Cohesion: 0.28
-Nodes (3): CoverageRow, CoverageCatalog, GeneralVoucherVariant
+### Community 277 - ".authResultFor"
+Cohesion: 0.11
+Nodes (13): ApiAuthStrategy, AuthResult, Override, PublicApiOAuth2Strategy, AuthResult, Override, WebApiSsoAuthStrategy, AuthResult (+5 more)
 
 ### Community 278 - "Windows Grid readiness"
 Cohesion: 0.33
 Nodes (5): Checklist to enable later, Known risks, What already exists in code, Why it is not enabled, Windows Grid readiness
 
 ### Community 279 - "FlakySummarySection"
-Cohesion: 0.09
-Nodes (11): FlakySummarySection, FlakySummarySection, Override, StepTimelineSection, Override, StepTimelineSection, Override, RetryHistoryBuffer (+3 more)
+Cohesion: 0.16
+Nodes (5): FlakySummarySection, FlakySummarySection, Override, RetryHistoryBuffer, RetryRecord
 
-### Community 280 - "AddAccountClassFieldLabel"
-Cohesion: 0.40
-Nodes (3): AddAccountClassFieldLabel, CLASS_NAME, CLASS_TYPE
+### Community 280 - "PricingManagementType"
+Cohesion: 0.22
+Nodes (9): Override, PricingManagementConverter, buildErrorMessage(), fromExcel(), Override, PricingManagementType, BATCH_SERIAL_WISE, ITEM_LEVEL (+1 more)
 
-### Community 282 - "GeneralVoucherAdd"
-Cohesion: 0.07
-Nodes (14): com.gsl.pages.Finance.Operations.Common.AllocateSitesPopup, com.gsl.pages.pagecomponent.Finance.Operations.GeneralVoucher.GeneralVoucherDocumentInformation, com.gsl.pages.pagecomponent.Finance.Operations.GeneralVoucher.GeneralVoucherFooter, com.gsl.testdata.Finance.Operations.Vouchers.GeneralVoucher.PaymentInformation, GeneralVoucherFooter, FilledFormUiRecorder, GeneralVoucherAdd, AllocateSitesPopup (+6 more)
+### Community 282 - ".node"
+Cohesion: 0.16
+Nodes (6): com.gsl.testdata.Finance.Operations.Vouchers.GeneralVoucher.PaymentInformation, FilledFormUiRecorder, AllocateSitesPopup, Override, PaymentInformationPopup, UiValidationScope
 
-### Community 283 - "org.openqa.selenium.By"
-Cohesion: 0.02
-Nodes (73): org.openqa.selenium.By, ModuleContainers, Loc, locator(), scopedLocator(), menuOptionLocator(), FinanceVoucherListPageHeader, FinanceVoucherListPageHeader (+65 more)
+### Community 283 - "java.lang.annotation.Retention"
+Cohesion: 0.44
+Nodes (6): java.lang.annotation.Retention, java.lang.annotation.Target, FrameworkValidation, LogStep, TestCaseId, RuleTest.executeRules()
 
-### Community 284 - ".getDriver"
-Cohesion: 0.04
-Nodes (14): ScreenshotMetadata, By, PopupHandler, PopupReporter, PopupResult, PopupOutcome, ActionUtils, Actions (+6 more)
+### Community 285 - "com.gsl.annotations.LogStep"
+Cohesion: 0.05
+Nodes (13): APVoucherListFooter, APVoucherListGridHeader, ARVoucherListFooter, ARVoucherListGridHeader, com.gsl.annotations.LogStep, DocumentPopup, Loc, SelectDocumentPopup (+5 more)
 
-### Community 286 - "VoucherSaveFlowSteps.java"
-Cohesion: 0.20
-Nodes (3): UiValidationFailure, UiFailureCollector, UiSoftAssertGuardTest
-
-### Community 288 - "GeneralVoucherScenarioType"
+### Community 286 - "org.testng.asserts.SoftAssert"
 Cohesion: 0.18
-Nodes (11): GeneralVoucherScenarioType, MIXED_TYPES, NEG_CASH_POST_DATED, NEG_DOC_SCHEME_EXHAUSTED, NEG_SITE_ALLOCATION_CROSS_OU, NEG_SITE_ALLOCATION_PENDING, NEG_SITE_NOT_ALLOCATED, NEG_SUBLEDGER_REQUIRED (+3 more)
+Nodes (4): org.testng.asserts.SoftAssert, UiValidationFailure, UiFailureCollector, UiSoftAssertGuardTest
 
-### Community 289 - ".resolveDocumentAdjustmentCandidate"
-Cohesion: 0.17
-Nodes (8): com.gsl.utils.dataprovider.fixture.finance.ApVoucherEditScenarioType, com.gsl.utils.dataprovider.fixture.finance.ApVoucherTagState, ApVoucherTagStateClaimSupport, Override, DbApVoucherEditDataSource, CapturedTag, Override, Override
+### Community 288 - "GvPaymentInformationPopup"
+Cohesion: 0.25
+Nodes (6): GvPaymentInformationPopup, Override, UiFieldState, DISABLED, EDITABLE, READONLY
 
 ### Community 292 - "Comment-Tag Convention (Better Comments)"
 Cohesion: 0.40
 Nodes (4): Comment-Tag Convention (Better Comments), IDE setup, The rule, What NOT to tag
 
-### Community 296 - ".ensureCreatedAndMenuTagged"
-Cohesion: 0.18
-Nodes (6): DocSchemeBulkProvisioner, SchemeRef, DocSchemeProvisioner, Result, Spec, DocSchemeBulkProvisionerUnitTest
-
 ### Community 297 - "Region"
-Cohesion: 0.16
+Cohesion: 0.15
 Nodes (11): FakerConfig, Config.LoadPolicy, Config.Sources, DefaultValue, Key, FakerContext, Region, FOREIGN (+3 more)
 
-### Community 300 - ".load"
-Cohesion: 0.22
-Nodes (5): OptionalColumnMerger Case Study, ExcelApVoucherDataSource, DocumentInformation, Override, OptionalColumnMerger
+### Community 299 - ".elementDisappear"
+Cohesion: 0.07
+Nodes (8): SetupMenuType, CategoryAdd, CategoryAdd, OperationsHomePage, OperationsSideMenuComponent, SuppressWarnings, NavigationLogger, PerformanceSummaryStats
 
-### Community 301 - "apiPost"
-Cohesion: 0.17
-Nodes (21): businessDataArr, runAllocateItemBatchToCloudMposSiteFlow(), runAllocateItemToCloudMposSiteFlow(), workDate(), runCloudMposSiteAllocationChain(), businessDataArr, padNum(), runCreateCloudMposSiteFlow() (+13 more)
+### Community 300 - "ServerUtilSection"
+Cohesion: 0.22
+Nodes (5): ServerRole, APP, DB, Override, ServerUtilSection
+
+### Community 301 - "useSharedAuth"
+Cohesion: 0.11
+Nodes (27): businessDataArr, resolveConnectedAppInfo(), runAllocateItemBatchToCloudMposSiteFlow(), runAllocateItemToCloudMposSiteFlow(), workDate(), runCloudMposSiteAllocationChain(), businessDataArr, padNum() (+19 more)
 
 ### Community 302 - "BackfillStepLabel"
 Cohesion: 0.17
 Nodes (11): BackfillStepLabel, BackfillStepLabel, CREATE_AP_VOUCHER, CREATE_AR_VOUCHER, CREATE_DC, CREATE_GRC, CREATE_ITEM, CREATE_SERVICE_INVOICE_ADHOC (+3 more)
 
-### Community 308 - "Product_DefintionMenuType"
-Cohesion: 0.08
-Nodes (25): getGroup(), getName(), getShortCode(), Override, Product_DefintionMenuType, ARTICLE, ATTRIBUTE, CATEGORY (+17 more)
-
-### Community 309 - "Completeness"
-Cohesion: 0.12
-Nodes (10): atLeast(), Completeness, FULL, MINIMAL, TYPICAL, FieldLimits, Override, MixedPartyGenerator (+2 more)
-
-### Community 314 - "ReportLogger.java"
-Cohesion: 0.05
-Nodes (87): BooleanSupplier, com.gsl.pages.Common.DocumentMessageBox, com.gsl.pages.enums.Finance.Operations.Common.PaymentPanelField, com.gsl.pages.Finance.Operations.Common.AdjustmentAmountSnapshot, com.gsl.pages.Finance.Operations.Common.ReferenceSiteWiseFIFOPopup, com.gsl.pages.Finance.Operations.Common.SelectDocumentPopup, com.gsl.pages.Finance.Operations.Common.SubLedgerRowIdentity, com.gsl.pages.pagecomponent.Finance.Common.CashBankParent (+79 more)
-
-### Community 315 - "MergedFinanceApVoucherData"
+### Community 309 - "PartyBulkDataFile.java"
 Cohesion: 0.06
-Nodes (22): AdjustmentMismatchPlan, ApVoucherDetailLineEditTarget, ApVoucherPaymentInfoEditTarget, InvocationData, InvoiceScoped, ApVoucherEditScenarioType, CapturedTag, DocumentInformation (+14 more)
+Nodes (21): com.fasterxml.jackson.databind.JsonNode, com.gsl.api.model.subledgerothers.FinSlGlEntry, UdfValueEntry, CityRef, PartyDefaults, Identity, PartyRequestFactory, CustomerCreateRequest (+13 more)
 
-### Community 316 - ".validateCommonHeaderFields"
-Cohesion: 0.14
-Nodes (5): com.gsl.enums.VoucherType, FinNarDao, FinNar, VoucherDocumentHeader, FinVchMainBaseValidator
+### Community 313 - "ResultCollector"
+Cohesion: 0.13
+Nodes (3): CoverageResult, ResultCollector, UserPoolStatusRow
+
+### Community 314 - "DbAvailabilityConfigTest.java"
+Cohesion: 0.32
+Nodes (5): from(), TestDataSourceMode, API, DB, EXCEL
+
+### Community 315 - "FinanceVoucherListPageHeader"
+Cohesion: 0.25
+Nodes (7): FinanceVoucherListPageHeader, FinanceVoucherListPageHeader, AP, AR, CONTRA, GV, scopedToolbarButtonLocator()
 
 ### Community 318 - "VoucherReleaseStatus.java"
 Cohesion: 0.22
 Nodes (7): fromCode(), Override, toString(), VoucherReleaseStatus, NEVER_POSTED, POSTED, UNPOSTED
 
-### Community 319 - "ApiSessionBundle"
-Cohesion: 0.03
-Nodes (39): com.gsl.api.model.common.SimpleResultResponse, com.gsl.api.model.ledger.AccountGroupTreeNode, com.gsl.api.model.ledger.LedgerCreateRequest, com.gsl.api.model.ledger.LedgerCreationOutcome, com.gsl.api.model.ledger.LedgerSiteInfo, com.gsl.api.model.ledger.SiteLookupResult, com.gsl.api.model.subledgerothers.SubledgerClassLookupResult, com.gsl.api.model.subledgerothers.SubLedgerOthersCreateRequest (+31 more)
-
-### Community 320 - "GeneralVoucherExecutionGroup"
-Cohesion: 0.40
-Nodes (5): GeneralVoucherExecutionGroup, MANDATORY, REGRESSION_PHASE1, REGRESSION_PHASE2, REGRESSION_PHASE3
+### Community 320 - "ComparisonStrategy"
+Cohesion: 0.13
+Nodes (15): ComparisonStrategy, CURRENT_TIMESTAMP_TOLERANCE, CURRENT_USER, EXACT, EXPECTED_CALCULATION, EXPECTED_DELTA, EXPECTED_VALUE, GREATER_THAN (+7 more)
 
 ### Community 321 - "DocSchemeAdminApiClient"
-Cohesion: 0.17
-Nodes (4): AccountingPeriod, DocSchemeAdminApiClient, NewScheme, DocSchemeRequestFactory
+Cohesion: 0.10
+Nodes (11): DocSchemeBulkProvisioner, Result, AccountingPeriod, DocSchemeAdminApiClient, NewScheme, SchemeRef, DocSchemeProvisioner, Result (+3 more)
 
-### Community 322 - "VoucherRevertOutcome"
-Cohesion: 0.06
-Nodes (31): APVoucherListFooter, APVoucherListGridHeader, ARVoucherListFooter, ARVoucherListGridHeader, com.gsl.pages.pagecomponent.Finance.Operations.APVoucher.APVoucherListFooter, com.gsl.pages.pagecomponent.Finance.Operations.APVoucher.APVoucherListGridHeader, com.gsl.pages.pagecomponent.Finance.Operations.ARVoucher.ARVoucherListFooter, com.gsl.pages.pagecomponent.Finance.Operations.ARVoucher.ARVoucherListGridHeader (+23 more)
+### Community 322 - "GeneralVoucherListPage"
+Cohesion: 0.10
+Nodes (18): com.gsl.enums.PopupType, com.gsl.pages.enums.Finance.Operations.Common.CommonVoucherActionsMenu, com.gsl.pages.enums.Finance.Operations.Common.IVoucherGridAction, com.gsl.pages.pagecomponent.Finance.Operations.GeneralVoucher.GeneralVoucherListFooter, com.gsl.pages.pagecomponent.Finance.Operations.GeneralVoucher.GeneralVoucherListGridHeader, GeneralVoucherListFooter, GeneralVoucherListGridHeader, ApiFlow (+10 more)
 
 ### Community 323 - "MergedReceiptData"
-Cohesion: 0.11
-Nodes (4): Override, MergedReceiptData, ScanItem, ScanItemWithDetails
+Cohesion: 0.15
+Nodes (4): Override, MergedReceiptData, ItemDetail, ScanItemWithDetails
 
 ### Community 324 - "UiValidationFailure"
-Cohesion: 0.04
-Nodes (22): FooterMode, ADD, EDIT_UNPOSTED, POSTED, of(), DocumentInformation, APVoucherFooter, ARVoucherFooter (+14 more)
+Cohesion: 0.07
+Nodes (13): com.gsl.pages.enums.Finance.Operations.Common.FooterMode, DocumentInformation, GeneralVoucherDocumentInformation, Override, Status, FAIL, KNOWN_ISSUE, PASS (+5 more)
 
-### Community 325 - "GridColumnKind.java"
-Cohesion: 0.50
-Nodes (3): GridColumnKind, DEFAULT, USER
+### Community 325 - "FakerUtils"
+Cohesion: 0.10
+Nodes (9): com.gsl.utils.dataprovider.fixture.finance.ApVoucherEditScenarioType, com.gsl.utils.dataprovider.fixture.finance.ApVoucherTagState, Override, ApVoucherTagStateClaimSupport, Override, DbApVoucherEditDataSource, CapturedTag, Override (+1 more)
 
 ### Community 328 - "DocPartialKind"
 Cohesion: 0.22
 Nodes (9): DocPartialKind, ADJUST_MORE_FIFO, ADJUST_MORE_REFSITE_FIFO, ADJUST_MORE_SELECT_DOC, ADJUST_MORE_THEN_UPDATE, MULTI_DOC_UPDATE, OVER_PENDING, PER_DOC_LESS_THAN_PENDING (+1 more)
 
-### Community 329 - "WebApiSessionClient.java"
-Cohesion: 0.19
-Nodes (9): lombok.ToString, PublicApiAuthDefaults, ClientCredentialsTokenRequest, OAuthTokenResponse, KillSessionQuery, LogoutQuery, PasswordTokenRequest, LogoutResponse (+1 more)
+### Community 329 - "MergedReceiptDataSupplier"
+Cohesion: 0.47
+Nodes (3): MergedReceiptDataSupplier, DataSupplierTest, DataSupplierTest
 
 ### Community 330 - "FinanceVoucherAddEditPageHeader"
 Cohesion: 0.25
 Nodes (5): FinanceVoucherAddEditPageHeader, AP, AR, CONTRA, GV
 
-### Community 331 - "PartyBulkProvisioner"
+### Community 331 - "com.github.javafaker.Faker"
+Cohesion: 0.32
+Nodes (4): com.github.javafaker.Faker, Faker, ForeignPartyGenerator, Faker
+
+### Community 332 - ".fillCommonFields"
+Cohesion: 0.08
+Nodes (10): com.gsl.testdata.Finance.Operations.Vouchers.ARVoucher.DocumentInformation, VoucherDocumentFormLabel, ON_ACCOUNT, CashBankParent, CashBankPopup, Loc, TdsNameParent, TdsNamePopup (+2 more)
+
+### Community 333 - "Kind"
 Cohesion: 0.20
-Nodes (3): PartyBulkProvisioner, Result, PartyBulkProvisionerUnitTest
-
-### Community 332 - "CashBankParent"
-Cohesion: 0.05
-Nodes (15): VoucherDocumentFormLabel, getFieldLabel(), Override, VoucherDocumentFormLabel, ON_ACCOUNT, CashBankParent, CashBankPopup, Loc (+7 more)
-
-### Community 333 - "CoverageSheetWriter.java"
-Cohesion: 0.09
-Nodes (18): Kind, org.apache.poi.ss.util.CellRangeAddress, org.apache.poi.xssf.usermodel.XSSFChart, org.apache.poi.xssf.usermodel.XSSFPivotTable, Series, XlsxCharts, Kind, DATETIME (+10 more)
+Nodes (9): Kind, DATETIME, DECIMAL1, DECIMAL2, INT, LINK, PERCENT, TEXT (+1 more)
 
 ### Community 334 - "UI validation: one common stage for every voucher"
 Cohesion: 0.50
@@ -1726,129 +1691,109 @@ Nodes (6): VoucherEditDateVariant, CROSS_YEAR_INVALID, FIRST_DAY, FUTURE_DATE, L
 Cohesion: 0.20
 Nodes (10): CommonButton, ACCEPT, ADD, CANCEL, CONTINUE, NO, OK, PROCEED (+2 more)
 
+### Community 339 - "RunMode"
+Cohesion: 0.16
+Nodes (12): org.aeonbits.owner.Converter, Override, StringToBrowserConverter, Override, StringToRunModeConverter, RunMode, BROWSERSTACK, DOCKER_GRID (+4 more)
+
+### Community 340 - ".getNetworkConfig"
+Cohesion: 0.13
+Nodes (8): Network, NetworkConfig, org.openqa.selenium.bidi.module.Network, org.openqa.selenium.bidi.network.Header, PatternMatcherEngine, SeverityClassifier, BiDiNetworkCapture, Override
+
 ### Community 342 - "org.testng.annotations.Test"
 Cohesion: 0.03
-Nodes (24): org.testng.annotations.Test, DbAvailability, DbDisabledException, NoDbValidation, API, SKIP, ApiPojoStandardGuardTest, ChequeBookServiceUnitTest (+16 more)
-
-### Community 343 - "OSType"
-Cohesion: 0.13
-Nodes (8): OsDetector, LogFetcher, Credentials, LogFetchRequest, LogFetchRequest, OSType, LINUX, WINDOWS
+Nodes (24): org.testng.annotations.Test, ApiApVoucherNonTdsSelectionUnitTest, ApiPojoStandardGuardTest, ApVoucherCreateRequestJsonUnitTest, ChequeBookWireTest, DocSchemeWireTest, GvUsableSiteCodesUnitTest, AdmSite (+16 more)
 
 ### Community 344 - "ButtonText"
-Cohesion: 0.22
-Nodes (9): ButtonText, CLOSE, I_WILL_ADJUST_MORE, IGNORE_AND_PROCEED, OK_GO_AHEAD, OK_GO_AHEAD_CAPS_START, PROCEED_ANYWAY, STAY (+1 more)
+Cohesion: 0.20
+Nodes (10): ButtonText, CLOSE, I_WILL_ADJUST_MORE, IGNORE_AND_PROCEED, OK_GO_AHEAD, OK_GO_AHEAD_CAPS_START, PROCEED_ANYWAY, SEND_REQUEST (+2 more)
 
-### Community 347 - "org.assertj.core.api.SoftAssertions"
-Cohesion: 0.25
-Nodes (5): org.assertj.core.api.SoftAssertions, FinVchDet, FinVchMainGvValidator, GeneralVoucherDbValidator, LineContext
+### Community 347 - "AuditFk"
+Cohesion: 0.33
+Nodes (6): AuditFk, AUD2_FINCOSTTAG, AUD2_FINPOST, AUD2_FINVCHDET, AUD2_FINVCHMAIN, forTable()
 
-### Community 351 - "com.gsl.utils.dataprovider.fixture.LiveGvDbRefs"
-Cohesion: 0.29
-Nodes (3): com.gsl.utils.dataprovider.fixture.LiveGvDbRefs, SiteAllocation, GeneralVoucherTemplateLoader
-
-### Community 355 - ".resolve"
+### Community 355 - "SubLedgerLookupResult"
 Cohesion: 0.05
-Nodes (26): com.gsl.utils.dataprovider.fixture.finance.ApVoucherFixtureOptions, ResolvedGlRow, ApiGvRefsResolver, Caller, GeneralVoucherFixtureOptions, GeneralVoucherVariant, ApiApVoucherDataSource, Override (+18 more)
+Nodes (20): com.gsl.utils.dataprovider.source.finance.common.DocSchemeMode, DocumentAdjustmentApiClient, SubLedgerLookupResult, SubLedgerLookupResult, ArVoucherApiValidator, Override, ApiArVoucherDataSource, ApiLookups (+12 more)
 
 ### Community 357 - "GeneralVoucherApiClient"
-Cohesion: 0.04
-Nodes (30): com.gsl.api.model.common.UserSiteContext, com.gsl.api.model.generalvoucher.ChequeLookupResult, com.gsl.api.model.generalvoucher.CostCenterAllocation, com.gsl.api.model.generalvoucher.CostCenterSiteLookupResult, com.gsl.api.model.generalvoucher.GeneralVoucherCreateResponse, com.gsl.api.model.generalvoucher.GeneralVoucherListItem, com.gsl.api.model.generalvoucher.GlLedgerLookupResult, com.tests.APITest (+22 more)
+Cohesion: 0.03
+Nodes (38): com.gsl.api.client.GeneralVoucherApiClient, com.gsl.api.client.LedgerApiClient, com.gsl.api.model.common.CashBankLedgerLookupResult, com.gsl.api.model.generalvoucher.ChequeLookupResult, com.gsl.api.model.generalvoucher.GeneralVoucherCreateResponse, com.gsl.api.model.generalvoucher.GeneralVoucherListItem, com.gsl.api.model.generalvoucher.GeneralVoucherRootView, com.gsl.api.model.generalvoucher.GlLedgerLookupResult (+30 more)
 
-### Community 363 - "org.openqa.selenium.WebElement"
-Cohesion: 0.19
-Nodes (3): org.openqa.selenium.WebElement, NegativeValidationSteps, ExtJsQuickTipUtils
+### Community 363 - "ApprovalReporter.java"
+Cohesion: 0.60
+Nodes (4): call(), info(), Override, step()
 
 ### Community 367 - "CommonVoucherListColumn"
-Cohesion: 0.07
-Nodes (29): DocumentSearchStrategy's Deliberate Fixture-to-Pages Layering Exception, CommonVoucherListColumn, CASH_BANK_NAME, CHEQUE_LABEL, CREATED_BY, CREATED_ON, ENTRY_SOURCE, INSTRUMENT_DATE (+21 more)
+Cohesion: 0.09
+Nodes (22): CommonVoucherListColumn, CASH_BANK_NAME, CHEQUE_LABEL, CREATED_BY, CREATED_ON, ENTRY_SOURCE, INSTRUMENT_DATE, INSTRUMENT_NO (+14 more)
 
-### Community 369 - "flows/importEcommerceBilling.js"
-Cohesion: 0.19
-Nodes (16): buildWorkbook(), claim(), excelSerial(), findJob(), invoicesImported, jobDuration, runImportEcommerceBillingFlow(), templateArr (+8 more)
+### Community 368 - "IndianIdentifiers"
+Cohesion: 0.14
+Nodes (5): Abbreviations, Emails, Override, IndianIdentifiers, Override
+
+### Community 369 - "checkEnvelope"
+Cohesion: 0.12
+Nodes (31): attachmentFiles, businessDataArr, resolveEmpCode(), runCreateGeneralVoucherFlow(), workDate(), dc(), resolveUserMasterData(), runCreateUserFlow() (+23 more)
 
 ### Community 370 - ".fillToCap"
 Cohesion: 0.17
 Nodes (10): DocSchemeFiller, FillLine, FillResult, PassOutcome, Status, ALREADY_FULL, FAIL, PASS (+2 more)
 
-### Community 371 - ".assertKnownChequeIssued"
-Cohesion: 0.22
-Nodes (5): FinChqDetDao, FinChqMainDao, FinChqDet, FinChqMain, ChequeBookValidator
+### Community 371 - "GridColumnMenuItem"
+Cohesion: 0.40
+Nodes (5): GridColumnMenuItem, COLUMNS, FILTERS, SORT_ASCENDING, SORT_DESCENDING
 
-### Community 372 - "ActiveGroupFilters"
-Cohesion: 0.20
-Nodes (3): GeneralVoucherVariant, ActiveGroupFilters, CoverageRow
-
-### Community 374 - ".currentToken"
-Cohesion: 0.29
-Nodes (4): ApiAuthStrategy, AuthResult, Override, PublicApiOAuth2Strategy
+### Community 374 - "PaymentPanelField.java"
+Cohesion: 0.18
+Nodes (10): captionSpan(), labelLocator(), PaymentPanelField, CHEQUE_LABEL, DRAWN_ON, INSTRUMENT_DATE, INSTRUMENT_NO, PAYMENT_MODE (+2 more)
 
 ### Community 375 - ".tryReserve"
 Cohesion: 0.29
 Nodes (3): PendingSlDocument, DbApDocumentReservationUnitTest, PendingSlDocument
 
-### Community 376 - "DriverCapabilitiesSection"
-Cohesion: 0.17
-Nodes (5): com.gsl.diagnostics.DiagnosticSection, BrowserLogSection, Override, DriverCapabilitiesSection, Override
+### Community 376 - "GeneralVoucherPaymentVariant"
+Cohesion: 0.40
+Nodes (5): GeneralVoucherPaymentVariant, CASH, CHEQUE, NEFT_RTGS, NONE
 
-### Community 380 - "AppiumProvider.java"
-Cohesion: 0.21
-Nodes (9): com.gsl.driver.MobileDriverData, AndroidManager, IOSManager, MobileDriverData, PlatformType, PlatformType, ANDROID, IOS (+1 more)
+### Community 380 - "GridColumnKind.java"
+Cohesion: 0.50
+Nodes (3): GridColumnKind, DEFAULT, USER
 
 ### Community 381 - "flows/bulkPost.js"
-Cohesion: 0.19
-Nodes (13): bodyCount(), bulkCreated, bulkFailed, checkStatus(), createdCode(), currentBodyIndex(), dataArr, identityOf() (+5 more)
+Cohesion: 0.16
+Nodes (17): bodyCount(), bulkCreated, bulkFailed, checkStatus(), createdCode(), currentBodyIndex(), dataArr, identityOf() (+9 more)
 
-### Community 382 - "org.jdbi.v3.sqlobject.statement.SqlQuery"
-Cohesion: 0.10
-Nodes (9): org.jdbi.v3.sqlobject.statement.SqlQuery, FinAccGrpDao, FinVchDetDao, FinVchMainDao, InvGrpDao, InvGrp, InvGrp (deprecated model), InvGrp (+1 more)
+### Community 383 - "FormSection"
+Cohesion: 0.07
+Nodes (15): com.gsl.pages.enums.Finance.Operations.Common.FormSection, java.util.function.IntConsumer, FormSection, ADJUSTMENT_INFORMATION, ALLOCATE_SITES_ALLOCATED_SITES, ALLOCATE_SITES_QUICK_SITE_ALLOCATE, ALLOCATE_SITES_TAGGING_SUMMARY, DOCUMENT_INFORMATION (+7 more)
 
-### Community 383 - "com.gsl.validation.ui.UiValidationFailure"
-Cohesion: 0.06
-Nodes (16): com.gsl.pages.enums.Finance.Operations.Common.FooterMode, com.gsl.pages.enums.Finance.Operations.Common.FormSection, com.gsl.pages.pagecomponent.Finance.Operations.Common.VoucherFooterBase, com.gsl.utils.ui.UiFieldState, com.gsl.validation.ui.UiComponentValidator.FieldSnapshot, com.gsl.validation.ui.UiValidationFailure, com.gsl.validation.ui.UiValidationLevel, FieldSnapshot (+8 more)
-
-### Community 386 - "SubLedgerLookupResult"
-Cohesion: 0.04
-Nodes (49): com.gsl.api.model.apvoucher.ApVoucherAttachment, com.gsl.api.model.apvoucher.ApVoucherCreateRequest, com.gsl.api.model.apvoucher.ApVoucherCreateResponse, com.gsl.api.model.apvoucher.TdsSectionLookupResult, com.gsl.api.model.arvoucher.ArVoucherCreateResponse, com.gsl.api.model.documentadjustment.DocumentAdjustmentUntagRequest, com.gsl.api.model.documentadjustment.DocumentAdjustmentUntagResponse, com.gsl.api.model.serviceinvoiceadhoc.AttachedFiles (+41 more)
+### Community 386 - "GeneralVoucherApiClient.java"
+Cohesion: 0.03
+Nodes (86): ApVoucherAttachment, ApVoucherDetailLine, com.fasterxml.jackson.annotation.JsonAnySetter, com.fasterxml.jackson.databind.ObjectMapper, com.gsl.api.core.ApiClient, com.gsl.api.core.Endpoint, com.gsl.api.fixture.core.ScenarioOutcome, com.gsl.api.model.apvoucher.ApVoucherAttachment (+78 more)
 
 ### Community 387 - "createSsoUsers.js"
 Cohesion: 0.17
 Nodes (11): API, baseHeaders(), created, failed, findEnterpriseUserId(), findUserId(), get(), options (+3 more)
 
-### Community 389 - "VendorCreateBodyUnitTest.java"
-Cohesion: 0.19
-Nodes (6): com.github.javafaker.Faker, Faker, ForeignPartyGenerator, Faker, IndianPartyGenerator, Faker
-
-### Community 396 - "com.gsl.testdata.dto.MergedFinanceArVoucherData"
-Cohesion: 0.29
-Nodes (3): com.gsl.testdata.dto.MergedFinanceArVoucherData, ArVoucherExtentDescriptionLogger, Override
-
-### Community 399 - "JsErrorCategory"
-Cohesion: 0.17
-Nodes (11): JsErrorCategory, ASYNC_CALLBACK_FAILURE, DOM_REFERENCE_FAILURE, EXTJS_COMPONENT_LIFECYCLE, NETWORK_RESPONSE_FAILURE, RACE_CONDITION, STORE_LOAD_FAILURE, UNKNOWN (+3 more)
-
 ### Community 400 - "PaymentInfoLabel"
 Cohesion: 0.29
 Nodes (5): PaymentInfoLabel, INSTRUMENT_DATE, INSTRUMENT_NO, PAYMENT_MODE, REFERENCE
 
-### Community 401 - "FinAccClassDbValidator.java"
-Cohesion: 0.29
-Nodes (3): FinAccClassDao, FinAccClassDbValidator, AccountClassDbContext
+### Community 401 - "StepTimelineSection"
+Cohesion: 0.22
+Nodes (5): StepTimelineSection, Override, StepTimelineSection, StepDurationBuffer, StepRecord
 
-### Community 403 - "OracleDialect"
-Cohesion: 0.19
-Nodes (6): DbDialect, DbDialect, Override, OracleDialect, Override, PostgresDialect
+### Community 403 - "org.jdbi.v3.core.Jdbi"
+Cohesion: 0.04
+Nodes (42): com.gsl.database.dialect.DbDialect, DbDialect, org.jdbi.v3.core.Jdbi, DB1, DbDialect, DbDialect, DbDialectFactory, DbDialect (+34 more)
 
-### Community 405 - "PoolAttributionStats"
-Cohesion: 0.21
-Nodes (3): java.util.concurrent.atomic.LongAdder, LongAdder, PoolAttributionStats
+### Community 405 - ".loadFreshForScenarioInternal"
+Cohesion: 0.07
+Nodes (17): com.gsl.testdata.dto.MergedFinanceArVoucherData, com.gsl.utils.dataprovider.fixture.finance.ArVoucherExecutionGroup, com.gsl.utils.dataprovider.fixture.finance.ArVoucherFixtureOptions, com.gsl.utils.dataprovider.fixture.finance.ArVoucherScenarioType, Deferred Logout, HrEmpOuDao, ArVoucherExtentDescriptionLogger, Override (+9 more)
 
-### Community 406 - ".parseSheet"
-Cohesion: 0.27
-Nodes (6): Row, DataFormatter, Sheet, SheetResolution, UserCredentialLoader, Workbook
-
-### Community 407 - "DocumentAdjustmentBulk"
-Cohesion: 0.24
-Nodes (3): DocumentAdjustmentBulk, UntagTarget, DocumentAdjustmentBulkUnitTest
+### Community 407 - "K6Result"
+Cohesion: 0.05
+Nodes (19): com.gsl.api.model.documentadjustment.DocumentAdjustmentUntagRequest, com.gsl.api.model.documentadjustment.DocumentAdjustmentUntagResponse, BulkDataFiles, DocumentAdjustmentBulk, UntagTarget, FinanceBulkDataFile, FinanceBulkProvisioner, K6Result (+11 more)
 
 ### Community 408 - "AllowPriceChangeType"
 Cohesion: 0.22
@@ -1858,161 +1803,149 @@ Nodes (9): AllowPriceChangeConverter, Override, AllowPriceChangeType, NO, YES, b
 Cohesion: 0.22
 Nodes (9): AutoQtyPopupConverter, Override, AutoQtyPopupType, NO, YES, buildErrorMessage(), fromExcel(), Override (+1 more)
 
-### Community 415 - "ChargeExtraTaxType"
+### Community 415 - "CombinedValidationError"
 Cohesion: 0.22
-Nodes (9): ChargeExtraTaxConverter, Override, buildErrorMessage(), ChargeExtraTaxType, NO, YES, fromExcel(), Override (+1 more)
-
-### Community 416 - "SetupSideMenuComponent"
-Cohesion: 0.40
-Nodes (4): SetupHomePage, SetupSideMenuComponent, SetupHomePage, SetupSideMenuComponent
-
-### Community 417 - "ExpiryManagementType"
-Cohesion: 0.22
-Nodes (9): ExpiryManagementConverter, Override, buildErrorMessage(), ExpiryManagementType, NO, YES, fromExcel(), Override (+1 more)
-
-### Community 418 - ".validate"
-Cohesion: 0.25
-Nodes (3): FinCostTagDao, FinCostTag, FinCostTagValidator
+Nodes (7): Area, CombinedValidationError, Kind, DATABASE, OTHER, SNAPSHOT, UI
 
 ### Community 419 - "PaymentInfoDateScenario.java"
 Cohesion: 0.15
 Nodes (11): PaymentModeShape, CHEQUE_TO_NEFT, NEFT_TO_CHEQUE, SAME_MODE_NEW_INSTRUMENT, expectedRejection(), PaymentInfoDateScenario, CHEQUE_FUTURE_DATE_CR_ACCEPTED, CHEQUE_FUTURE_DATE_DR_ACCEPTED (+3 more)
 
-### Community 421 - "SshLogFetcher"
-Cohesion: 0.37
-Nodes (5): LogFetchRequest, LogFetchResponse, Override, ParseResult, SshLogFetcher
+### Community 420 - "createGrcScaled.js"
+Cohesion: 0.27
+Nodes (9): assertPoolCapacity(), itemPool, pickRegularItems(), resolvePosSite(), businessDataArr, options, parseMix(), setup() (+1 more)
 
-### Community 423 - "testLoginLogout.js"
-Cohesion: 0.20
-Nodes (8): testLoginLogout(), usersFileName, buildRampingVusProfile(), allCredentials, credentials, ITERATIONS_PER_VU, options, VUS
+### Community 422 - ".getExcelDataConfig"
+Cohesion: 0.06
+Nodes (27): OptionalColumnMerger Case Study, Utility Layering Convention, ExcelDataConfig, io.github.sskorol.core.DataSupplier, java.lang.reflect.Method, one.util.streamex.StreamEx, org.testng.ITestContext, EditVoucherInfo (+19 more)
 
-### Community 425 - "VendorSpec"
-Cohesion: 0.30
-Nodes (5): NatureSpec, VendorSpec, EnvCodes, SuppressWarnings, VendorCreateBodyUnitTest
-
-### Community 428 - ".next"
+### Community 425 - "NetworkLogRecord"
 Cohesion: 0.21
-Nodes (3): Abbreviations, Emails, Override
+Nodes (3): NetworkJsErrorCorrelator, NetworkLogRecord, NetworkExtentLogger
 
-### Community 429 - "Log.java"
-Cohesion: 0.05
-Nodes (60): AccountingPeriodCache, com.gsl.testdata.dto.GeneralVoucherOperationMode, com.gsl.testdata.Finance.Operations.Vouchers.APVoucher.ApVoucherPaymentInfoEditTarget, com.gsl.testdata.Finance.Operations.Vouchers.GeneralVoucher.PaymentInfoEditTarget, com.gsl.testdata.Finance.Operations.Vouchers.GeneralVoucher.SiteAllocation, com.gsl.utils.dataprovider.fixture.finance.ApVoucherExecutionGroup, com.gsl.utils.dataprovider.fixture.finance.GeneralVoucherEditExecutionGroup, com.gsl.utils.dataprovider.fixture.finance.PaymentInfoDateScenario (+52 more)
+### Community 429 - "DatabaseManager.java"
+Cohesion: 0.04
+Nodes (70): AccountingPeriodCache, com.gsl.database.DocumentSelectionResult, com.gsl.database.SelectorRequest, com.gsl.enums.DocumentSelectionMode, com.gsl.model.finance.FinSlGl, com.gsl.testdata.dto.GeneralVoucherOperationMode, com.gsl.testdata.Finance.Operations.Vouchers.APVoucher.ApVoucherDetailLineEditTarget, com.gsl.testdata.Finance.Operations.Vouchers.APVoucher.ApVoucherPaymentInfoEditTarget (+62 more)
 
-### Community 433 - "VoucherEditFlowSteps"
-Cohesion: 0.42
-Nodes (3): com.gsl.testdata.Finance.Operations.Vouchers.Common.CapturedTag, VoucherEditFlowSteps, ApiVoucherRef
-
-### Community 434 - "com.gsl.utils.dataprovider.fixture.finance.SelectDocumentVariant"
-Cohesion: 0.35
-Nodes (3): com.gsl.utils.dataprovider.fixture.finance.SelectDocumentVariant, Entry, WeightedSequenceBuilder
-
-### Community 436 - "ARVoucherListColumn"
-Cohesion: 0.24
-Nodes (11): ARVoucherListColumn, ARVoucherListColumn, BRS_DATE, RECEIPT_AMT_DR, SL_NAME, SLID, columnIdXPath(), dataType() (+3 more)
+### Community 436 - ".saveScreenshotWithMetadata"
+Cohesion: 0.25
+Nodes (3): ScreenshotMetadata, CurrentLocatorHolder, CurrentLocatorHolder
 
 ### Community 438 - "Jenkins profiles — mandatory & regression (AR / AP / GV)"
 Cohesion: 0.50
 Nodes (3): Jenkins profiles — mandatory & regression (AR / AP / GV), qaprod (no database), Source repo, credentials and report output
 
-### Community 439 - ".getJdbi"
-Cohesion: 0.08
-Nodes (13): com.gsl.testdata.Finance.Operations.Vouchers.GeneralVoucher.DocumentInformation, ExpenseIncomeDetailBase, ExpenseIncomeDetail, DocSchemeVoucherCounter, DiffResult, DocumentContext, ExpectedChangeSet, APVoucherDeleteChangeSets (+5 more)
+### Community 440 - "ExcelEnumValidator"
+Cohesion: 0.48
+Nodes (3): ExcelEnumValidator, FunctionalInterface, LabelExtractor
 
-### Community 440 - "ChequeInstrumentResolver"
-Cohesion: 0.33
-Nodes (6): ChequeBankMatch, DIFFERENT_BANK, SAME_BANK, UNKNOWN, ChequeInstrumentResolver, ChequeResolution
+### Community 445 - "serviceInvoiceAdhoc.js"
+Cohesion: 0.31
+Nodes (7): businessDataArr, runServiceInvoiceAdhocFlow(), saveGridState(), workDate(), businessDataFileName, options, setup()
 
-### Community 441 - "ApVoucherEditScenarioType"
-Cohesion: 0.20
-Nodes (10): ApVoucherEditScenarioType, DETAIL_AMOUNT_ADVANCE, DETAIL_AMOUNT_DOC_DECREASE_ADJUST_MORE, DETAIL_AMOUNT_DOC_DECREASE_UPDATE_PAYMENT, DETAIL_AMOUNT_DOC_INCREASE_WITHIN_PENDING, DETAIL_AMOUNT_DOC_OVER_PENDING_NEGATIVE, DETAIL_AMOUNT_DOCUMENT, DETAIL_MULTI_DOC_RESTORE (+2 more)
+### Community 454 - "AdjustmentType"
+Cohesion: 0.16
+Nodes (9): AdjustmentTypeConverter, Override, AdjustmentType, FIFO_SETOFF, REFERENCE_SITEWISE_FIFO_SETOFF, SELECT_DOCUMENT, GeneralVoucherIncomeExpenseRowView, VoucherSubLedgerRow (+1 more)
 
-### Community 444 - "FinanceApiPattern"
+### Community 458 - "FooterMode"
 Cohesion: 0.25
-Nodes (8): ApiPattern, ApiFlow, Retention, Target, FinanceApiPattern, AP_VOUCHER, AR_VOUCHER, GENERAL_VOUCHER
+Nodes (5): FooterMode, ADD, EDIT_UNPOSTED, POSTED, of()
 
-### Community 446 - "LogisticsMenuType.java"
-Cohesion: 0.28
-Nodes (8): getGroup(), getName(), getShortCode(), Override, LogisticsMenuType, GATE_ENTRY, INCOMING_LR, OUTGOING_LR
-
-### Community 452 - "MainMenuType"
-Cohesion: 0.22
-Nodes (5): MainMenuType, LOGISTICS, OPERATIONS, PRODUCT_DEFINITION, WMS
-
-### Community 456 - ".renderStepSummary"
-Cohesion: 0.32
-Nodes (3): Fragment, Fragment, StepSummaryBuffer
-
-### Community 457 - "RemoteModeType"
-Cohesion: 0.29
-Nodes (8): WebDriverData, WebDriverData, RemoteModeType, BROWSERSTACK, DOCKER_GRID, GRID, LAMBDATEST, SELENOID
-
-### Community 459 - "PartyDataConfig"
-Cohesion: 0.29
-Nodes (5): Config.LoadPolicy, Config.Sources, DefaultValue, Key, PartyDataConfig
-
-### Community 461 - "PaymentMode"
-Cohesion: 0.29
-Nodes (7): PaymentMode, CASH, CHEQUE, MIX, NEFT_RTGS, NONE, RANDOM
-
-### Community 464 - "FinanceSaveHeaderType.java"
-Cohesion: 0.33
-Nodes (3): FinanceSaveHeaderType, RESULT, SUCCESS
-
-### Community 465 - "AccountGroupContextMenu"
-Cohesion: 0.33
-Nodes (6): AccountGroupContextMenu, ADD, COLLAPSE_ALL, DELETE, EDIT_GROUP, EXPAND_ALL
-
-### Community 466 - "AuditFk"
-Cohesion: 0.33
-Nodes (6): AuditFk, AUD2_FINCOSTTAG, AUD2_FINPOST, AUD2_FINVCHDET, AUD2_FINVCHMAIN, forTable()
-
-### Community 469 - "SubLedgerGridButtonLabel"
+### Community 460 - "Align"
 Cohesion: 0.40
-Nodes (5): SubLedgerGridButtonLabel, ADJUST, CALC_AMOUNT, CHEQUE_RTGS, SITE
+Nodes (5): Align, CENTER, GENERAL, LEFT, RIGHT
 
-### Community 471 - "HeaderFieldScope"
-Cohesion: 0.40
-Nodes (5): HeaderFieldScope, ALL, DATE_ONLY, REFERENCE_ONLY, REMARKS_ONLY
+### Community 466 - "DocumentContext"
+Cohesion: 0.10
+Nodes (11): AuditSnapshotDao, DocumentContext, ExpectedChangeSet, APVoucherDeleteChangeSets, APVoucherEditChangeSets, APVoucherEditChangeSets, ARVoucherEditChangeSets, ARVoucherEditChangeSets (+3 more)
 
-### Community 472 - "RefSiteMode"
+### Community 468 - "CaptureMode"
 Cohesion: 0.40
-Nodes (5): RefSiteMode, OS_OO_CM_ALT, OS_OO_CM_OWNER, TAGGED_OM_TS, TAGGED_OU_MATCH
+Nodes (4): CaptureMode, ALWAYS, NEVER, ON_FAILURE
+
+### Community 470 - "FoldableSectionRenderer"
+Cohesion: 0.17
+Nodes (6): FoldableSectionRenderer, Status, FAIL, KNOWN_ISSUE, PASS, SKIP
 
 ### Community 473 - "performance/"
 Cohesion: 0.50
 Nodes (3): Files that are NOT in git (create them locally), performance/, Running a scenario by hand
 
-### Community 474 - "Decision"
-Cohesion: 0.50
-Nodes (4): Decision, FAIL, PASS, WARN
-
 ### Community 475 - "ApVoucherTagState"
 Cohesion: 0.50
 Nodes (3): ApVoucherTagState, TAGGED, UNTAGGED
 
-### Community 476 - "GridRelation"
-Cohesion: 0.50
-Nodes (4): GridRelation, EQUAL, GREATER, LESS
+### Community 476 - "NetworkCapture"
+Cohesion: 0.14
+Nodes (4): NetworkCapture, NetworkLogAttachment, Override, NoOpNetworkCapture
+
+### Community 480 - "ApVoucherDetailLineEditTarget"
+Cohesion: 0.40
+Nodes (4): ApVoucherDetailLineEditTarget, EditShape, ADJUSTMENT_AMOUNT_CHANGE, AMOUNT_ONLY
+
+### Community 488 - ".getDriver"
+Cohesion: 0.07
+Nodes (7): BooleanSupplier, By, PopupHandler, ActionUtils, Actions, ExtJsTreeUtils, SuppressWarnings
+
+### Community 511 - "AuthWireTest"
+Cohesion: 0.13
+Nodes (3): AuthDefaults, LoginError, AuthWireTest
+
+### Community 521 - "CommonVoucherListColumn"
+Cohesion: 0.19
+Nodes (15): CommonVoucherListColumn, columnIdXPath(), dataType(), headerText(), Override, mandatory(), GeneralVoucherListColumn (external ref), columnIdXPath() (+7 more)
+
+### Community 545 - ".info"
+Cohesion: 0.05
+Nodes (25): com.gsl.enums.Finance.Operations.APVoucher.DeductTdsClearConfirmAction, com.gsl.enums.Finance.Operations.APVoucher.OnAccountMode, Observation, DeductTdsClearConfirmAction, DeductTdsClearConfirmAction, CANCEL, PROCEED, fromString() (+17 more)
+
+### Community 547 - "ApVoucherApiClient"
+Cohesion: 0.09
+Nodes (9): com.gsl.api.model.apvoucher.ApVoucherAdjustmentDetail, com.gsl.api.model.apvoucher.ApVoucherCreateRequest, com.gsl.api.model.apvoucher.ApVoucherCreateResponse, ApVoucherApiClient, Override, DocSchemeSelector, PartyBackfill, ApVoucherService (+1 more)
+
+### Community 548 - ".call"
+Cohesion: 0.04
+Nodes (39): ArVoucherFixtureContext, com.gsl.api.model.arvoucher.ArVoucherCreateRequest, com.gsl.api.model.arvoucher.ArVoucherCreateResponse, FinanceVoucherLookupClient, Inputs, ArVoucherApiClient, Override, ArVoucherApiFixtureFactory (+31 more)
+
+### Community 549 - "DbApVoucherDataSource"
+Cohesion: 0.19
+Nodes (5): com.gsl.utils.dataprovider.fixture.finance.ApVoucherScenarioType, com.gsl.utils.dataprovider.fixture.finance.ApVoucherTag, DbApVoucherDataSource, AdmCls, Override
+
+### Community 551 - "RemoteModeType"
+Cohesion: 0.28
+Nodes (9): WebDriverData, WebDriverData, RemoteModeType, RemoteModeType, BROWSERSTACK, DOCKER_GRID, GRID, LAMBDATEST (+1 more)
+
+### Community 554 - "ApproverSession"
+Cohesion: 0.04
+Nodes (44): ApiConfigAccess, LiveApiSessions, ApiLiveSessions, Override, ApiLoginStrategy, Override, ApprovalAuthenticationException, ApproverCredentialSource (+36 more)
+
+### Community 563 - "GeneralVoucherExecutionGroup"
+Cohesion: 0.40
+Nodes (5): GeneralVoucherExecutionGroup, MANDATORY, REGRESSION_PHASE1, REGRESSION_PHASE2, REGRESSION_PHASE3
+
+### Community 573 - "DbGeneralVoucherDataSource"
+Cohesion: 0.07
+Nodes (17): com.gsl.database.dao.finance.FinSlGlSiteDao, com.gsl.enums.Finance.Operations.GeneralVoucher.GlLineType, com.gsl.model.adm.AdmSite, com.gsl.model.finance.FinGl, DbGeneralVoucherDataSource, GeneralVoucherPaymentVariant, LongFunction, AdmSiteDao (+9 more)
 
 ## Ambiguous Edges - Review These
-- `MergedFinApVoucherDataSupplier` → `MergedAccountClassLifecycleDataSupplier`  [AMBIGUOUS]
-  src/main/java/com/gsl/utils/dataprovider/MergedAccountClassLifecycleDataSupplier.java · relation: references
 - `LedgerCreationOutcome` → `SubLedgerOthersCreationOutcome`  [AMBIGUOUS]
   src/main/java/com/gsl/api/model/subledgerothers/SubLedgerOthersCreationOutcome.java · relation: conceptually_related_to
-- `DataSourceRouter` → `BackfillStrategy`  [AMBIGUOUS]
-  src/main/java/com/gsl/database/BackfillStrategy.java · relation: references
+- `MergedAccountClassLifecycleDataSupplier` → `MergedFinApVoucherDataSupplier`  [AMBIGUOUS]
+  src/main/java/com/gsl/utils/dataprovider/MergedAccountClassLifecycleDataSupplier.java · relation: references
 - `ItemSelectionTypeEnumMapper` → `SetSelectionType`  [AMBIGUOUS]
   src/main/java/com/gsl/pages/enums/Procurement/Operations/GoodsReceiveChallanItemSelectionType/ItemSelectionTypeEnumMapper.java · relation: references
-- `VoucherScenarioType` → `SelectDocumentVariant.java`  [AMBIGUOUS]
-  src/main/java/com/gsl/utils/dataprovider/fixture/finance/VoucherScenarioType.java · relation: conceptually_related_to
+- `BackfillStrategy` → `DataSourceRouter`  [AMBIGUOUS]
+  src/main/java/com/gsl/database/BackfillStrategy.java · relation: references
 - `PaymentInfoCheckWarning` → `ApPaymentInformationPopup.java`  [AMBIGUOUS]
   src/main/java/com/gsl/pages/Finance/Operations/Common/PaymentInfoCheckWarning.java · relation: conceptually_related_to
 - `LoaderStillInProgressException` → `VoucherDocumentInformationBase.java`  [AMBIGUOUS]
   src/main/java/com/gsl/exceptions/LoaderStillInProgressException.java · relation: references
-- `DetailLineEditTarget` → `GeneralVoucherExpenseIncomeDetail.java`  [AMBIGUOUS]
-  src/main/java/com/gsl/testdata/Finance/Operations/Vouchers/GeneralVoucher/DetailLineEditTarget.java · relation: references
 - `VoucherReportData (external ref)` → `ExpenseIncomeDetail.java`  [AMBIGUOUS]
   src/main/java/com/gsl/testdata/Finance/Operations/Vouchers/GeneralVoucher/ExpenseIncomeDetail.java · relation: references
+- `VoucherScenarioType` → `SelectDocumentVariant.java`  [AMBIGUOUS]
+  src/main/java/com/gsl/utils/dataprovider/fixture/finance/VoucherScenarioType.java · relation: conceptually_related_to
+- `DetailLineEditTarget` → `GeneralVoucherExpenseIncomeDetail.java`  [AMBIGUOUS]
+  src/main/java/com/gsl/testdata/Finance/Operations/Vouchers/GeneralVoucher/DetailLineEditTarget.java · relation: references
 - `AngularPerformanceSection` → `AngularFrontendInjector.java`  [AMBIGUOUS]
   src/main/java/com/gsl/diagnostics/section/frontend/angular/AngularPerformanceSection.java · relation: shares_data_with
 - `AngularPerformanceSection` → `RootCauseAttributionSection`  [AMBIGUOUS]
@@ -2023,36 +1956,36 @@ Nodes (4): GridRelation, EQUAL, GREATER, LESS
   src/main/java/com/gsl/diagnostics/section/frontend/react/ReactPerformanceSection.java · relation: shares_data_with
 - `ReactPerformanceSection` → `RootCauseAttributionSection`  [AMBIGUOUS]
   src/main/java/com/gsl/diagnostics/section/frontend/react/ReactPerformanceSection.java · relation: calls
-- `FinGlDao.java` → `ExpenseIncomeDetail.java`  [AMBIGUOUS]
-  src/main/java/com/gsl/testdata/Finance/Operations/Vouchers/GeneralVoucher/ExpenseIncomeDetail.java · relation: references
-- `MasterDriverFactory.java` → `RemoteDriverFactory.java`  [AMBIGUOUS]
-  src/main/java/com/gsl/driver/RemoteDriverFactory.java · relation: references
 - `DocumentPopup.java` → `VoucherDocumentInformationBase.java`  [AMBIGUOUS]
   src/main/java/com/gsl/pages/pagecomponent/Finance/Operations/Common/VoucherDocumentInformationBase.java · relation: references
+- `FinGlDao.java` → `ExpenseIncomeDetail.java`  [AMBIGUOUS]
+  src/main/java/com/gsl/testdata/Finance/Operations/Vouchers/GeneralVoucher/ExpenseIncomeDetail.java · relation: references
 - `GeneralVoucherEditRevertBackfillStrategy.java` → `EditGeneralVoucher`  [AMBIGUOUS]
   src/main/java/com/gsl/database/finance/GeneralVoucherEditRevertBackfillStrategy.java · relation: references
 - `GeneralVoucherEditRevertBackfillStrategy.java` → `RevertGeneralVoucher`  [AMBIGUOUS]
   src/main/java/com/gsl/database/finance/GeneralVoucherEditRevertBackfillStrategy.java · relation: references
+- `MasterDriverFactory.java` → `RemoteDriverFactory.java`  [AMBIGUOUS]
+  src/main/java/com/gsl/driver/RemoteDriverFactory.java · relation: references
 
 ## Knowledge Gaps
-- **1317 isolated node(s):** `Files that are NOT in git (create them locally)`, `Running a scenario by hand`, `__dirname`, `TenantDbConfig`, `instances` (+1312 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2683 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **209 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **1403 isolated node(s):** `BROWSER_TOKENS`, `LIVE_API_SESSION`, `NEW_LOGIN`, `UNKNOWN_VARIABLE`, `BASIS_MISMATCH` (+1398 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2836 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **212 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **What is the exact relationship between `MergedFinApVoucherDataSupplier` and `MergedAccountClassLifecycleDataSupplier`?**
-  _Edge tagged AMBIGUOUS (relation: references) - confidence is low._
 - **What is the exact relationship between `LedgerCreationOutcome` and `SubLedgerOthersCreationOutcome`?**
   _Edge tagged AMBIGUOUS (relation: conceptually_related_to) - confidence is low._
-- **What is the exact relationship between `DataSourceRouter` and `BackfillStrategy`?**
+- **What is the exact relationship between `MergedAccountClassLifecycleDataSupplier` and `MergedFinApVoucherDataSupplier`?**
   _Edge tagged AMBIGUOUS (relation: references) - confidence is low._
 - **What is the exact relationship between `ItemSelectionTypeEnumMapper` and `SetSelectionType`?**
   _Edge tagged AMBIGUOUS (relation: references) - confidence is low._
-- **What is the exact relationship between `VoucherScenarioType` and `SelectDocumentVariant.java`?**
-  _Edge tagged AMBIGUOUS (relation: conceptually_related_to) - confidence is low._
+- **What is the exact relationship between `BackfillStrategy` and `DataSourceRouter`?**
+  _Edge tagged AMBIGUOUS (relation: references) - confidence is low._
 - **What is the exact relationship between `PaymentInfoCheckWarning` and `ApPaymentInformationPopup.java`?**
   _Edge tagged AMBIGUOUS (relation: conceptually_related_to) - confidence is low._
 - **What is the exact relationship between `LoaderStillInProgressException` and `VoucherDocumentInformationBase.java`?**
+  _Edge tagged AMBIGUOUS (relation: references) - confidence is low._
+- **What is the exact relationship between `VoucherReportData (external ref)` and `ExpenseIncomeDetail.java`?**
   _Edge tagged AMBIGUOUS (relation: references) - confidence is low._

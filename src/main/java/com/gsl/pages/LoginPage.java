@@ -213,6 +213,16 @@ public class LoginPage {
         return new HomePage();
     }
 
+    /**
+     * A single-button notice shown right after a successful login (seen live on clone-staging: "Warning — you have not
+     * updated the software for more than 3 months") sits over the page with a full-screen mask, so every later click is
+     * intercepted. It is informational — dismiss it with OK and record it. A dialog that needs a choice (several
+     * visible buttons) is left alone.
+     */
+    private void dismissPostLoginNotice() {
+        com.gsl.popup.PopupHandler.dismissKnownNotice();
+    }
+
     private LoginPage checkSplashScreenLoader(){
         // Round 14 (§27c): was a bare, single-attempt 30s elementDisappear — now the same
         // staged, logged wait waitForClickOverlay() already uses for this exact element.
@@ -237,6 +247,7 @@ public class LoginPage {
             handleConcurrentSessionPopup();
             handleConfirmUserDetailsPopup();
             result[0] = checkAuthenticationLoader();
+            dismissPostLoginNotice();
         });
 
         return result[0];

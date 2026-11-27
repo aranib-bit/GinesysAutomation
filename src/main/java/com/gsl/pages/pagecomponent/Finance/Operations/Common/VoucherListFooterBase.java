@@ -151,6 +151,13 @@ public abstract class VoucherListFooterBase {
         return Integer.parseInt(text.replaceAll("[^0-9]", "").trim());
     }
 
+    /** Non-waiting read of the "Displaying X-Y of Z" footer text; {@code null} when the element is
+     *  absent (the grid renders no such text when a filter matches nothing). */
+    public String getDisplayingTextIfPresent() {
+        var found = com.gsl.driver.DriverManager.getDriver().findElements(displayingTextLocator());
+        return found.isEmpty() ? null : found.get(0).getText();
+    }
+
     /** Reads the "Displaying X-Y of Z" footer text. */
     public String getDisplayingText() {
         return SeleniumUtils.getText(displayingTextLocator(), domain.name() + "_VOUCHER_FOOTER_DISPLAYING_TEXT");

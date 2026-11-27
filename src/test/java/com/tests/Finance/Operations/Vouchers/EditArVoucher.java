@@ -4,6 +4,7 @@ import com.gsl.annotations.ApiFlow;
 import com.gsl.annotations.FrameworkAnnotation;
 import com.gsl.annotations.TestCaseId;
 import com.gsl.network.pattern.FinanceApiPattern;
+import com.gsl.enums.AppFeature;
 import com.gsl.enums.AppOperation;
 import com.gsl.enums.TestAuthor;
 import com.gsl.enums.VoucherDomain;
@@ -69,6 +70,16 @@ import java.util.List;
  */
 @ApiFlow(FinanceApiPattern.AR_VOUCHER)
 public class EditArVoucher extends WebTest {
+
+    /** Attachment test (AppFeature.ATTACHMENT): the AR header edit with a file attached before Save. */
+    @FrameworkAnnotation(value = TestAuthor.ARANI, module = MainModuleType.FINANCE, subModule = "FinanceARVoucher", operation = AppOperation.MODIFY,
+            features = AppFeature.ATTACHMENT)
+    @TestCaseId("FIN-AR-EDIT-ATTACH")
+    @Test(description = "Edit an existing AR Voucher and attach a document",
+            dataProvider = "FinanceArVoucherData", dataProviderClass = MergedFinArVoucherDataSupplier.class)
+    public void editArVoucherAttachment(UserCredential user, MergedFinanceArVoucherData data) {
+        editArVoucher(user, data);
+    }
 
     @FrameworkAnnotation(value = TestAuthor.ARANI, module = MainModuleType.FINANCE, subModule = "FinanceARVoucher", operation = AppOperation.MODIFY)
     @TestCaseId("FIN-AR-EDIT")
@@ -174,6 +185,7 @@ public class EditArVoucher extends WebTest {
         });
 
         // ── Steps 7b-9: Save → dialogs → verify → close → logout (shared tail) ──────
+        com.gsl.flow.Finance.Operations.Common.VoucherAttachmentFlowSteps.attach(ctx, VoucherDomain.AR, editRef[0].attachmentPanel(), testData);   // optional: runs only in a test tagged AppFeature.ATTACHMENT
         VoucherSaveFlowSteps.clickSave(ctx, null, () -> editRef[0].clickSave());
         VoucherSaveFlowSteps.handlePostSaveDialogs(ctx, VoucherDomain.AR, testData);
         VoucherSaveFlowSteps.verifySaveResult(ctx);
@@ -184,6 +196,8 @@ public class EditArVoucher extends WebTest {
 
         // ── Step 10: Capture AFTER Snapshot ───────────────────────────────────────
         if (!noDb) StepExecutor.step("Capture AFTER Snapshot", () -> afterRef[0] = snapshotService.capture(contextRef[0]));
+
+        com.gsl.flow.Finance.Operations.Common.VoucherAttachmentFlowSteps.verifyStored(ctx, VoucherDomain.AR);   // no-op unless an attachment was uploaded (test tagged AppFeature.ATTACHMENT)
 
         // ── Step 11: Database Snapshot Validation ─────────────────────────────────
         // Migrated onto the generic before/after DB snapshot → diff → column-rule engine
@@ -206,6 +220,7 @@ public class EditArVoucher extends WebTest {
                         "[API-Validate] voucher date after Edit: API='" + apiDate + "', expected " + testData.getDocumentInformation().getDocumentdate());
                 ReportLogger.pass("API validated — reference, remarks and date updated for voucher: " + ctx.docNo);
             });
+            if (ctx.attachment != null) VoucherSaveFlowSteps.finalizeAsserts(ctx);
             return;
         }
         StepExecutor.step("Database Snapshot Validation", () -> {
@@ -224,5 +239,6 @@ public class EditArVoucher extends WebTest {
             validator.assertAll();
             ReportLogger.pass("Snapshot validation complete. Document No: " + ctx.docNo);
         });
+        if (ctx.attachment != null) VoucherSaveFlowSteps.finalizeAsserts(ctx);
     }
 }

@@ -1,5 +1,15 @@
 package com.gsl.utils.dataprovider.source.finance;
 
+import com.gsl.enums.VoucherDomain;
+import com.gsl.rules.edit.EditAction;
+import com.gsl.rules.edit.EditRuleSet;
+import com.gsl.rules.edit.Verdict;
+import com.gsl.rules.edit.finance.EditProposal;
+import com.gsl.rules.edit.finance.VoucherEditDateService;
+import com.gsl.rules.edit.finance.VoucherEditFacts;
+import com.gsl.rules.edit.finance.VoucherEditFactsReader;
+import com.gsl.rules.edit.finance.VoucherEditRules;
+import java.util.Optional;
 import com.gsl.config.ConfigFactory;
 import com.gsl.database.DatabaseManager;
 import com.gsl.database.MenuOperationKey;
@@ -62,6 +72,10 @@ import java.util.Map;
  */
 public class DbArVoucherEditDataSource implements TestDataSource<MergedFinanceArVoucherData> {
 
+    /** The AR page's effective central edit rules (GLOBAL + Finance + Voucher family). */
+    private static final EditRuleSet<VoucherEditFacts, EditProposal> EDIT_RULES = VoucherEditRules.forPage(VoucherDomain.AR);
+
+
     /**
      * Claims one open-period voucher via {@link #claimOpenPeriodCandidate}, resolves its site/GL/
      * detail rows, and builds the single-row {@link MergedFinanceArVoucherData}
@@ -107,14 +121,16 @@ public class DbArVoucherEditDataSource implements TestDataSource<MergedFinanceAr
         // today (see the "GV Edit: accounting-year-aware dates..." plan). RANDOM_MID is the
         // "typical", always-valid choice — AR has no per-row date-variant/negative-case matrix
         // yet (out of scope here; only this correctness fix is applied for parity).
-        long ouCode = AccountingPeriodResolver.resolveOuCode(jdbi, header.getAdmsiteCodeOwner());
-        LocalDate newDate = AccountingPeriodResolver.resolveEditDate(
-                jdbi, header.getYcode(), ouCode, VoucherEditDateVariant.RANDOM_MID, PeriodDomain.FINANCE);
+        VoucherEditFacts editFacts = VoucherEditFactsReader.read(jdbi, VoucherDomain.AR, header, new AccountingPeriodCache(),
+                PeriodDomain.FINANCE);
+        LocalDate newDate = VoucherEditDateService.resolve(jdbi, header, editFacts, VoucherEditDateVariant.RANDOM_MID, PeriodDomain.FINANCE)
+                .orElseThrow(() -> new SkipException("[DbArVoucherEditDataSource] claimed vchcode=" + vchcode
+                        + " has no valid new date under the central edit rules (instrument date " + editFacts.getInstrumentDate() + ")."));
 
         DocumentInformation docInfo = new DocumentInformation(
                 header.getSchemeDocno(),          // testCaseId — reuse scheme_docno for traceability
                 siteName,                          // ownersite
-                header.getSchemeDocno(),           // voucherno — existing doc number
+                null,                              // voucherno — left null on Edit: setDocScheme must never touch the read-only Voucher No. (see its Edit note)
                 gl.getGlname(),                    // cashbank
                 FakerUtils.randomRemarks(),        // remarks — NEW value
                 newDate,                            // documentdate — NEW value, accounting-year-aware
@@ -188,11 +204,23 @@ public class DbArVoucherEditDataSource implements TestDataSource<MergedFinanceAr
                     .orElseThrow(() -> new IllegalStateException(
                             "[DbArVoucherEditDataSource] finvchmain row not found for vchcode=" + vchcode));
 
-            if (periodCache.isEditable(jdbi, header, PeriodDomain.FINANCE)) {
-                logCurrentYearComparison(jdbi, header, periodCache);
-                return header;
+            // Eligibility comes from the central edit rules (com.gsl.rules.edit.finance.VoucherEditRules): the voucher's own accounting
+            // year and finance month must be open (PERIOD_OPEN) and it must not be bank-reconciled (BRS_DONE_BLOCKS_REVERT_AND_DATE - a
+            // Posted voucher is un-posted through Actions -> Revert before it is edited and the app refuses that for a reconciled document;
+            // live, 2026-11-27). The edit also needs a date those rules accept (not before the voucher's own instrument date).
+            VoucherEditFacts facts = VoucherEditFactsReader.read(jdbi, VoucherDomain.AR, header, periodCache, PeriodDomain.FINANCE);
+            Optional<Verdict> block = EDIT_RULES.firstBlock(EditAction.CLAIM_FOR_EDIT, facts, EditProposal.none());
+            if (block.isPresent()) {
+                Log.info("[DB-Edit] Skipping vchcode={} — central rule {} ({}): {}", vchcode, block.get().ruleId(), block.get().layer(),
+                        block.get().message());
+                continue;
             }
-            Log.info("[DB-Edit] Skipping vchcode={} — its own accounting year/financial month is closed.", vchcode);
+            if (VoucherEditDateService.resolve(jdbi, header, facts, VoucherEditDateVariant.RANDOM_MID, PeriodDomain.FINANCE).isEmpty()) {
+                Log.info("[DB-Edit] Skipping vchcode={} — no valid new date for it (instrument date {}).", vchcode, facts.getInstrumentDate());
+                continue;
+            }
+            logCurrentYearComparison(jdbi, header, periodCache);
+            return header;
         }
     }
 

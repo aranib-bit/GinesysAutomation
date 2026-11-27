@@ -16,6 +16,16 @@ public final class DatabaseLogger {
         ReportLogger.db("✓ {}: {}", checkName, detail);
     }
 
+    /** Logs a failed DB check as a single {@code ✗ checkName: detail} line. */
+    public static void checkFailed(String checkName, String detail) {
+        ReportLogger.dbError("✗ {}: {}", checkName, detail);
+    }
+
+    /** Logs a failed DB check with expected and actual details. */
+    public static void checkFailed(String checkName, Object expected, Object actual) {
+        ReportLogger.dbError("✗ {}: expected '{}', but was '{}'", checkName, expected, actual);
+    }
+
     /** Logs a failed DB check as a {@code ✗} headline plus the full expected/actual/SQL/params/rows/time table. */
     public static void checkFailed(String checkName, Object expected, Object actual,
                                     String sql, Object params, long executionTimeMs, int rowCount) {

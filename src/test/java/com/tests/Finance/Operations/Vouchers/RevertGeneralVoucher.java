@@ -3,6 +3,7 @@ package com.tests.Finance.Operations.Vouchers;
 import com.gsl.annotations.ApiFlow;
 import com.gsl.annotations.FrameworkAnnotation;
 import com.gsl.annotations.TestCaseId;
+import com.gsl.enums.AppFeature;
 import com.gsl.api.model.generalvoucher.GeneralVoucherRootView;
 import com.gsl.database.DatabaseManager;
 import com.gsl.database.DbAvailability;
@@ -102,7 +103,7 @@ import java.util.List;
 @ApiFlow(FinanceApiPattern.GENERAL_VOUCHER)
 public class RevertGeneralVoucher extends WebTest {
 
-    @FrameworkAnnotation(value = TestAuthor.ARANI, module = MainModuleType.FINANCE, subModule = "FinanceGenVoucher", operation = AppOperation.REVERT)
+    @FrameworkAnnotation(value = TestAuthor.ARANI, module = MainModuleType.FINANCE, subModule = "FinanceGenVoucher", operation = AppOperation.REVERT, features = AppFeature.AUDIT)
     @TestCaseId("FIN-GV-REVERT")
     @Test(description = "Revert an existing General Voucher from the List Page",
             dataProvider = "FinanceGeneralVoucherData", dataProviderClass = MergedFinGeneralVoucherDataSupplier.class)
@@ -399,6 +400,7 @@ public class RevertGeneralVoucher extends WebTest {
         // subsumes the audit-trail check for every active table, not just finvchmain.
         StepExecutor.step(noDb ? "API Validation" : "Database Validation", () -> {
             if (noDb) {
+                if (com.gsl.validation.ValidationSwitches.skipNonAudit()) return;   // the DB snapshot carries the audit rows, so it stays
                 if (!apiValidation) {
                     com.gsl.reports.ExtentLogger.skip("Validation skipped — db.available=no and validation.nodb.mode=SKIP");
                     return;
@@ -487,7 +489,7 @@ public class RevertGeneralVoucher extends WebTest {
                     + " for voucher: " + testData.getExistingVoucherNo());
         });
 
-        if (noDb && apiValidation) {
+        if (noDb && apiValidation && com.gsl.validation.ValidationSwitches.auditEnabled()) {
             StepExecutor.step("API Audit Validation", () -> {
                 var before = AuditApiReader.before();
                 if (before == null) {

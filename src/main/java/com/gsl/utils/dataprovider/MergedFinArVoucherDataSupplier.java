@@ -69,13 +69,13 @@ public class MergedFinArVoucherDataSupplier {
         TestDataSource<MergedFinanceArVoucherData> loader =
                 sourceMode == TestDataSourceMode.API
                         ? switch (method.getName()) {
-                            case "editArVoucher"   -> new ApiArVoucherLifecycleDataSource(ApiArVoucherLifecycleDataSource.Operation.EDIT);
+                            case "editArVoucher", "editArVoucherAttachment" -> new ApiArVoucherLifecycleDataSource(ApiArVoucherLifecycleDataSource.Operation.EDIT);
                             case "deleteArVoucher" -> new ApiArVoucherLifecycleDataSource(ApiArVoucherLifecycleDataSource.Operation.DELETE);
                             default                -> new ApiArVoucherDataSource(xmlGroupParam);
                           }
                 : sourceMode == TestDataSourceMode.DB
                         ? switch (method.getName()) {
-                            case "editArVoucher"   -> new DbArVoucherEditDataSource();
+                            case "editArVoucher", "editArVoucherAttachment" -> new DbArVoucherEditDataSource();
                             case "deleteArVoucher" -> new DbArVoucherDeleteDataSource();
                             default                -> new DbArVoucherDataSource(xmlGroupParam);
                           }
@@ -89,7 +89,9 @@ public class MergedFinArVoucherDataSupplier {
 
             // null credential → WebTest.setUp() acquires from UserPool (blocking)
             // Pool guarantees: same user never in two browsers simultaneously
-            return StreamEx.of(scenarios).map(data -> new Object[]{null, data});
+            return StreamEx.of(scenarios)
+                    .filter(data -> ApiRowFilter.selected(method.getName(), data.getInvocationIndex()))
+                    .map(data -> new Object[]{null, data});
 
         } catch (org.testng.SkipException se) {
             throw se;

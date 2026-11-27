@@ -44,8 +44,12 @@ public final class ApVoucherRequestFactory {
         Long journalDocSchemeCode = null;
         if (in.tds() != null) {
             double gross = in.grossAmount();
-            double tdsAmtRaw = gross * in.tds().getTdsRate() / 100.0;
-            double tdsRoundOffAmt = Math.round(tdsAmtRaw);
+            // The server recomputes the TDS amount to 2 decimals and refuses a different one ("Supplied TDS amount '2.22222' does not match with
+            // calculated amount '2.22'"), so the amount is sent at 2 decimals; the round-off is taken from that same figure.
+            double tdsAmtRaw = java.math.BigDecimal.valueOf(gross * in.tds().getTdsRate() / 100.0)
+                    .setScale(2, java.math.RoundingMode.HALF_UP).doubleValue();
+            // ...and its whole-rupee figure is rounded UP ("Supplied TDS rounded amount '2.0' does not match with calculated rounded amount '3'" for 2.22).
+            double tdsRoundOffAmt = Math.ceil(tdsAmtRaw);
             double netPayable = gross - tdsRoundOffAmt;
             journalDocSchemeCode = in.journalDocSchemeCode();
             lineBuilder

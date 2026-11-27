@@ -43,4 +43,17 @@
         </classes>
     </test>
 
+    <!--
+        API tests (run mode = API, data source = DB). They take part only when the run asks for them: -Dexec.speed=FAST (the AP
+        API tests plus the FAST UI rows) or -Dfw.type=API. With neither option the interceptor leaves them out, so a plain
+        `mvn test -Pap-mandatory` runs exactly the UI blocks it always did; -Dexec.speed=SLOW also leaves them out (UI only).
+    -->
+    <test name="AP Voucher Create - API" parallel="none">
+        <parameter name="apv.group" value="MANDATORY"/>
+        <classes>
+            <class name="com.tests.Finance.Operations.Vouchers.ApVoucherApiTest"/>
+            <class name="com.tests.Finance.Operations.Vouchers.ApVoucherLifecycleApiTest"/>
+        </classes>
+    </test>
+
 </suite>

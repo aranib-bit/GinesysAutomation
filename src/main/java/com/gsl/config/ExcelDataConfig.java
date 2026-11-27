@@ -63,6 +63,18 @@ public interface ExcelDataConfig extends Config {
     @Key("finAccountClassLifecyclePath")
     String finAccountClassLifecyclePath();
 
+    /** Path to the Finance Ledger master workbook. */
+    @ConverterClass(EnvExcelPathConverter.class)
+    @Key("finLedgerPath")
+    @DefaultValue("Finance/Setup/Ledger.xlsx")
+    String finLedgerPath();
+
+    /** Path to the Procurement vendor master workbook. */
+    @ConverterClass(EnvExcelPathConverter.class)
+    @Key("procVendorPath")
+    @DefaultValue("Procurement/Setup/Vendor.xlsx")
+    String procVendorPath();
+
     /** Path to the UI style baseline workbook (sheets Common + one per voucher: expected font/colour
      *  values for UI-contract checks) — see {@code UiStyleBaseline}. Edit the workbook, no code change. */
     @ConverterClass(EnvExcelPathConverter.class)

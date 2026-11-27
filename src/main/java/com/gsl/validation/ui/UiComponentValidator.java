@@ -969,4 +969,73 @@ public final class UiComponentValidator {
             return expected.trim().equalsIgnoreCase(actual.trim());
         }
     }
+
+    // ── Master Form Window Title and Tabs ─────────────────────────────
+
+    /** Validates a window title element's text strictly and checks its style at CONTRACT level. */
+    public static List<UiValidationFailure> validateWindowTitleStrict(By titleLocator, String componentName,
+            String expectedTitle, UiValidationLevel level) {
+        return guarded(componentName, () -> {
+            List<UiValidationFailure> failures = new ArrayList<>();
+            WebElement titleEl = visible(titleLocator);
+            String actualText = SeleniumUtils.getAttribute(titleEl, "textContent", componentName);
+            checkText(failures, componentName, "window title", expectedTitle, actualText);
+            if (level == UiValidationLevel.CONTRACT) {
+                failures.addAll(checkStyle(titleEl, componentName, FieldStyleSpec.SECTION_HEADER));
+            }
+            return failures;
+        });
+    }
+
+    /** Validates a tab header's text, enabled state, and style. */
+    public static List<UiValidationFailure> validateTab(By tabLocator, String componentName,
+            String expectedLabel, boolean expectedEnabled, UiValidationLevel level) {
+        return guarded(componentName, () -> {
+            List<UiValidationFailure> failures = new ArrayList<>();
+            WebElement tab = visible(tabLocator);
+            String actualText = SeleniumUtils.getAttribute(tab, "textContent", componentName);
+            checkText(failures, componentName, "tab label", expectedLabel, actualText);
+
+            String classes = SeleniumUtils.getAttribute(tab, "class", componentName);
+            String ariaDisabled = SeleniumUtils.getAttribute(tab, "aria-disabled", componentName);
+            boolean isDisabled = (classes != null && classes.contains("x-tab-disabled"))
+                    || "true".equalsIgnoreCase(ariaDisabled);
+            boolean isEnabled = !isDisabled;
+
+            failures.add(new UiValidationFailure(componentName, "tab state",
+                    expectedEnabled ? "ENABLED" : "DISABLED",
+                    isEnabled ? "ENABLED" : "DISABLED",
+                    isEnabled == expectedEnabled ? UiValidationFailure.Status.PASS : UiValidationFailure.Status.FAIL));
+
+            if (level == UiValidationLevel.CONTRACT) {
+                failures.addAll(checkStyle(tab, componentName, FieldStyleSpec.TAB_HEADER));
+            }
+            return failures;
+        });
+    }
+
+    /** Validates a tab header against the baseline workbook (EnabledBeforeFill: ENABLED/DISABLED). */
+    public static List<UiValidationFailure> validateTabBaselined(By tabLocator, String componentName,
+            String expectedLabel, UiValidationLevel level) {
+        String raw = UiStyleBaseline.attribute(componentName, UiStyleBaseline.ENABLED_BEFORE_FILL);
+        if (raw != null) {
+            boolean expectedEnabled = !"DISABLED".equalsIgnoreCase(raw.trim());
+            return validateTab(tabLocator, componentName, expectedLabel, expectedEnabled, level);
+        }
+        return guarded(componentName, () -> {
+            List<UiValidationFailure> failures = new ArrayList<>();
+            WebElement tab = visible(tabLocator);
+            String actualText = SeleniumUtils.getAttribute(tab, "textContent", componentName);
+            checkText(failures, componentName, "tab label", expectedLabel, actualText);
+            String classes = SeleniumUtils.getAttribute(tab, "class", componentName);
+            String ariaDisabled = SeleniumUtils.getAttribute(tab, "aria-disabled", componentName);
+            boolean isDisabled = (classes != null && classes.contains("x-tab-disabled"))
+                    || "true".equalsIgnoreCase(ariaDisabled);
+            failures.add(new UiValidationFailure(componentName, "tab state",
+                    "defined in Excel (EnabledBeforeFill)",
+                    "not baselined — observed: " + (isDisabled ? "DISABLED" : "ENABLED"),
+                    UiValidationFailure.Status.SKIP));
+            return failures;
+        });
+    }
 }

@@ -193,6 +193,10 @@ public abstract class WebTest extends BaseTest {
                 DocumentReservationRegistry.release(releasedKey);
             } else {
                 DocumentReservationRegistry.releaseCurrentThread();
+                // Reference-site ceilings and facade claims were never given back in UI runs (only the API tests did), so a UI Ref-FIFO row held its
+                // ceiling until the JVM exited and later rows saw no free amount.
+                com.gsl.database.ReferenceSiteAmountRegistry.releaseCurrentThread();
+                com.gsl.database.reservation.DataClaims.releaseCurrentThread();
             }
         } catch (Exception e) {
             Log.warn("[WebTest] [T-{}] DocumentReservationRegistry release threw: {}", tid, e.getMessage());

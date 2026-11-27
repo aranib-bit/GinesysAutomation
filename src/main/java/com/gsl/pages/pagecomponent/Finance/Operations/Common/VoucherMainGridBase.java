@@ -42,6 +42,9 @@ import java.util.function.BooleanSupplier;
  */
 public abstract class VoucherMainGridBase {
 
+    /** Every list-grid column this domain's grid can show (common columns resolved for the domain + domain-specific ones). */
+    public abstract java.util.List<com.gsl.pages.enums.Finance.Operations.Common.IVoucherListColumn> allColumns();
+
     /** Short existence-check timeout for enabled/disabled state probes — same idiom
      *  {@link VoucherListFooterBase} already uses for its own toolbar-button state checks. */
     private static final int ACTION_STATE_CHECK_TIMEOUT_SECONDS = 2;
@@ -115,12 +118,15 @@ public abstract class VoucherMainGridBase {
      */
     @LogStep("Search Voucher by Document Number")
     public void searchByVoucherNo(String voucherNo) {
-        boolean found = GridColumnMenu.filterByExactMatch(CommonVoucherListColumn.VOUCHER_NO, voucherNo)
-                && selectDocumentIfPresentOnCurrentPage(voucherNo);
+        com.gsl.pages.pagecomponent.Finance.Operations.Common.columnfilter.OperationResult filtered =
+                com.gsl.pages.pagecomponent.Finance.Operations.Common.columnfilter.ListColumnOperations.apply(
+                        CommonVoucherListColumn.VOUCHER_NO, com.gsl.utils.list.ColumnOperation.exact(voucherNo));
+        boolean found = filtered.success() && selectDocumentIfPresentOnCurrentPage(voucherNo);
         if (!found) {
+            // The typed reason of the filter step (hidden column, blocked click, mask ...) travels with the error.
             throw new NoSuchElementException(
-                    "searchByVoucherNo: document [" + voucherNo + "] not found via exact-match filter "
-                    + "on Voucher No.");
+                    "searchByVoucherNo: document [" + voucherNo + "] not found via exact-match filter on Voucher No."
+                    + (filtered.success() ? "" : " — " + filtered.describe()));
         }
     }
 

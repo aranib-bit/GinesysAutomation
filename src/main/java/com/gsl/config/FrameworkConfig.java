@@ -59,10 +59,46 @@ public interface FrameworkConfig extends Config {
     @DefaultValue("yes")
     String validationApiEnabled();
 
+    /** BLOCKING | STAGED | REPORT_ONLY — how hard a failed API schema/contract check bites; default BLOCKING (everything fails the test).
+     *  See {@link com.gsl.validation.ApiValidationLevel}. */
+    @Key("validation.api.level")
+    @DefaultValue("BLOCKING")
+    String validationApiLevel();
+
+    /**
+     * How many rows of an API-mode test (the WebAPI twins) run at once. Each running test holds one WEBAPI login, and its data gathering may take a second,
+     * so {@code com.gsl.listeners.ApiParallelismListener} clamps this to half the WEBAPI users the pool has; default 4.
+     */
+    @Key("api.parallel.threads")
+    @DefaultValue("4")
+    int apiParallelThreads();
+
+    /**
+     * Comma-separated usernames to leave out of the {@code UserPool} for this run (case-insensitive), e.g. a login whose password in UsersList.xlsx is
+     * wrong. Default empty. Override per run: {@code -Duserpool.excluded.usernames=abarman}.
+     */
+    @Key("userpool.excluded.usernames")
+    @DefaultValue("")
+    String userPoolExcludedUsernames();
+
+    /**
+     * Re-run filter for the data-driven API twins: comma-separated {@code <testMethod>:<invocationIndex>} entries (the index is the row's
+     * {@code invocationIndex} in the report, e.g. {@code createArVoucherViaApi:9}). Empty = every row. Override per run: {@code -Dapi.rows=...}.
+     */
+    @Key("api.rows")
+    @DefaultValue("")
+    String apiRows();
+
     /** yes | no — whether DB validation runs at all (forced to no when {@code db.available=no}). */
     @Key("validation.db.enabled")
     @DefaultValue("yes")
     String validationDbEnabled();
+
+    /** yes | no — whether the dedicated audit-trail checks (API/DB "Audit Validation" steps) run; default yes keeps today's behaviour.
+     *  See {@link com.gsl.validation.ValidationSwitches#auditEnabled()}. */
+    @Key("validation.audit.enabled")
+    @DefaultValue("yes")
+    String validationAuditEnabled();
 
     /** Seconds to wait for the audit rows an action wrote to become visible through the Audit API. */
     @Key("audit.api.wait.seconds")

@@ -231,8 +231,17 @@ public final class UiValidationReporter {
         String n = rawName == null ? "" : rawName.toLowerCase(java.util.Locale.ROOT);
         if (!topLevel) return n.startsWith("grid footer") ? 1 : 0;
         if (n.contains("document information")) return 0;
-        if (n.contains("payment information")) return 2;
-        if (n.contains("page footer")) return 3;
+        if (n.equals("window") || n.startsWith("window")) return 5;
+        if (n.contains("header information")) return 10;
+        if (n.equals("tabs") || n.startsWith("tab")) return 15;
+        if (n.contains("general")) return 20;
+        if (n.contains("procurement")) return 30;
+        if (n.contains("sales")) return 40;
+        if (n.contains("finance")) return 50;
+        if (n.contains("production")) return 60;
+        if (n.contains("user defined")) return 70;
+        if (n.contains("payment information")) return 80;
+        if (n.contains("page footer")) return 999;
         return 1; // grid section (Expense/Income Detail, Sub Ledger Information, ...)
     }
 

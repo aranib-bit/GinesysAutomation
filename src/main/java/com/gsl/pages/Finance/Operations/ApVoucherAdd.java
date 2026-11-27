@@ -9,6 +9,7 @@ import com.gsl.pages.VerifiablePage;
 import com.gsl.pages.pagecomponent.Finance.Common.CashBankParent;
 import com.gsl.pages.pagecomponent.Finance.Operations.APVoucher.APVoucherDocumentInformation;
 import com.gsl.pages.pagecomponent.Finance.Operations.APVoucher.APVoucherFooter;
+import com.gsl.pages.pagecomponent.Finance.Operations.Common.VoucherAttachmentPanel;
 import com.gsl.pages.pagecomponent.Finance.Operations.APVoucher.APVoucherSubLedgerInformation;
 import com.gsl.enums.VoucherDomain;
 import com.gsl.pages.pagecomponent.Finance.Operations.APVoucher.APVoucherTdsAndNetPayable;
@@ -32,6 +33,12 @@ public class ApVoucherAdd implements CashBankParent, VerifiablePage {
     private final APVoucherSubLedgerInformation apVoucherSubLedgerInformation;
     private final APVoucherTdsAndNetPayable      apVoucherTdsAndNetPayable;
     private final APVoucherFooter                apVoucherFooter;
+    private final VoucherAttachmentPanel         attachmentPanel = new VoucherAttachmentPanel(VoucherDomain.AP);
+
+    /** Header paperclip "Upload File" panel (generic attachment component, composition). */
+    public VoucherAttachmentPanel attachmentPanel() {
+        return attachmentPanel;
+    }
 
     public ApVoucherAdd() {
         com.gsl.validation.ui.UiStyleScope.set(VoucherDomain.AP);   // style baseline: Common + AP sheet

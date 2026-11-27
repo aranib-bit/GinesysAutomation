@@ -75,6 +75,12 @@ public final class ActualResultsHolder implements TestResultsAccumulator {
     private boolean    negativeScenario;
     private Boolean    onAccount;          // AP-only (from DB)
     private Boolean    tdsProvided;        // AP-only (from DB)
+    /**
+     * True for a test that ran through the API (no browser). The "UI" columns of Actual Results then hold a READ-BACK of the saved voucher, not a
+     * reading of a screen, so the report labels them that way and leaves out the browser-only sub-sections (page styling, UI contract rows,
+     * sub-ledger UI cells). False (the default) for every UI test: their reports are unchanged.
+     */
+    private boolean    apiRun;
     private String     uiOwnerSite;        // read from live UI after fillDocumentHeader
     private String     uiCashBank;         // read from live UI after fillDocumentHeader
     private String     uiOnAccount;        // AP-only, read from live UI after fillDocumentHeader

@@ -1,5 +1,12 @@
 package com.gsl.utils.dataprovider.source.finance;
 
+import com.gsl.rules.edit.EditRuleSet;
+import com.gsl.rules.edit.finance.EditProposal;
+import com.gsl.rules.edit.finance.VoucherEditDateService;
+import com.gsl.rules.edit.finance.VoucherEditFacts;
+import com.gsl.rules.edit.finance.VoucherEditFactsReader;
+import com.gsl.rules.edit.finance.VoucherEditRules;
+import com.gsl.enums.VoucherDomain;
 import com.gsl.config.ConfigFactory;
 import com.gsl.database.DataAvailabilityGuard;
 import com.gsl.database.DatabaseManager;
@@ -145,7 +152,8 @@ public class DbGeneralVoucherEditDataSource implements TestDataSource<MergedFina
         GeneralVoucherEditExecutionGroup activeGroup = GeneralVoucherEditCombinationFilter.resolveActiveGroup(xmlEditGroupParam);
 
         if (!"editGeneralVoucherHeader".equals(methodName) && !"editGeneralVoucherDetailLine".equals(methodName)
-                && !"editGeneralVoucherPaymentInfo".equals(methodName)) {
+                && !"editGeneralVoucherPaymentInfo".equals(methodName)
+                && !"editGeneralVoucherAttachment".equals(methodName)) {
             throw new SkipException("[DbGeneralVoucherEditDataSource] Unknown method '" + methodName
                     + "' — only editGeneralVoucherHeader/editGeneralVoucherDetailLine/"
                     + "editGeneralVoucherPaymentInfo are supported.");
@@ -166,6 +174,8 @@ public class DbGeneralVoucherEditDataSource implements TestDataSource<MergedFina
             }
 
             results.add(resolveOne(jdbi, variant, claimedThisRun));
+            // The attachment test is ONE test case: claim exactly one voucher (never spend more candidates than it runs).
+            if ("editGeneralVoucherAttachment".equals(methodName)) break;
         }
 
         TestDataSource.stampInvocations(results);
@@ -290,16 +300,22 @@ public class DbGeneralVoucherEditDataSource implements TestDataSource<MergedFina
             paymentEditTarget = buildPaymentEditTarget(jdbi, variant, header, detailRows, gatheringLog);
         }
 
+        // Central edit rules (com.gsl.rules.edit.finance): facts of the claimed voucher + the GV page's effective rule set.
+        final VoucherEditFacts editFacts = VoucherEditFactsReader.read(jdbi, VoucherDomain.GV, header, new AccountingPeriodCache(),
+                PeriodDomain.FINANCE);
+        final EditRuleSet<VoucherEditFacts, EditProposal> editRules = VoucherEditRules.forPage(VoucherDomain.GV);
+
         // Header-field scope, new document date, expected negative validation and the final row are the same rules the API source
         // applies — see GeneralVoucherEditRowAssembler. Only the date lookup is DB-specific.
         return GeneralVoucherEditRowAssembler.assemble("[DB-Edit]", variant, vchcode,
                 new GeneralVoucherEditRowAssembler.EditHeader(header.getSchemeDocno(), header.getReleaseStatus(), header.getVchdt(),
                         header.getRefno(), header.getNartext()),
                 siteName, cashBankName, expenseIncomeRows, siteAllocations, editedDetailLine, paymentEditTarget,
-                dateVariant -> {
-                    long ouCode = AccountingPeriodResolver.resolveOuCode(jdbi, header.getAdmsiteCodeOwner());
-                    return AccountingPeriodResolver.resolveEditDate(jdbi, header.getYcode(), ouCode, dateVariant, PeriodDomain.FINANCE);
-                },
+                dateVariant -> VoucherEditDateService.resolve(jdbi, header, editFacts, dateVariant, PeriodDomain.FINANCE)
+                        .orElseThrow(() -> new SkipException("[DbGeneralVoucherEditDataSource] claimed vchcode=" + vchcode
+                                + " cannot take a '" + dateVariant + "' date (instrument date " + editFacts.getInstrumentDate()
+                                + ", Cash/Bank=" + editFacts.getCashBank() + ") - the central edit rules leave no valid date.")),
+                newDate -> VoucherEditDateService.expected(editRules, editFacts, newDate),
                 gatheringLog);
     }
 
@@ -1003,7 +1019,7 @@ public class DbGeneralVoucherEditDataSource implements TestDataSource<MergedFina
             String sql =
                     "SELECT m.* FROM finvchmain m " +
                     "WHERE m.vchtype = 'G' AND m.release_status = :status " +
-                    "AND NOT EXISTS (SELECT 1 FROM finvchdet d2 WHERE d2.vchcode = m.vchcode AND d2.brsdt IS NOT NULL) " +
+                    "AND " + com.gsl.rules.edit.finance.VoucherEditRules.BRS_NOT_DONE_SQL + " " +
                     "AND EXISTS (SELECT 1 FROM finvchdet d, finvchdet d3 WHERE d.vchcode = m.vchcode " +
                     "AND d3.vchcode = m.vchcode AND d3.glcode = d.glcode AND d3.slcode <> d.slcode) " +
                     orderBy;
@@ -1021,7 +1037,7 @@ public class DbGeneralVoucherEditDataSource implements TestDataSource<MergedFina
                     "WHERE m.vchtype = 'G' AND m.release_status = :status " +
                     "AND EXISTS (SELECT 1 FROM finvchdet d JOIN fingl g ON g.glcode = d.glcode " +
                     "WHERE d.vchcode = m.vchcode AND g.slapp = :slapp AND g.costapp = :costapp) " +
-                    "AND NOT EXISTS (SELECT 1 FROM finvchdet d2 WHERE d2.vchcode = m.vchcode AND d2.brsdt IS NOT NULL) " +
+                    "AND " + com.gsl.rules.edit.finance.VoucherEditRules.BRS_NOT_DONE_SQL + " " +
                     orderBy;
             candidates = jdbi.withHandle(h -> h.createQuery(sql)
                     .bind("status", status).bind("slapp", slapp).bind("costapp", costapp)
@@ -1065,7 +1081,7 @@ public class DbGeneralVoucherEditDataSource implements TestDataSource<MergedFina
             String sql =
                     "SELECT m.* FROM finvchmain m " + cashBankJoin +
                     "WHERE m.vchtype = 'G' AND m.release_status = :status " + cashBankFilter + firstRowChequeFilter +
-                    "AND NOT EXISTS (SELECT 1 FROM finvchdet d2 WHERE d2.vchcode = m.vchcode AND d2.brsdt IS NOT NULL) " +
+                    "AND " + com.gsl.rules.edit.finance.VoucherEditRules.BRS_NOT_DONE_SQL + " " +
                     orderBy;
             candidates = jdbi.withHandle(h -> {
                 var query = h.createQuery(sql).bind("status", status);
@@ -1083,6 +1099,7 @@ public class DbGeneralVoucherEditDataSource implements TestDataSource<MergedFina
     public static java.util.function.Predicate<FinVchMain> acceptanceFilter(Jdbi jdbi,
             GeneralVoucherEditVariant variant, AccountingPeriodCache periodCache) {
         boolean requiresFutureDateRoom = variant.getDateVariant() == VoucherEditDateVariant.FUTURE_DATE;
+        EditRuleSet<VoucherEditFacts, EditProposal> editRules = VoucherEditRules.forPage(VoucherDomain.GV);
         return header -> {
             boolean periodOpen = periodCache.isEditable(jdbi, header, PeriodDomain.FINANCE);
             if (variant.isRequireClosedPeriod() ? !periodOpen : periodOpen) {
@@ -1092,7 +1109,20 @@ public class DbGeneralVoucherEditDataSource implements TestDataSource<MergedFina
             }
             if (requiresFutureDateRoom) {
                 AdmYear year = jdbi.onDemand(AdmYearDao.class).findByYcode(header.getYcode()).orElse(null);
-                return year != null && AccountingPeriodResolver.supportsFutureDateVariant(year);
+                if (year == null || !AccountingPeriodResolver.supportsFutureDateVariant(year)) return false;
+            }
+            if (variant.changesDate()) {
+                // The central rules decide whether this voucher can take the variant's date at all: the date must not precede the voucher's own
+                // cheque/NEFT/RTGS instrument date (the failure that made editGeneralVoucherAttachment's save be rejected), and a bank-integrated
+                // ledger locks the date. The deliberately rejected variants (cross-year, Cash future) keep their intent: no CHANGE_DATE block check.
+                VoucherEditFacts facts = VoucherEditFactsReader.read(jdbi, VoucherDomain.GV, header, periodCache, PeriodDomain.FINANCE);
+                Optional<LocalDate> date = VoucherEditDateService.resolve(jdbi, header, facts, variant.getDateVariant() != null
+                        ? variant.getDateVariant() : VoucherEditDateVariant.RANDOM_MID, PeriodDomain.FINANCE);
+                if (date.isEmpty()) return false;
+                if (!variant.proposesRejectedDate()) {
+                    Optional<com.gsl.rules.edit.Verdict> block = VoucherEditDateService.expected(editRules, facts, date.get());
+                    if (block.isPresent()) return false;
+                }
             }
             return true;
         };

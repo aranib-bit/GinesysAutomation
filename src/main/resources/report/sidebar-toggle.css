@@ -1,0 +1,36 @@
+#gsl-sidebar-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  padding: 8px 16px 0;
+  background: inherit;
+}
+#gsl-sidebar-toggle {
+  cursor: pointer;
+  height: auto;
+  line-height: 1.4;
+  padding: 4px 12px;
+  border: 1px solid #6aacf0;
+  border-radius: 4px;
+  background: #e8f4fd;
+  color: #0d47a1;
+  font-size: 12px;
+  font-weight: 600;
+}
+body.gsl-sidebar-hidden .side-nav,
+body.gsl-sidebar-hidden .test-view > .test-list {
+  display: none !important;
+}
+body.gsl-sidebar-hidden .test-view > .test-contents-wrapper,
+body.gsl-sidebar-hidden .test-view > .test-content,
+body.gsl-sidebar-hidden .test-view > [class*="col-"]:not(.test-list) {
+  flex: 0 0 100% !important;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+body.gsl-sidebar-hidden .vheader,
+body.gsl-sidebar-hidden .container-fluid,
+body.gsl-sidebar-hidden .main-content {
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+}

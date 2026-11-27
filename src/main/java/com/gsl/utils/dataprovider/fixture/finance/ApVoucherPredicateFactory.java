@@ -2,6 +2,7 @@ package com.gsl.utils.dataprovider.fixture.finance;
 
 import com.gsl.enums.VoucherDomain;
 import com.gsl.flow.Finance.Operations.Common.PostSaveDialogHandler;
+import com.gsl.flow.Finance.Operations.Common.VoucherAttachmentFlowSteps;
 import com.gsl.flow.Finance.Operations.Common.VoucherSaveCtx;
 import com.gsl.flow.Finance.Operations.Common.VoucherSaveFlowSteps;
 import com.gsl.pages.Common.DocumentMessageBox;
@@ -119,6 +120,7 @@ public final class ApVoucherPredicateFactory {
             StepExecutor.step("UI Validation", () ->
                     page.endFillUiDeferred(com.gsl.validation.ui.UiValidationLevel.CONTRACT));
 
+            VoucherAttachmentFlowSteps.attach(ctx, VoucherDomain.AP, page.attachmentPanel(), data);   // optional (runs only in a test tagged AppFeature.ATTACHMENT)
             VoucherSaveFlowSteps.clickSave(ctx, VoucherDbContextBuilder::markSaveStart, page::clickSave);
             VoucherSaveFlowSteps.handlePostSaveDialogs(ctx, VoucherDomain.AP, data);
             VoucherSaveFlowSteps.verifySaveResult(ctx);
@@ -127,6 +129,7 @@ public final class ApVoucherPredicateFactory {
             VoucherSaveFlowSteps.deferLogout();
             VoucherSaveFlowSteps.databaseValidation(ctx, docNo ->
                     new APVoucherDbValidator().validate(VoucherDbContextBuilder.buildAp(docNo, data)));
+            VoucherAttachmentFlowSteps.verifyStored(ctx, VoucherDomain.AP);
             VoucherSaveFlowSteps.finalizeAsserts(ctx);
 
             return ctx.docNo != null;
@@ -191,6 +194,7 @@ public final class ApVoucherPredicateFactory {
             StepExecutor.step("UI Validation", () ->
                     page.endFillUiDeferred(com.gsl.validation.ui.UiValidationLevel.CONTRACT));
 
+            VoucherAttachmentFlowSteps.attach(ctx, VoucherDomain.AP, page.attachmentPanel(), data);   // optional (runs only in a test tagged AppFeature.ATTACHMENT)
             VoucherSaveFlowSteps.clickSave(ctx, VoucherDbContextBuilder::markSaveStart, page::clickSave);
             VoucherSaveFlowSteps.handlePostSaveDialogs(ctx, VoucherDomain.AP, data);
             VoucherSaveFlowSteps.verifySaveResult(ctx);
@@ -203,6 +207,7 @@ public final class ApVoucherPredicateFactory {
             VoucherSaveFlowSteps.deferLogout();
             VoucherSaveFlowSteps.databaseValidation(ctx, docNo ->
                     new APVoucherDbValidator().validate(VoucherDbContextBuilder.buildAp(docNo, data)));
+            VoucherAttachmentFlowSteps.verifyStored(ctx, VoucherDomain.AP);
             VoucherSaveFlowSteps.finalizeAsserts(ctx);
             VoucherSaveFlowSteps.databaseValidation(ctx, docNo -> {
                 if (mismatchScenario) {

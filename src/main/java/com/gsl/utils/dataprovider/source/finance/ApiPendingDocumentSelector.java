@@ -71,6 +71,7 @@ public final class ApiPendingDocumentSelector {
 
         List<SlNameWithId> kept = new ArrayList<>();
         Map<String, List<PendingSlDocument>> keptDocs = new LinkedHashMap<>();
+        List<String> heldNumbers = new ArrayList<>();   // everything this selection holds, given back if it ends in a shortfall
         int probed = 0;
         for (SubLedgerLookupResult sl : ordered) {
             if (kept.size() >= needSls || probed >= probeMax) break;
@@ -85,6 +86,12 @@ public final class ApiPendingDocumentSelector {
                 // Every document the UI's FIFO could consume (no type or mode filter), all or nothing.
                 List<PendingSlDocument> whole = toDocs(raw, sl, domain, null, DocumentSelectionMode.MIXED);
                 if (!DocumentReservationRegistry.reserveAllOrNone(key, whole)) continue;
+                if (!unchangedSinceRead(client, domain, sl, ouCode, date, whole)) {
+                    // read-then-reserve is not atomic: another scenario saved against one of them in between
+                    DocumentReservationRegistry.release(whole.stream().map(PendingSlDocument::getDocumentNo).collect(Collectors.toList()));
+                    continue;
+                }
+                whole.forEach(d -> heldNumbers.add(d.getDocumentNo()));
                 kept.add(new SlNameWithId(sl.getSlName(), sl.getSlid()));
                 keptDocs.put(key, new ArrayList<>(docs.subList(0, needDocs)));
                 PendingDocumentRecheck.record(domain, sl.getGlCode(), sl.getSlCode(), ouCode, date, key, whole);
@@ -97,10 +104,15 @@ public final class ApiPendingDocumentSelector {
                 continue;
             }
             List<PendingSlDocument> trimmed = new ArrayList<>(mine.subList(0, needDocs));
+            if (!unchangedSinceRead(client, domain, sl, ouCode, date, mine)) {
+                DocumentReservationRegistry.release(mine.stream().map(PendingSlDocument::getDocumentNo).collect(Collectors.toList()));
+                continue;
+            }
             if (mine.size() > needDocs) {
                 DocumentReservationRegistry.release(mine.subList(needDocs, mine.size()).stream()
                         .map(PendingSlDocument::getDocumentNo).collect(Collectors.toList()));
             }
+            trimmed.forEach(d -> heldNumbers.add(d.getDocumentNo()));
             kept.add(new SlNameWithId(sl.getSlName(), sl.getSlid()));
             keptDocs.put(key, trimmed);
             PendingDocumentRecheck.record(domain, sl.getGlCode(), sl.getSlCode(), ouCode, date, key, trimmed);
@@ -108,6 +120,10 @@ public final class ApiPendingDocumentSelector {
         Log.info("[ApiDocSelector{}] probed {} of {} candidate SL(s), kept {}/{} (docs per SL {}{}).",
                 domain.label(), probed, ordered.size(), kept.size(), needSls, needDocs, exclusiveSl ? ", exclusive SL claim" : "");
         if (kept.size() < needSls) {
+            // A shortfall: give back what was taken (the registry is not re-entrant, so a retry after a backfill would otherwise be refused its own
+            // documents), and forget the recheck claims of the abandoned selection.
+            DocumentReservationRegistry.release(heldNumbers);
+            PendingDocumentRecheck.clearCurrentThread();
             throw new SkipException("Skipped due to lack of data: Could not find " + needSls + " " + domain.label() + " SL(s) with "
                     + needDocs + " open document(s) (probed " + probed + " of " + ordered.size() + " sub-ledger(s) via DocumentAdjustments/"
                     + domain.module() + ", docs debit_credit='" + domain.debitCredit() + "'"
@@ -115,6 +131,26 @@ public final class ApiPendingDocumentSelector {
                     + "\n" + DocumentReservationRegistry.snapshotAsString());
         }
         return new DocumentSelectionResult(kept, keptDocs, 0, probed);
+    }
+
+    /**
+     * Reads the sub-ledger's pending documents again after they were reserved and says whether every reserved document is still pending with the
+     * same amount it was read with (the stale check the DB selectors do with {@code dropStaleReservations}).
+     */
+    private static boolean unchangedSinceRead(DocumentAdjustmentApiClient client, Domain domain, SubLedgerLookupResult sl, int ouCode, String date,
+                                              List<PendingSlDocument> reserved) {
+        Map<String, BigDecimal> now = new LinkedHashMap<>();
+        toDocs(client.fetchPendingDocuments(domain.module(), sl.getGlCode(), sl.getSlCode(), ouCode, date), sl, domain, null, DocumentSelectionMode.MIXED)
+                .forEach(d -> now.put(d.getDocumentNo(), d.getPending()));
+        for (PendingSlDocument d : reserved) {
+            BigDecimal current = now.get(d.getDocumentNo());
+            if (current == null || d.getPending() == null || current.compareTo(d.getPending()) != 0) {
+                Log.warn("[ApiDocSelector{}] SL '{}' dropped: reserved document {} changed since it was read (read {} -> now {}).",
+                        domain.label(), sl.getSlName(), d.getDocumentNo(), d.getPending(), current);
+                return false;
+            }
+        }
+        return true;
     }
 
     /**

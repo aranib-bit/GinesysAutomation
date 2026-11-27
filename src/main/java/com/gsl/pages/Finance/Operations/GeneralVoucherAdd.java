@@ -42,6 +42,13 @@ public class GeneralVoucherAdd implements CashBankParent, VerifiablePage {
     private final GeneralVoucherDocumentInformation  generalVoucherDocumentInformation;
     private final GeneralVoucherExpenseIncomeDetail   generalVoucherExpenseIncomeDetail;
     private final GeneralVoucherFooter                generalVoucherFooter;
+    private final com.gsl.pages.pagecomponent.Finance.Operations.Common.VoucherAttachmentPanel attachmentPanel =
+            new com.gsl.pages.pagecomponent.Finance.Operations.Common.VoucherAttachmentPanel(com.gsl.enums.VoucherDomain.GV);
+
+    /** Header paperclip "Upload File" panel (generic attachment component, composition). */
+    public com.gsl.pages.pagecomponent.Finance.Operations.Common.VoucherAttachmentPanel attachmentPanel() {
+        return attachmentPanel;
+    }
 
     public GeneralVoucherAdd() {
         com.gsl.validation.ui.UiStyleScope.set(VoucherDomain.GV);   // style baseline: Common + GV sheet

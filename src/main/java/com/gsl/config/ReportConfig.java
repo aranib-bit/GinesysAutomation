@@ -27,6 +27,15 @@ public interface ReportConfig extends Config {
     @DefaultValue("100")
     int flushBatchSize();
 
+    /**
+     * Max characters of a SUCCESSFUL API call's body written to the debug log when it is too long for the report (the report itself is trimmed by
+     * {@link #apiBodyMaxChars()}). Some responses are ~11 MB (AR pending documents); logging them whole produced a 1.3 GB console log and CPU-bound parallel
+     * runs. Failed calls (HTTP 400+ or success=false) are always logged in full. 0 = unlimited.
+     */
+    @Key("report.api.log.body.max.chars")
+    @DefaultValue("20000")
+    int apiLogBodyMaxChars();
+
     /** Whether browser performance-timing metrics are captured and reported. */
     @Key("performance.timing.enabled")
     @DefaultValue("true")
@@ -91,6 +100,21 @@ public interface ReportConfig extends Config {
     @Key("report.debugLogs.extentVisible")
     @DefaultValue("false")
     boolean debugLogsExtentVisible();
+
+    /** Largest API request/response body (characters) rendered in full in the report; larger ones have their arrays trimmed. 0 = unlimited. The log file always keeps the full body. */
+    @Key("report.api.body.maxChars")
+    @DefaultValue("20000")
+    int apiBodyMaxChars();
+
+    /** How many elements of each array are kept when an over-size API body is trimmed. */
+    @Key("report.api.body.arrayItems")
+    @DefaultValue("5")
+    int apiBodyArrayItems();
+
+    /** Same limit as {@link #apiBodyMaxChars()} but for failed calls (HTTP 400+ or success=false), so an error body is not lost. 0 = unlimited. */
+    @Key("report.api.body.maxCharsOnFailure")
+    @DefaultValue("100000")
+    int apiBodyMaxCharsOnFailure();
 
     /** Gates whether {@code SnapshotValidationReporter}'s "Full Validation Details" table
      *  suppresses genuinely-unchanged {@code MUST_NOT_CHANGE} columns (Before == After — zero

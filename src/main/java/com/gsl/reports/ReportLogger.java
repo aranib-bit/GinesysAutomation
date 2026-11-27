@@ -40,7 +40,7 @@ public final class ReportLogger {
             case BUSINESS -> BUSINESS_LOG;
             case UI_ACTION, FIELD_ENTRY, FIELD_VALIDATION, VALIDATION, MODULE, SUB_MODULE, MENU, SUB_MENU -> UI_ACTIONS_LOG;
             case DB -> DB_VALIDATION_LOG;
-            case JS, PERF, RCA, FRAMEWORK, NETWORK, SESSION, NAVIGATION, RECOVERY, TEST_STEP_STATUS,
+            case JS, PERF, RCA, FRAMEWORK, API, NETWORK, SESSION, NAVIGATION, RECOVERY, TEST_STEP_STATUS,
                  CONTEXT_SWITCH, DATA_BACKFILL, VERIFICATION, LOADER_WAIT, POPUP -> DIAGNOSTICS_LOG;
         };
     }
@@ -219,6 +219,8 @@ public final class ReportLogger {
     public static void rcaError(String msg)              { critical(LogCategory.RCA, msg); }
     public static void rcaError(String fmt, Object... a) { critical(LogCategory.RCA, fmt(fmt, a)); }
 
+    public static void api(String msg)                     { info(LogCategory.API, msg); }
+    public static void api(String fmt, Object... a)        { info(LogCategory.API, fmt(fmt, a)); }
     public static void framework(String msg)               { info(LogCategory.FRAMEWORK, msg); }
     public static void framework(String fmt, Object... a)  { info(LogCategory.FRAMEWORK, fmt(fmt, a)); }
     public static void frameworkWarn(String msg)           { high(LogCategory.FRAMEWORK, msg); }
@@ -343,6 +345,12 @@ public final class ReportLogger {
         Log.info("[TABLE: " + label + "] " + toPlainText(table));
     }
 
+    /** As {@link #infoLabeledTable(String, String[][])}, tinting the given table rows (header = row 0) red. */
+    public static void infoLabeledTable(String label, String[][] table, java.util.Set<Integer> highlightRows) {
+        ExtentLogger.infoLabeledTable(label, table, highlightRows);
+        Log.info("[TABLE: " + label + "] " + toPlainText(table));
+    }
+
     private static String toPlainText(String[][] table) {
         if (table == null || table.length == 0) return "[TABLE] (empty)";
         StringBuilder sb = new StringBuilder("[TABLE]");
@@ -350,7 +358,7 @@ public final class ReportLogger {
             sb.append(r == 0 ? " " : "\n        ");
             for (int c = 0; c < table[r].length; c++) {
                 if (c > 0) sb.append(" | ");
-                sb.append(table[r][c] == null ? "—" : table[r][c]);
+                sb.append(table[r][c] == null ? "—" : table[r][c].replace("<br>", " "));
             }
         }
         return sb.toString();

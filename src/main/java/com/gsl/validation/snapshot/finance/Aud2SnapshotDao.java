@@ -11,29 +11,44 @@ import java.util.Map;
 import java.util.function.Function;
 
 /**
- * Fetches one {@code aud2_<table>} audit-shadow table's rows for a General Voucher — plan §2.
+ * Fetches one {@code aud2_
+ * <table>
+ * } audit-shadow table's rows for a General Voucher — plan §2.
  *
- * <p>Table name is interpolated directly into the SQL (JDBI cannot parameter-bind identifiers) —
- * validated against the {@link AuditFk} allowlist (never raw external input) before interpolating,
+ * <p>
+ * Table name is interpolated directly into the SQL (JDBI cannot parameter-bind
+ * identifiers) —
+ * validated against the {@link AuditFk} allowlist (never raw external input)
+ * before interpolating,
  * as a defensive guard per the plan's explicit instruction.
  *
- * <p>FK column verified against the live Postgres schema (schema {@code main}): {@code
- * aud2_finvchmain}/{@code aud2_finvchdet} carry their own bigint {@code vchcode} column;
- * {@code aud2_finpost}/{@code aud2_fincosttag} carry a varchar {@code entcode} column (a text-cast
- * FK to {@code finvchmain.vchcode}, mirroring the non-audit {@code finpost}/{@code fincosttag}
+ * <p>
+ * FK column verified against the live Postgres schema (schema {@code main}):
+ * {@code
+ * aud2_finvchmain}/{@code aud2_finvchdet} carry their own bigint
+ * {@code vchcode} column;
+ * {@code aud2_finpost}/{@code aud2_fincosttag} carry a varchar {@code entcode}
+ * column (a text-cast
+ * FK to {@code finvchmain.vchcode}, mirroring the non-audit
+ * {@code finpost}/{@code fincosttag}
  * DAOs). See {@link AuditFk} for the per-table column + bind-type mapping.
- * {@link com.gsl.validation.snapshot.SnapshotService} still wraps every call to this class in a
- * try/catch that degrades to 0 rows with a warning log on any failure — kept as defense-in-depth
+ * {@link com.gsl.validation.snapshot.SnapshotService} still wraps every call to
+ * this class in a
+ * try/catch that degrades to 0 rows with a warning log on any failure — kept as
+ * defense-in-depth
  * against genuine DB errors, not because this mapping is still unconfirmed.
  */
 public class Aud2SnapshotDao implements AuditSnapshotDao {
 
-    /** Per-table FK column back to the voucher, plus how to resolve/bind its value. */
+    /**
+     * Per-table FK column back to the voucher, plus how to resolve/bind its value.
+     */
     private enum AuditFk {
         AUD2_FINVCHMAIN("aud2_finvchmain", "vchcode", DocumentContext::getVchcode),
         AUD2_FINVCHDET("aud2_finvchdet", "vchcode", DocumentContext::getVchcode),
         AUD2_FINPOST("aud2_finpost", "entcode", ctx -> String.valueOf(ctx.getVchcode())),
-        AUD2_FINCOSTTAG("aud2_fincosttag", "entcode", ctx -> String.valueOf(ctx.getVchcode()));
+        AUD2_FINCOSTTAG("aud2_fincosttag", "entcode", ctx -> String.valueOf(ctx.getVchcode())),
+        AUD2_FINSL("aud2_finsl", "slcode", DocumentContext::getSlcode);
 
         private final String tableName;
         private final String fkColumn;
@@ -45,21 +60,28 @@ public class Aud2SnapshotDao implements AuditSnapshotDao {
             this.fkValueResolver = fkValueResolver;
         }
 
-        /** Looks up the {@link AuditFk} entry whose {@code tableName} equals {@code tableName}; {@code null} if none. */
+        /**
+         * Looks up the {@link AuditFk} entry whose {@code tableName} equals
+         * {@code tableName}; {@code null} if none.
+         */
         static AuditFk forTable(String tableName) {
             for (AuditFk fk : values()) {
-                if (fk.tableName.equals(tableName)) return fk;
+                if (fk.tableName.equals(tableName))
+                    return fk;
             }
             return null;
         }
     }
 
     /**
-     * Fetches every row of {@code auditTableName} scoped to {@code context}'s voucher, via the
+     * Fetches every row of {@code auditTableName} scoped to {@code context}'s
+     * voucher, via the
      * FK column {@link AuditFk} resolves for that table.
      *
-     * @throws IllegalArgumentException if {@code auditTableName} isn't one of the registered
-     *                                  {@link AuditFk} tables (defensive allowlist — see class Javadoc)
+     * @throws IllegalArgumentException if {@code auditTableName} isn't one of the
+     *                                  registered
+     *                                  {@link AuditFk} tables (defensive allowlist
+     *                                  — see class Javadoc)
      */
     @Override
     public List<Map<String, Object>> fetch(String auditTableName, DocumentContext context) {
@@ -71,10 +93,9 @@ public class Aud2SnapshotDao implements AuditSnapshotDao {
         }
         Jdbi jdbi = DatabaseManager.getJdbi();
         String sql = "SELECT * FROM " + fk.tableName + " WHERE " + fk.fkColumn + " = :fkValue";
-        return jdbi.withHandle(handle ->
-                handle.createQuery(sql)
-                        .bind("fkValue", fk.fkValueResolver.apply(context))
-                        .mapToMap()
-                        .list());
+        return jdbi.withHandle(handle -> handle.createQuery(sql)
+                .bind("fkValue", fk.fkValueResolver.apply(context))
+                .mapToMap()
+                .list());
     }
 }

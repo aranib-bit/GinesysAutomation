@@ -1,5 +1,7 @@
 package com.gsl.reports;
 
+import com.gsl.pages.pagecomponent.Finance.Operations.Common.columnfilter.ListOperationFailedException;
+import com.gsl.pages.pagecomponent.Finance.Operations.Common.columnfilter.OperationResult;
 import com.gsl.validation.CombinedValidationError;
 import com.gsl.validation.ui.UiValidationFailure;
 
@@ -49,6 +51,10 @@ public final class FailureClassifier {
         CombinedValidationError combined = findCombined(t);
         if (combined != null) {
             return fromCombined(combined, uiFails == null ? List.of() : uiFails);
+        }
+        ListOperationFailedException listOp = findListOperation(t);
+        if (listOp != null) {
+            return fromListOperation(listOp);
         }
         String message = unescapeHtml(t.getMessage() == null ? "" : t.getMessage()).strip();
         String first = firstNonEmptyLine(message);
@@ -123,6 +129,35 @@ public final class FailureClassifier {
                 : (otherCat != null ? otherCat : FailureCategory.OTHER);
         return new Outcome(cat, cap(summary.toString(), SUMMARY_MAX),
                 cap(unescapeHtml(e.getMessage() == null ? "" : e.getMessage()), FULL_MAX), details);
+    }
+
+    // -- list column operations (filter by text / date / number / checkbox list) ------------------------
+
+    private static ListOperationFailedException findListOperation(Throwable t) {
+        int guard = 0;
+        for (Throwable c = t; c != null && guard++ < 12; c = c.getCause()) {
+            if (c instanceof ListOperationFailedException e) return e;
+        }
+        return null;
+    }
+
+    /** The typed reason of a failed list column operation maps straight to a business category and one Failure Details row. */
+    private static Outcome fromListOperation(ListOperationFailedException e) {
+        OperationResult r = e.result();
+        FailureCategory cat = switch (r.reason()) {
+            case COLUMN_HIDDEN, OPTION_NOT_OFFERED -> FailureCategory.ELEMENT_NOT_FOUND;
+            case TYPE_MISMATCH, VALUE_REJECTED, FILTER_NOT_APPLIED -> FailureCategory.UI_VALIDATION;
+            case CLICK_BLOCKED -> FailureCategory.CLICK_BLOCKED;
+            case MASK_BLOCKING -> FailureCategory.TIMEOUT;
+            case POPUP_BLOCKING, APP_ERROR_DIALOG -> FailureCategory.APP_REJECTION;
+            default -> FailureCategory.OTHER;
+        };
+        FailureDetail row = FailureDetail.builder().area("UI").location("List grid > column filter")
+                .component("Column [" + r.column() + "]").property(r.operation())
+                .expected("filter applied").actual(r.reason() + ": " + r.message())
+                .detail(r.describe()).build();
+        return new Outcome(cat, cap("List column operation failed (" + r.reason() + ") on [" + r.column() + "]: " + r.message(), SUMMARY_MAX),
+                cap(r.describe(), FULL_MAX), List.of(row));
     }
 
     private static CombinedValidationError findCombined(Throwable t) {

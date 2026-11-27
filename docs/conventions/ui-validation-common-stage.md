@@ -28,3 +28,15 @@ stage.rowFlow(n, fillRow, selectLine, level)    // per row: footer count +1, row
                                                 //          and Payment panel after line selection, block state change
 ```
 `ApVoucherAdd#uiStage()` / `ArVoucherAdd#uiStage()` build the stage for their voucher.
+
+## A new voucher = one `VoucherUiSpec` + one sheet
+UI validation is part of adding any screen or test, not an optional extra.
+1. Subclass `VoucherUiSpec` (data only; see `ApVoucherUiSpec`, `ArVoucherUiSpec`).
+2. Give the Add page a lazy `uiStage()` (one instance per page, so blank-form snapshots survive to the after-fill call) and call `UiStyleScope.set(VoucherDomain.X)` in its constructor.
+3. Add a sheet (named after the `VoucherDomain`) to `Finance/UiStyleBaseline.xlsx` in every `env/*` copy; rows come from observed live values. Missing rows show as visible SKIP.
+4. Wire the flow in node order: `Capture blank-form UI state` after `Open Add Form`, then the real fill steps, then a soft `UI Validation` step before `Click Save`; `finalizeAsserts` surfaces the deferred results.
+
+## A new master = one `SubLedgerUiSpec` + `SubLedger` sheet rows (Planned)
+Master forms are tabbed windows, not grid vouchers, so they get their own stage kind: `SubLedgerUiSpec` (data only, one per domain) + `SubLedgerUiValidationStage`, plus rows in a new `SubLedger` sheet of the same workbook. Neither class nor the sheet exists yet; design in [SUBLEDGER_UI_VALIDATION_PLAN](../modules/master/SUBLEDGER_UI_VALIDATION_PLAN.md).
+
+**Rule: one stage per kind; share plumbing (`UiComponentValidator`, `UiValidationReporter`, `UiStyleBaseline`), do not write a parallel validator.** A new screen kind adds a spec and a stage that orders its checks; it never copies mechanics, report rendering or baseline lookup. Generic checks needed by both kinds (for example tab state, option set) go into `UiComponentValidator`.

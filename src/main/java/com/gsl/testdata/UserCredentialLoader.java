@@ -60,7 +60,7 @@ public final class UserCredentialLoader {
             }
 
             try (Workbook workbook = WorkbookFactory.create(is)) {
-                return fromWorkbook(workbook);
+                return withoutExcluded(fromWorkbook(workbook));
             }
         } catch (Exception e) {
             String hint = (e.getMessage() != null && e.getMessage().contains("forward slash"))
@@ -69,6 +69,18 @@ public final class UserCredentialLoader {
             Log.error("[UserCredentialLoader] Failed to read '{}': {}{}", path, e.getMessage(), hint, e);
             return List.of();
         }
+    }
+
+    /** Drops usernames listed in {@code -Dusers.exclude=a,b} (case-insensitive) — lets a run skip an account
+     *  that is temporarily unusable on the server without editing {@code UsersList.xlsx}. No-op when unset. */
+    private static List<UserCredential> withoutExcluded(List<UserCredential> all) {
+        String raw = System.getProperty("users.exclude", "").trim();
+        if (raw.isEmpty()) return all;
+        java.util.Set<String> excluded = java.util.Arrays.stream(raw.split(","))
+                .map(s -> s.trim().toLowerCase()).filter(s -> !s.isEmpty()).collect(java.util.stream.Collectors.toSet());
+        List<UserCredential> kept = all.stream().filter(c -> !excluded.contains(c.username().toLowerCase())).toList();
+        Log.warn("[UserCredentialLoader] users.exclude={} — dropped {} credential(s)", excluded, all.size() - kept.size());
+        return kept;
     }
 
     /** Every credential of an already-open workbook, per the sheet-resolution order documented on this class (also the entry point for unit tests). */
@@ -202,6 +214,9 @@ public final class UserCredentialLoader {
             }
         }
         Log.info("[UserCredentialLoader] Sheet '{}' headers found: {}", sheet.getSheetName(), colIndex.keySet());
+        for (UsersListPreflight.Problem p : UsersListPreflight.checkHeaders(sheet.getSheetName(), colIndex.keySet())) {
+            Log.warn("[UsersListPreflight] {}", p.message());
+        }
 
         // If userType / executionSet columns are absent, infer from the sheet's own default
         // (see resolveSheets()) rather than blindly assuming UI regardless of which sheet this is.

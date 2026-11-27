@@ -70,11 +70,23 @@ public final class UiStyleBaseline {
     public static final String ENABLED_AFTER_FILL = "enabled-after-fill";
     /** Heading text shown for the component in the report ("Cash/Bank" instead of "Cash Bank"). */
     public static final String DISPLAY_NAME = "display-name";
+    public static final String VISIBLE = "visible";
+    public static final String OPTIONS = "options";
+    public static final String PLACEHOLDER = "placeholder";
+    public static final String TOOLTIP = "tooltip";
+    public static final String TAB_ORDER = "tab-order";
 
-    private static final Map<String, String> ATTRIBUTE_HEADERS = Map.of(
-            ELEMENT_TYPE, "ElementType", MANDATORY, "Mandatory",
-            ENABLED_BEFORE_FILL, "EnabledBeforeFill", ENABLED_AFTER_FILL, "EnabledAfterFill",
-            DISPLAY_NAME, "DisplayName");
+    private static final Map<String, String> ATTRIBUTE_HEADERS = Map.ofEntries(
+            Map.entry(ELEMENT_TYPE, "ElementType"),
+            Map.entry(MANDATORY, "Mandatory"),
+            Map.entry(ENABLED_BEFORE_FILL, "EnabledBeforeFill"),
+            Map.entry(ENABLED_AFTER_FILL, "EnabledAfterFill"),
+            Map.entry(DISPLAY_NAME, "DisplayName"),
+            Map.entry(VISIBLE, "Visible"),
+            Map.entry(OPTIONS, "Options"),
+            Map.entry(PLACEHOLDER, "Placeholder"),
+            Map.entry(TOOLTIP, "Tooltip"),
+            Map.entry(TAB_ORDER, "TabOrder"));
 
     private static final String COMMON = "Common";
 
@@ -116,9 +128,11 @@ public final class UiStyleBaseline {
         if (!d.loaded()) return Resolved.MISSING;
 
         List<String> order = new ArrayList<>(2);
-        String voucher = UiStyleScope.sheetName();
-        if (voucher != null && d.sheets().containsKey(voucher)) order.add(voucher);
+        String formSheet = UiStyleScope.sheetName();
+        if (formSheet != null && d.sheets().containsKey(formSheet)) order.add(formSheet);
         order.add(COMMON);
+
+        String domainKey = UiStyleScope.domainKey();
 
         for (String sheetName : order) {
             SheetData sheet = d.sheets().get(sheetName);
@@ -126,6 +140,13 @@ public final class UiStyleBaseline {
             boolean common = COMMON.equalsIgnoreCase(sheetName);
 
             if (component != null) {
+                if (domainKey != null && !component.startsWith(domainKey + ".")) {
+                    for (ComponentRow row : matching(sheet, domainKey + "." + component)) {
+                        String cell = row.cells().get(property);
+                        if (cell == null || cell.isEmpty()) continue;
+                        return "-".equals(cell) ? Resolved.NOT_CHECKED : new Resolved(Kind.VALUE, cell);
+                    }
+                }
                 for (ComponentRow row : matching(sheet, component)) {
                     String cell = row.cells().get(property);
                     if (cell == null || cell.isEmpty()) continue;
@@ -147,19 +168,31 @@ public final class UiStyleBaseline {
 
     /**
      * A behaviour attribute (e.g. {@link #ELEMENT_TYPE}, {@link #MANDATORY}) for {@code component}:
-     * current-voucher sheet Component row, then Common Component row, first non-blank wins.
-     * Returns {@code null} when nothing is baselined or the cell is {@code -} ("not checked").
+     * current sheet Component row (<DOMAIN>.<COMPONENT> then <COMPONENT>), then Common Component row,
+     * first non-blank wins. Returns {@code null} when nothing is baselined or the cell is {@code -} ("not checked").
      */
     public static String attribute(String component, String key) {
         Data d = data();
         if (!d.loaded() || component == null) return null;
         List<String> order = new ArrayList<>(2);
-        String voucher = UiStyleScope.sheetName();
-        if (voucher != null && d.sheets().containsKey(voucher)) order.add(voucher);
+        String formSheet = UiStyleScope.sheetName();
+        if (formSheet != null && d.sheets().containsKey(formSheet)) order.add(formSheet);
         order.add(COMMON);
+
+        String domainKey = UiStyleScope.domainKey();
+
         for (String sheetName : order) {
             SheetData sheet = d.sheets().get(sheetName);
             if (sheet == null) continue;
+
+            if (domainKey != null && !component.startsWith(domainKey + ".")) {
+                for (ComponentRow row : matching(sheet, domainKey + "." + component)) {
+                    String cell = row.cells().get(key);
+                    if (cell == null || cell.isEmpty()) continue;
+                    return "-".equals(cell) ? null : cell;
+                }
+            }
+
             for (ComponentRow row : matching(sheet, component)) {
                 String cell = row.cells().get(key);
                 if (cell == null || cell.isEmpty()) continue;
@@ -183,9 +216,9 @@ public final class UiStyleBaseline {
     public static String describe() {
         Data d = data();
         if (!d.loaded()) return "Excel baseline NOT loaded (" + d.source() + ") — style checks report SKIP";
-        String voucher = UiStyleScope.sheetName();
-        boolean hasVoucherSheet = voucher != null && d.sheets().containsKey(voucher);
-        return "Excel: " + d.source() + " — sheets " + COMMON + (hasVoucherSheet ? "+" + voucher : "");
+        String formSheet = UiStyleScope.sheetName();
+        boolean hasSpecificSheet = formSheet != null && d.sheets().containsKey(formSheet);
+        return "Excel: " + d.source() + " — sheets " + COMMON + (hasSpecificSheet ? "+" + formSheet : "");
     }
 
     // ── Loading ───────────────────────────────────────────────────────────────────────────────

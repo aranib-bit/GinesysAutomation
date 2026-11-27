@@ -181,4 +181,17 @@ public class GeneralVoucherEditVariant {
 
     /** Which header field(s) a {@link ScenarioType#HEADER_ONLY} variant changes — plan §4D. */
     public enum HeaderFieldScope { ALL, REFERENCE_ONLY, REMARKS_ONLY, DATE_ONLY }
+
+    /** True when the scenario changes the header date (HEADER_ONLY with scope ALL or DATE_ONLY, and not a closed-period short-circuit). */
+    public boolean changesDate() {
+        if (scenarioType != ScenarioType.HEADER_ONLY || requireClosedPeriod) return false;
+        HeaderFieldScope scope = headerFieldScope != null ? headerFieldScope : HeaderFieldScope.ALL;
+        return scope == HeaderFieldScope.ALL || scope == HeaderFieldScope.DATE_ONLY;
+    }
+
+    /** True for the variants that deliberately propose a date the application rejects (cross-year; future date on a Cash ledger). */
+    public boolean proposesRejectedDate() {
+        return dateVariant == VoucherEditDateVariant.CROSS_YEAR_INVALID
+                || (dateVariant == VoucherEditDateVariant.FUTURE_DATE && requiredCashBankType == CashBankType.CASH);
+    }
 }

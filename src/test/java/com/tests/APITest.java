@@ -61,7 +61,9 @@ public abstract class APITest extends BaseTest {
             // API-type pool; this environment has zero SET1 API users configured, so acquiring
             // UserType.API here always threw a SkipException before this fix. session() (below)
             // builds the richer ApiSessionBundle lazily, only if a subclass actually asks for it.
-            UserCredential apiUser = UserPool.acquireSet1User(UserType.UI, method.getName());
+            // Acquired as a WEBAPI user (UsersList usertype [WEBAPI] or [UI, WEBAPI]; legacy workbooks without the column fall back to a UI user):
+            // a UI-only account has no verified WEBAPI password, and its failed logins (invalid_grant, "abarman") failed whole API runs.
+            UserCredential apiUser = UserPool.acquireForWebApi(method.getName());
             apiUserFromPool.set(true);
 
             try {

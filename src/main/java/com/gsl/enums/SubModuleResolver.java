@@ -38,7 +38,9 @@ public final class SubModuleResolver {
                 com.gsl.pages.enums.Procurement.Operations.OperationsMenuType.class,
                 com.gsl.pages.enums.Procurement.Setup.SetupMenuType.class),
         MainModuleType.ADMIN,
-            List.of(OrganizationMenuType.class)
+            List.of(OrganizationMenuType.class),
+        MainModuleType.SALESDISTRUBTION,
+            List.of(com.gsl.pages.enums.SalesDistribution.Setup.SetupMenuType.class)
     );
 
     private SubModuleResolver() {}

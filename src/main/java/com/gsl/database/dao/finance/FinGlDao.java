@@ -21,6 +21,14 @@ public interface FinGlDao {
     @SqlQuery("SELECT glcode, glname, srctype, slapp, costapp, type FROM fingl WHERE glname = :glname")
     FinGl findByGlName(@Bind("glname") String glname);
 
+    /** Resolves the first active Creditor GL name (type='L', costapp='N', srctype='R', ext='N'). */
+    @SqlQuery("SELECT glname FROM fingl WHERE type = 'L' AND costapp = 'N' AND srctype = 'R' AND ext = 'N' ORDER BY glcode LIMIT 1")
+    java.util.Optional<String> findFirstActiveCreditorGlName();
+
+    /** Resolves the first active Purchase GL name (costapp='N', glname ILIKE '%purchase%' or srctype='G', ext='N'). */
+    @SqlQuery("SELECT glname FROM fingl WHERE costapp = 'N' AND (glname ILIKE '%purchase%' OR srctype = 'G') AND ext = 'N' ORDER BY glcode LIMIT 1")
+    java.util.Optional<String> findFirstActivePurchaseGlName();
+
     /**
      * Resolves general Expense/Income GLs (srctype = 'G') matching a specific
      * Sub-Ledger/Site applicability combination (see

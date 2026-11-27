@@ -41,6 +41,45 @@ public final class DownloadUtils {
                 + (candidate != null ? " (last seen: " + candidate + ", still growing/partial)" : ""));
     }
 
+    /** The names currently in {@code dir} (snapshot taken before a click, passed to {@link #waitForNewDownload}). */
+    public static java.util.Set<String> snapshot(Path dir) {
+        java.util.Set<String> names = new java.util.HashSet<>();
+        if (!Files.isDirectory(dir)) return names;
+        try (DirectoryStream<Path> stream = Files.newDirectoryStream(dir)) {
+            for (Path p : stream) names.add(p.getFileName().toString());
+        } catch (IOException e) {
+            Log.warn("[DownloadUtils] Error listing '{}': {}", dir, e.getMessage());
+        }
+        return names;
+    }
+
+    /**
+     * Like {@link #waitForDownloadedFile} but only accepts a file that was NOT in {@code before}: a second download of the same file name
+     * lands as "name (1).ext", and the older copy must never be mistaken for the new download.
+     */
+    public static Path waitForNewDownload(Path dir, String filenameContains, java.util.Set<String> before, int timeoutSeconds) {
+        long deadline = System.currentTimeMillis() + timeoutSeconds * 1000L;
+        while (System.currentTimeMillis() < deadline) {
+            if (Files.isDirectory(dir)) {
+                try (DirectoryStream<Path> stream = Files.newDirectoryStream(dir)) {
+                    for (Path p : stream) {
+                        String name = p.getFileName().toString();
+                        if (before.contains(name) || name.endsWith(".crdownload") || name.endsWith(".tmp")) continue;
+                        if (name.toLowerCase().contains(filenameContains.toLowerCase()) && isStable(p)) {
+                            Log.info("[DownloadUtils] New download stable: {}", p);
+                            return p;
+                        }
+                    }
+                } catch (IOException e) {
+                    Log.warn("[DownloadUtils] Error listing '{}': {}", dir, e.getMessage());
+                }
+            }
+            sleep(500);
+        }
+        throw new IllegalStateException("No new download matching '" + filenameContains + "' appeared in '" + dir + "' within "
+                + timeoutSeconds + "s");
+    }
+
     /** Returns the most-recently-modified non-partial file in {@code dir} whose name contains
      *  {@code filenameContains} (case-insensitive), or {@code null} if none match or {@code dir}
      *  doesn't exist/can't be listed. */

@@ -54,6 +54,18 @@ This was extracted into `com.gsl.utils.io.OptionalColumnMerger` — `mergeByOneK
 `BiConsumer` extractors as parameters. Zero domain imports. The three call sites became
 one-liners; behavior is unchanged (pure extraction).
 
+## Counter-example: `SubLedgerPredicateFactory` (2026-11-24 review)
+
+A *generic* class (shared by Vendor/Others/Employees/Customer/Channel) contained
+`if (page.getDomain() == SubLedgerDomain.VENDOR && data instanceof MergedProcurementVendorData vnd) { ... }`
+and a hard-coded `"Vendor Master Create — Snapshot Validation"` title; `SubLedgerMasterWindow.uiStage()` had a
+ternary whose two branches both returned `VendorUiSpec`. Every new domain would have required editing the shared
+class (OCP violation) and the other domains silently inherited Vendor behaviour (LSP).
+Correct shape: the generic class takes the `SubLedgerDomain` enum and asks a per-domain strategy/registry
+(`SubLedgerDomainFiller`, `SubLedgerUiSpecRegistry.forDomain(domain)`) for tabs, steps, spec and display name. Adding a
+domain adds a class; the shared class is untouched. See [test-quality-guardrails.md](test-quality-guardrails.md) G12 and
+[VR-07](../review/VENDOR_CREATE_REVIEW_FINDINGS.md).
+
 ## Checklist for adding a new utility
 
 1. Would this class need to change if a business rule changed? If yes, put it next to the

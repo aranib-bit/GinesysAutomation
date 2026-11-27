@@ -34,9 +34,14 @@ public enum CommonButton {
     // ── Popup action buttons ──────────────────────────────────────────────────
     ACCEPT  ("Accept"),
     SELECT  ("Select"),
+    POPULATE("Populate"),
 
     // ── List / grid toolbar buttons ───────────────────────────────────────────
-    ADD     ("Add");
+    ADD        ("Add"),
+    ADD_ROW    ("Add Row"),
+    SELECT_SITE("Select Site"),
+    SAVE       ("Save"),
+    CLOSE      ("Close");
 
     private final String label;
 

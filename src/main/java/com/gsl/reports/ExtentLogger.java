@@ -376,6 +376,7 @@ public final class ExtentLogger {
             case JS         -> "#e65100"; // Orange 900
             case PERF       -> "#bf360c"; // Deep Orange 900
             case FRAMEWORK  -> "#424242"; // Grey 800
+            case API        -> "#00796b"; // Teal 700 (shared with VERIFICATION family; labelled API)
             case RCA        -> "#b71c1c"; // Red 900
             case SESSION    -> "#00838f"; // Cyan 800
             case NAVIGATION -> "#558b2f"; // Light Green 800
@@ -434,6 +435,7 @@ public final class ExtentLogger {
      *  a {@code null} cell renders as "—". Shared by {@link #infoTable} and
      *  {@link #infoLabeledTable}. */
     private static String buildScrollableTableHtml(String[][] table) {
+        // Original (committed) markup — every ordinary table (Test Data header, API calls, validators) keeps this look.
         StringBuilder sb = new StringBuilder();
         sb.append("<div style='overflow-x:auto;background:#f8fbff;border-left:3px solid #6aacf0;padding:6px 10px;'>")
           .append("<table style='border-collapse:collapse;font-size:11px;font-family:monospace;table-layout:auto'>");
@@ -446,6 +448,44 @@ public final class ExtentLogger {
                 } else {
                     sb.append("<td style='border:1px solid #b3d4f5;padding:4px 8px;word-break:break-word;overflow-wrap:anywhere'>")
                       .append(cell == null ? "—" : cell).append("</td>");
+                }
+            }
+            sb.append("</tr>");
+        }
+        sb.append("</table></div>");
+        return sb.toString();
+    }
+
+    /** Like {@link #infoLabeledTable} but tints the given data-row indexes (1-based, header = 0) red. */
+    public static void infoLabeledTable(String label, String[][] table, java.util.Set<Integer> highlightRows) {
+        if (ExtentManager.getExtentTest() == null) return;
+        String html = "<p style='font-size:12px;font-weight:500;margin:0 0 5px;'>"
+                + escapeHtml(label) + "</p>"
+                + buildScrollableTableHtml(table, highlightRows);
+        ExtentManager.getExtentTest().info((Markup) () -> html);
+    }
+
+    /** Header cells never wrap (so "Result" stays whole); body cells wrap only at word boundaries, long
+     *  unbroken text overflows into the scroll area; zebra rows and {@code highlightRows} aid scanning. */
+    private static String buildScrollableTableHtml(String[][] table, java.util.Set<Integer> highlightRows) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("<div style='overflow-x:auto;background:#f8fbff;border-left:3px solid #6aacf0;padding:8px 12px;margin-bottom:6px;'>")
+          .append("<table style='border-collapse:collapse;font-size:12px;font-family:monospace;table-layout:auto'>");
+        for (int r = 0; r < table.length; r++) {
+            boolean bad = highlightRows.contains(r);
+            String rowBg = bad ? "#fdecea" : (r % 2 == 0 ? "#eef6fd" : "#ffffff");
+            sb.append("<tr>");
+            for (String cell : table[r]) {
+                if (r == 0) {
+                    sb.append("<th style='border:1px solid #6aacf0;padding:6px 12px;background:#e8f4fd;font-weight:600;color:#0d47a1;white-space:nowrap;text-align:left;vertical-align:bottom'>")
+                      .append(cell).append("</th>");
+                } else {
+                    String text = cell == null ? "—" : cell;
+                    String style = "border:1px solid #b3d4f5;padding:6px 12px;min-width:56px;background:" + rowBg
+                            + ";overflow-wrap:break-word;vertical-align:top;";
+                    if ("MISMATCH".equals(text)) style += "color:#c62828;font-weight:700;white-space:nowrap;";
+                    else if ("OK".equals(text)) style += "color:#2e7d32;font-weight:600;white-space:nowrap;";
+                    sb.append("<td style='").append(style).append("'>").append(text).append("</td>");
                 }
             }
             sb.append("</tr>");

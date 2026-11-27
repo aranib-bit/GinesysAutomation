@@ -1,5 +1,7 @@
 package com.gsl.pages.pagecomponent.Finance.Operations.Common;
 
+import com.gsl.pages.pagecomponent.Finance.Operations.Common.columnfilter.ListColumnOperations;
+import com.gsl.utils.list.ColumnOperation;
 import com.gsl.annotations.LogStep;
 import com.gsl.enums.LogCategory;
 import com.gsl.pages.VerifiablePage;
@@ -248,7 +250,7 @@ public abstract class VoucherListPageBase<
         // 125423, 20261012_142236) went unnoticed until a later step's 30s window-title wait.
         if (startingStrategy.ordinal() <= DocumentSearchStrategy.EXACT_MATCH.ordinal()) {
             boolean foundExact = StepExecutor.call("Open via Exact-Match Filter (double-click)", () ->
-                    GridColumnMenu.filterByExactMatch(CommonVoucherListColumn.VOUCHER_NO, documentNumber)
+                    ListColumnOperations.apply(CommonVoucherListColumn.VOUCHER_NO, ColumnOperation.exact(documentNumber)).success()
                             && doubleClickAsTierAttempt(documentNumber, "Exact-Match"));
             if (foundExact) {
                 return verifiedEditPageAfterDoubleClick(documentNumber);
@@ -258,7 +260,7 @@ public abstract class VoucherListPageBase<
 
         if (startingStrategy.ordinal() <= DocumentSearchStrategy.PARTIAL_MATCH.ordinal()) {
             boolean foundPartial = StepExecutor.call("Open via Partial-Match Filter (double-click)", () ->
-                    GridColumnMenu.filterByContains(CommonVoucherListColumn.VOUCHER_NO, documentNumber)
+                    ListColumnOperations.apply(CommonVoucherListColumn.VOUCHER_NO, ColumnOperation.contains(documentNumber)).success()
                             && doubleClickAsTierAttempt(documentNumber, "Partial-Match"));
             if (foundPartial) {
                 return verifiedEditPageAfterDoubleClick(documentNumber);
@@ -358,9 +360,27 @@ public abstract class VoucherListPageBase<
      * page without needing to know which domain it's running against.
      */
     public TSelf clearFilterAndRefreshList() {
-        clickClearFilter();
-        clickRefresh();
+        // The list's store reload can raise its x-mask AFTER the previous click's own loader wait reported
+        // clear (seen live on a 100k-row list: Clear Filter and Refresh clicks intercepted by a late mask) —
+        // wait for the genuinely-topmost mask to go before each click, and retry once if one still lands.
+        clickUnmasked("LIST_BEFORE_CLEAR_FILTER", this::clickClearFilter);
+        clickUnmasked("LIST_BEFORE_REFRESH", this::clickRefresh);
         return self();
+    }
+
+    private void clickUnmasked(String label, Runnable click) {
+        // A known informational notice (software-update warning) can sit over the list and intercept the click: OK it first.
+        com.gsl.popup.PopupHandler.dismissKnownNotice();
+        com.gsl.utils.Selenium.WaitUtils.waitForExtMaskBestEffort(label);
+        try {
+            click.run();
+        } catch (org.openqa.selenium.ElementClickInterceptedException e) {
+            com.gsl.popup.PopupHandler.dismissKnownNotice();
+            // A mask intercept is a timing race, not a locator problem.
+            com.gsl.utils.Log.warn("[VoucherListPageBase] {} click intercepted by a late mask — waiting it out and retrying once", label);
+            com.gsl.utils.Selenium.WaitUtils.waitForExtMaskBestEffort(label + "_RETRY");
+            click.run();
+        }
     }
 
     /** Clicks the Next Page control in the pagination footer. */
@@ -532,13 +552,13 @@ public abstract class VoucherListPageBase<
 
     /** Applies a "Contains anywhere..." filter to {@code column} (STRING columns only, this pass). */
     public TSelf filterColumnByContains(IVoucherListColumn column, String value) {
-        GridColumnMenu.filterByContains(column, value);
+        ListColumnOperations.apply(column, ColumnOperation.contains(value));
         return self();
     }
 
     /** Applies an "Exact match..." filter to {@code column} (STRING columns only, this pass). */
     public TSelf filterColumnByExactMatch(IVoucherListColumn column, String value) {
-        GridColumnMenu.filterByExactMatch(column, value);
+        ListColumnOperations.apply(column, ColumnOperation.exact(value));
         return self();
     }
 

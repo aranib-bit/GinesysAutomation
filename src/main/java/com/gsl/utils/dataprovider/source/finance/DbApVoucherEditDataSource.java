@@ -75,6 +75,11 @@ public class DbApVoucherEditDataSource implements TestDataSource<MergedFinanceAp
             if (ApVoucherTagStateClaimSupport.matchesGroup(activeGroup, ApVoucherExecutionGroup.REGRESSION_PHASE1)) {
                 results.add(resolveOneCandidate(jdbi, ApVoucherTagState.UNTAGGED));
             }
+        } else if ("editApVoucherAttachment".equals(methodName)) {
+            // Attachment test (AppFeature.ATTACHMENT): ONE row only, whichever group is active. A TAGGED candidate is used: the header edit
+            // on a tagged voucher is the fully verified path (restore of the adjustment + snapshot), whereas the untagged candidate trips the
+            // known "Date is editable on an untagged voucher" application defect that has nothing to do with attachments.
+            results.add(resolveOneCandidate(jdbi, ApVoucherTagState.TAGGED));
         } else if ("editApVoucherDetailLine".equals(methodName)) {
             // MANDATORY only, per Round 12's own staged rollout — combinations #1 (Document, TAGGED,
             // amount change via re-adjustment) and #2 (Advance, UNTAGGED, plain field edit). Both
@@ -442,7 +447,10 @@ public class DbApVoucherEditDataSource implements TestDataSource<MergedFinanceAp
         try {
             List<FinVchMain> candidates = jdbi.withHandle(handle ->
                     handle.createQuery(sql).mapToBean(FinVchMain.class).list());
+            com.gsl.utils.dataprovider.source.finance.common.AccountingPeriodCache periodCache =
+                    new com.gsl.utils.dataprovider.source.finance.common.AccountingPeriodCache();
             header = candidates.stream()
+                    .filter(h -> ApVoucherTagStateClaimSupport.eligible(jdbi, h, periodCache))
                     .filter(h -> com.gsl.database.DocumentReservationRegistry.tryReserve(String.valueOf(h.getVchcode())))
                     .findFirst()
                     .orElseThrow(() -> new SkipException(

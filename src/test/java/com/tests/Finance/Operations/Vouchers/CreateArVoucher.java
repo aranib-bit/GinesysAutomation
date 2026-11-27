@@ -4,6 +4,7 @@ import com.gsl.annotations.ApiFlow;
 import com.gsl.annotations.FrameworkAnnotation;
 import com.gsl.annotations.TestCaseId;
 import com.gsl.network.pattern.FinanceApiPattern;
+import com.gsl.enums.AppFeature;
 import com.gsl.enums.AppOperation;
 import com.gsl.enums.TestAuthor;
 import com.gsl.pages.enums.topmenucomponent.MainModuleType;
@@ -32,6 +33,16 @@ import org.testng.annotations.Test;
 
 @ApiFlow(FinanceApiPattern.AR_VOUCHER)
 public class CreateArVoucher extends WebTest {
+
+    /** Attachment test (AppFeature.ATTACHMENT): ONE scenario through the same flow as {@link #createArVoucher}, with the attach steps switched on by the tag. */
+    @FrameworkAnnotation(value = TestAuthor.ARANI, module = MainModuleType.FINANCE, subModule = "FinanceARVoucher", operation = AppOperation.ADD,
+            features = AppFeature.ATTACHMENT)
+    @TestCaseId("FIN-AR-ADD-ATTACH")
+    @Test(description = "Create AR Voucher with a document attachment",
+            dataProvider = "dataSupplier", dataProviderClass = MergedFinArVoucherDataSupplier.class)
+    public void createArVoucherAttachment(UserCredential user, MergedFinanceArVoucherData data) {
+        createArVoucher(user, data);
+    }
 
     @FrameworkAnnotation(value = TestAuthor.ARANI, module = MainModuleType.FINANCE, subModule = "FinanceARVoucher", operation = AppOperation.ADD)
     @TestCaseId("FIN-AR-ADD-DOC")

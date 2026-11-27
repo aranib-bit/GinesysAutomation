@@ -1,7 +1,13 @@
 package com.gsl.annotations;
 
+import com.gsl.enums.ApiPlatform;
+import com.gsl.enums.AppFeature;
 import com.gsl.enums.AppOperation;
+import com.gsl.enums.ExecutionSpeed;
+import com.gsl.enums.ListCheck;
+import com.gsl.enums.TestScope;
 import com.gsl.enums.TestAuthor;
+import com.gsl.enums.TestType;
 import com.gsl.pages.enums.topmenucomponent.MainModuleType;
 
 import java.lang.annotation.ElementType;
@@ -33,4 +39,25 @@ public @interface FrameworkAnnotation {
     String         subModule() default "FinanceARVoucher";
     /** CRUD-style operation this test exercises (e.g. ADD, EDIT, DELETE); {@code NONE} when not applicable. */
     AppOperation   operation() default AppOperation.NONE;
+    /**
+     * Additional operations when a method genuinely covers several; merged with {@link #operation()}
+     * (which stays valid for the common single-operation case).
+     */
+    AppOperation[] operations() default {};
+    /** Business capabilities this test asserts (selected via {@code -Dfw.feature}); leave empty when none. */
+    AppFeature[]   features()   default {};
+    /** Execution classifications (selected via {@code -Dfw.scope}): MANDATORY / SANITY / REGRESSION. */
+    TestScope[]    scopes()     default {};
+    /** For {@link AppFeature#LIST_VIEW} tests: which list checks run (selected via {@code -Dfw.listCheck}). */
+    ListCheck[]    listChecks() default {};
+    /** The surface this test primarily drives (selected via {@code -Dfw.type}); every existing test is {@link TestType#WEB}. */
+    TestType       type()       default TestType.WEB;
+    /** For {@link TestType#API} tests only: which API they call (selected via {@code -Dfw.apiPlatform}). */
+    ApiPlatform    platform()   default ApiPlatform.WEBAPI;
+    /**
+     * Speeds this test takes part in (selected via {@code -Dexec.speed}). Empty means "the default for its type": a
+     * {@link TestType#API} test runs in FAST only, every other type runs in both FAST and SLOW. Set explicitly to
+     * {@link ExecutionSpeed#SLOW} to keep a UI test out of FAST runs.
+     */
+    ExecutionSpeed[] speeds()   default {};
 }

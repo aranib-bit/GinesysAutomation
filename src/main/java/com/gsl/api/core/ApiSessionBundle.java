@@ -78,6 +78,7 @@ public final class ApiSessionBundle {
      * and releases the UserPool credential back to its pool if this session self-acquired it.
      */
     public void logout() {
+        if (platform == ApiPlatform.WEBAPI && credential != null) com.gsl.testdata.UserTokenModes.unregister(credential.username());
         if (borrowedSession) return;
         if (platform == ApiPlatform.WEBAPI) {
             LiveApiSessions.unregister(userId);

@@ -67,6 +67,9 @@ public enum FieldStyleSpec {
     /** The Allocate Sites popup's Add button, resting state (its colours change on hover). */
     POPUP_ADD_BUTTON,
 
+    /** Tab header title/label in multi-tab master creation forms. */
+    TAB_HEADER,
+
     /** Not a role of its own: its {@code BackgroundColor} is the background expected of ANY field whose
      *  expected state is DISABLED, replacing the role's own (EDITABLE-state) background. */
     DISABLED_STATE

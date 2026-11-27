@@ -123,6 +123,15 @@ public abstract class VoucherSubLedgerInformationBase implements AdjustmentEntry
         SeleniumUtils.click(By.xpath(xpath), WaitType.CLICKABLE, "SUBLEDGERADJUSTBUTTON");
     }
 
+    /** Waits for the cell's text div to exist and returns its textContent (visible or not). */
+    private String readCellText(By locator) {
+        return new org.openqa.selenium.support.ui.WebDriverWait(DriverManager.getDriver(), java.time.Duration.ofSeconds(30))
+                .until(d -> {
+                    java.util.List<org.openqa.selenium.WebElement> found = d.findElements(locator);
+                    return found.isEmpty() ? null : found.get(0).getAttribute("textContent");
+                });
+    }
+
     /**
      * Reads row {@code rowNumber}'s (1-based) own Sub-Ledger name/Reference Site/Sub Ledger Id
      * text straight off the rendered grid — the inverse of {@link #clickAdjust}'s own
@@ -134,19 +143,19 @@ public abstract class VoucherSubLedgerInformationBase implements AdjustmentEntry
      * unaffected by whether the row is currently tagged.
      */
     protected SubLedgerRowIdentity readRowIdentity(int rowNumber) {
-        String subLedgerName = SeleniumUtils.getAttribute(
+        // The cell text is read from the DOM (presence + textContent), not through a visibility wait: ExtJS hides the cell's own text div
+        // (visibility:hidden) while a cell editor is open over it - which starts asynchronously after a header combo closes - and a
+        // visibility wait would then time out although the text is right there (FIN-AP-EDIT-HEADER-02 headless runs: 30s at the start of
+        // the restore step). clickAdjust() cancels any open editor right before the click.
+        String subLedgerName = readCellText(
                 By.xpath("(//tr[td[@data-columnid=" + colSubLedger + "]])[" + rowNumber
-                        + "]//td[@data-columnid=" + colSubLedger + "]/div"),
-                "textContent", "SUBLEDGER_NAME_ROW" + rowNumber);
-        String referenceSite = SeleniumUtils.getAttribute(
+                        + "]//td[@data-columnid=" + colSubLedger + "]/div"));
+        String referenceSite = readCellText(
                 By.xpath("(//tr[td[@data-columnid=" + colRefSite + "]])[" + rowNumber
-                        + "]//td[@data-columnid=" + colRefSite + "]/div"),
-                "textContent", "REFERENCE_SITE_ROW" + rowNumber);
+                        + "]//td[@data-columnid=" + colRefSite + "]/div"));
         String slId = slIdColumnAvailable
-                ? SeleniumUtils.getAttribute(
-                        By.xpath("(//tr[td[@data-columnid=" + colSlId + "]])[" + rowNumber
-                                + "]//td[@data-columnid=" + colSlId + "]/div"),
-                        "textContent", "SL_ID_ROW" + rowNumber)
+                ? readCellText(By.xpath("(//tr[td[@data-columnid=" + colSlId + "]])[" + rowNumber
+                        + "]//td[@data-columnid=" + colSlId + "]/div"))
                 : null;
         return new SubLedgerRowIdentity(
                 subLedgerName == null ? null : subLedgerName.trim(),

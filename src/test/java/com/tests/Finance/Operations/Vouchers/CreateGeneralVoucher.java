@@ -3,6 +3,7 @@ package com.tests.Finance.Operations.Vouchers;
 import com.gsl.annotations.ApiFlow;
 import com.gsl.annotations.FrameworkAnnotation;
 import com.gsl.annotations.TestCaseId;
+import com.gsl.enums.AppFeature;
 import com.gsl.driver.DriverManager;
 import com.gsl.enums.AppOperation;
 import com.gsl.enums.TestAuthor;
@@ -81,13 +82,29 @@ public class CreateGeneralVoucher extends WebTest {
      * one ledger type — see {@code GeneralVoucherCombinations}'s "GL count x Site count" breakup).
      * This is now the only method carrying the {@code FIN-GV-ADD-MIXED} tag.
      */
-    @FrameworkAnnotation(value = TestAuthor.ARANI, module = MainModuleType.FINANCE, subModule = "FinanceGenVoucher", operation = AppOperation.ADD)
+    @FrameworkAnnotation(value = TestAuthor.ARANI, module = MainModuleType.FINANCE, subModule = "FinanceGenVoucher", operation = AppOperation.ADD, features = AppFeature.AUDIT)
     @TestCaseId("FIN-GV-ADD-MIXED")
     @Test(description = "Create General Voucher – multiple ledger types mixed in one voucher",
             dataProvider = "FinanceGeneralVoucherData",
             dataProviderClass = MergedFinGeneralVoucherDataSupplier.class)
     public void createGeneralVoucherMixedTypes(UserCredential user, MergedFinanceGeneralVoucherData data) {
         Log.info("Create General Voucher (multiple ledger types mixed in one voucher) from UI");
+        runVoucherCreationFlow(data,
+                d -> GeneralVoucherLazyLoader.forMixedTypes(d, "createGeneralVoucherMixedTypes"));
+    }
+
+    /**
+     * Attachment test (AppFeature.ATTACHMENT): the single MIXED_TYPES voucher with a file attached before Save and the stored row checked
+     * after it ("Attach File" / "Attachment Storage Validation" steps, switched on by the tag).
+     */
+    @FrameworkAnnotation(value = TestAuthor.ARANI, module = MainModuleType.FINANCE, subModule = "FinanceGenVoucher", operation = AppOperation.ADD,
+            features = AppFeature.ATTACHMENT)
+    @TestCaseId("FIN-GV-ADD-ATTACH")
+    @Test(description = "Create General Voucher with a document attachment",
+            dataProvider = "FinanceGeneralVoucherData",
+            dataProviderClass = MergedFinGeneralVoucherDataSupplier.class)
+    public void createGeneralVoucherAttachment(UserCredential user, MergedFinanceGeneralVoucherData data) {
+        Log.info("Create General Voucher with an attachment from UI");
         runVoucherCreationFlow(data,
                 d -> GeneralVoucherLazyLoader.forMixedTypes(d, "createGeneralVoucherMixedTypes"));
     }

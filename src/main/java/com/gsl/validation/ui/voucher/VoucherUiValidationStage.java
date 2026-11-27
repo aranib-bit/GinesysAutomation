@@ -85,7 +85,7 @@ public final class VoucherUiValidationStage {
                 () -> doc.validateOwnerSiteUi(level, edit, spec.required("OWNER_SITE"))));
         f.addAll(UiValidationScope.node("Cash/Bank Details",
                 () -> doc.validateCashBankUi(level, state, spec.required("CASH_BANK"))));
-        f.addAll(UiValidationScope.node("Date Details", () -> doc.validateDateUi(level, state, spec.required("DATE"))));
+        f.addAll(UiValidationScope.node("Date Details", () -> doc.validateDateUi(level, edit ? spec.dateStateOnEdit(state) : state, spec.required("DATE"))));
         f.addAll(UiValidationScope.node("Remarks",
                 () -> doc.validateRemarksUi(level, state, edit, spec.required("REMARKS"))));
         List<UiValidationFailure> extra = spec.extraDocumentInformation(level, state, edit);

@@ -29,6 +29,11 @@ public class GeneralVoucherFixtureFactory {
             (scenario, methodName) -> switch (methodName) {
                 case "createGeneralVoucher" -> scenario == GeneralVoucherScenarioType.POSITIVE_COMBINATION;
                 case "createGeneralVoucherMixedTypes" -> scenario == GeneralVoucherScenarioType.MIXED_TYPES;
+                // Attachment test (AppFeature.ATTACHMENT): the single hand-built MIXED_TYPES voucher (one row, no combination-matrix fan-out).
+                case "createGeneralVoucherAttachment" -> scenario == GeneralVoucherScenarioType.MIXED_TYPES;
+                // The WebAPI (run mode API) twins execute the same data objects as the two UI Create tests.
+                case "createGeneralVoucherViaApi" -> scenario == GeneralVoucherScenarioType.POSITIVE_COMBINATION;
+                case "createGeneralVoucherMixedTypesViaApi" -> scenario == GeneralVoucherScenarioType.MIXED_TYPES;
                 // Revert has no MIXED_TYPES analogue — it reuses the same combination-matrix scenario
                 // type as Create, but DbGeneralVoucherRevertDataSource resolves each combination to an
                 // existing Posted voucher of the matching account type instead of building new data.

@@ -48,7 +48,10 @@ public class VoucherRequestFactoryUnitTest {
         assertEquals(r.getAutoCreatedJournalDocSchemeCode(), Long.valueOf(77));
         var line = r.getApVoucherDetail().get(0);
         assertTrue(line.isDeductTDS());
-        double roundOff = Math.round(1001 * 10.5 / 100.0);
+        // 105.105 -> 106: the server rounds the whole-rupee deduction UP (live refusal on clone-staging: "Supplied TDS rounded amount '2.0' does
+        // not match with calculated rounded amount '3'" for a TDS of 2.22). The figure is also sent at 2 decimals (105.11), never 105.105.
+        double roundOff = Math.ceil(java.math.BigDecimal.valueOf(1001 * 10.5 / 100.0).setScale(2, java.math.RoundingMode.HALF_UP).doubleValue());
+        assertEquals((double) line.getTdsAmt(), 105.11);
         assertEquals((double) line.getTdsRoundOffAmt(), roundOff);
         assertEquals((double) line.getNetPayable(), 1001 - roundOff);
         assertEquals((double) line.getAmount(), 1001 - roundOff);

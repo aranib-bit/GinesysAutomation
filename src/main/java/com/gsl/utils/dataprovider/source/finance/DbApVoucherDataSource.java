@@ -42,6 +42,7 @@ import com.gsl.utils.dataprovider.source.finance.common.DocSchemeSelection;
 import com.gsl.utils.dataprovider.fixture.ApVoucherFixtureFactory;
 import com.gsl.utils.dataprovider.fixture.ApVoucherLiveDbRefs;
 import com.gsl.utils.dataprovider.fixture.finance.ApVoucherExecutionGroup;
+import com.gsl.utils.dataprovider.fixture.finance.ApVoucherFastSet;
 import com.gsl.utils.dataprovider.fixture.finance.ApVoucherFixtureOptions;
 import com.gsl.utils.dataprovider.fixture.finance.ApVoucherScenarioType;
 import com.gsl.utils.dataprovider.fixture.finance.ApVoucherTag;
@@ -354,6 +355,15 @@ public class DbApVoucherDataSource implements TestDataSource<MergedFinanceApVouc
 
         // Assign sequential invocation indices (FIN-AP-ADD-01, -02, …)
         TestDataSource.stampInvocations(placeholders);
+        // FAST speed (-Dexec.speed=FAST): keep only the rows in ApVoucherFastSet. Applied AFTER the ids are stamped, like
+        // apv.only below, so a row keeps the same FIN-AP-ADD-* id in FAST and SLOW runs and the two reports compare directly.
+        // With no speed set, or SLOW, nothing is removed: the run is exactly what it was before this option existed.
+        if (com.gsl.enums.ExecutionSpeed.isFastRun() && ApVoucherFastSet.appliesToMethod(testMethodName)) {
+            int before = placeholders.size();
+            placeholders.removeIf(ph -> !ApVoucherFastSet.isFast(ph.getMasterTestData().getTestcaseid()));
+            Log.info("[DB] exec.speed=FAST — method='{}' keeps {} of {} AP Voucher row(s); {} skipped (speed=FAST).",
+                    testMethodName, placeholders.size(), before, before - placeholders.size());
+        }
         // Optional re-run selector: -Dapv.only=createApVoucherDocumentPayment:5,7 keeps just those
         // FIN-AP-ADD-DOC-<n> rows of that test method (every other method keeps all its rows). The ids
         // were stamped above over the FULL filtered list, so they stay the ones the original run reported.

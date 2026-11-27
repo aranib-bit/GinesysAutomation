@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<!--
+    General Voucher REGRESSION_PHASE2 Suite — Phase1's tuples swept across the remaining 3
+    Leg+Payment values, plus Asset/Liability's first exposure at Type1 across all 4 Leg+Payment
+    values, Reversal=No (52 combinations per GeneralVoucherExecutionGroup's javadoc).
+
+    Run: mvn test -Pverify-gv-p2-skips -Dgv.onlyIndexes=52,55,...  (TEMPORARY re-run of the 20261031_193939 skips)
+-->
+<suite name="General Voucher — Phase 2 skipped-scenario re-run" parallel="none" data-provider-thread-count="4">
+
+    <listeners>
+        <listener class-name="com.gsl.listeners.RetryAnnotationTransformer"/>
+        <listener class-name="com.gsl.listeners.TestListener"/>
+        <listener class-name="com.gsl.listeners.SuiteDataLoader"/>
+        <listener class-name="com.gsl.listeners.AnnotationMethodInterceptor"/>
+    </listeners>
+
+    <test name="General Voucher Create/Revert — Regression Phase 2" parallel="methods" thread-count="2">
+        <parameter name="gv.group" value="REGRESSION_PHASE2"/>
+        <classes>
+            <class name="com.tests.Finance.Operations.Vouchers.CreateGeneralVoucher"/>
+        </classes>
+    </test>
+
+</suite>

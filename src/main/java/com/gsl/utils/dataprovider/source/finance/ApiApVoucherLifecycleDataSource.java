@@ -85,6 +85,8 @@ public class ApiApVoucherLifecycleDataSource implements TestDataSource<MergedFin
         ApVoucherApiClient ap = session.getApVoucherApiClient();
         ApiVoucherSupport.Owner owner = ApiVoucherSupport.resolveOwnerAnyCashBank(session);
         log.add(ApiVoucherSupport.ownerLine(owner));
+        // A voucher created under the default scheme fails with the server's 2F005 error once that scheme is exhausted; use the scheme the DB says still has numbers.
+        String docScheme = docSchemeName(owner, log);
 
         ApVoucherCreateResponse created;
         SubLedgerLookupResult sl;
@@ -93,7 +95,7 @@ public class ApiApVoucherLifecycleDataSource implements TestDataSource<MergedFin
         List<com.gsl.testdata.Finance.Operations.Vouchers.Common.CapturedTag> capturedTags = List.of();
         if (!tagged) {
             sl = ap.resolveSubLedger(owner.siteCode(), owner.ouCode(), (int) owner.empCode(), owner.workDate(), 0);
-            created = new com.gsl.service.ApVoucherService(ap).createApVoucherWithDefaults(sl, owner.siteCode(), owner.ouCode(), owner.empCode(), ApiVoucherSupport.DEFAULT_QTY, ApiVoucherSupport.DEFAULT_RATE, false, null);
+            created = new com.gsl.service.ApVoucherService(ap).createApVoucherWithDefaults(sl, owner.siteCode(), owner.ouCode(), owner.empCode(), ApiVoucherSupport.DEFAULT_QTY, ApiVoucherSupport.DEFAULT_RATE, false, docScheme);
             amount = BigDecimal.valueOf((long) ApiVoucherSupport.DEFAULT_QTY * ApiVoucherSupport.DEFAULT_RATE);
         } else {
             DocumentAdjustmentApiClient adj = session.getDocumentAdjustmentApiClient();
@@ -120,13 +122,22 @@ public class ApiApVoucherLifecycleDataSource implements TestDataSource<MergedFin
                     .invoiceAdjustedAmountAfterDiscount(adjusted.doubleValue())
                     .build();
             log.add("  Adjusting document '" + doc.getDocumentNo() + "' (code=" + docCode + ", type=" + doc.getEntype() + ", pending=" + doc.getPending() + ")");
-            created = new com.gsl.service.ApVoucherService(ap).createApVoucherWithDefaults(sl, owner.siteCode(), owner.ouCode(), owner.empCode(), ApiVoucherSupport.DEFAULT_QTY, ApiVoucherSupport.DEFAULT_RATE, false, null, List.of(detail));
+            try {
+                created = new com.gsl.service.ApVoucherService(ap).createApVoucherWithDefaults(sl, owner.siteCode(), owner.ouCode(), owner.empCode(), ApiVoucherSupport.DEFAULT_QTY, ApiVoucherSupport.DEFAULT_RATE, false, docScheme, List.of(detail));
+            } catch (RuntimeException creationFailed) {
+                // the reservation sits on this (data-provider) thread, which no test teardown ever visits: give the document back here
+                DocumentReservationRegistry.release(doc.getDocumentNo());
+                throw creationFailed;
+            }
             amount = adjusted;
             capturedTags = List.of(new com.gsl.testdata.Finance.Operations.Vouchers.Common.CapturedTag(doc.getDocumentNo(), adjusted));
             DocumentReservationRegistry.release(doc.getDocumentNo());   // the voucher now holds its own slice of the pending; the reservation ends here
         }
 
         long vchcode = Long.parseLong(created.getVoucherCode());
+        // Claim the voucher the way the DB Edit/Revert/Delete sources claim theirs (plain vchcode key), so a UI run in another JVM never picks it.
+        // Released by the owning test's @AfterMethod (any thread may release a key).
+        DocumentReservationRegistry.tryReserve(String.valueOf(vchcode));
         String status = ap.fetchDocumentStatus(vchcode, owner.ouCode(), owner.empCode());
         log.add("  Created voucher scheme_docno='" + created.getDocScheme() + "' (vchcode=" + vchcode + "), sub-ledger='" + sl.getSlName()
                 + "', tagged=" + tagged + ", status read back='" + status + "'");
@@ -150,6 +161,18 @@ public class ApiApVoucherLifecycleDataSource implements TestDataSource<MergedFin
                 .invocationIndex(1)
                 .totalInvocations(1)
                 .build();
+    }
+
+    /** The doc scheme the DB says can still generate a number at the owner site, or null (default scheme) when the DB is not available. Skips when none can. */
+    private static String docSchemeName(ApiVoucherSupport.Owner owner, List<String> log) {
+        try {
+            String name = com.gsl.api.integration.VoucherDocSchemeSupport.resolveSchemeName(
+                    com.gsl.enums.VoucherDomain.AP.getMenuShortcode(), owner.siteCode(), owner.empCode());
+            if (name != null) log.add("  Doc scheme='" + name + "' (chosen from the DB counters)");
+            return name;
+        } catch (IllegalStateException e) {
+            throw new SkipException("Skipped due to lack of data: no AP Voucher doc scheme can still generate a number (" + e.getMessage() + ").");
+        }
     }
 
     /** The pending-document list carries the document's {@code entCode}, which the adjustment detail needs as {@code docCode}. */

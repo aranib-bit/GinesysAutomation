@@ -29,14 +29,19 @@ public class ArVoucherFixtureFactory {
      */
     private static final BiPredicate<ArVoucherScenarioType, String> SHOULD_RUN =
             (scenario, methodName) -> switch (methodName) {
-                case "createArVoucher" ->
+                case "createArVoucher", "createArVoucherViaApi" ->
                         scenario == ArVoucherScenarioType.DOC_NO_ADJUSTMENT
                                 || scenario == ArVoucherScenarioType.SELECT_DOCUMENT
                                 || scenario == ArVoucherScenarioType.FIFO_SETOFF
                                 || scenario == ArVoucherScenarioType.REFERENCE_SITEWISE_FIFO;
 
+                // Attachment test (AppFeature.ATTACHMENT): exactly one scenario (DOC_NO_ADJUSTMENT emits a single MANDATORY row). An explicit
+                // case is REQUIRED - an unlisted method name falls through to "default -> true" and would run every scenario.
+                case "createArVoucherAttachment" ->
+                        scenario == ArVoucherScenarioType.DOC_NO_ADJUSTMENT;
+
                 // T-03 — negative & boundary scenarios (kept out of the positive createArVoucher run)
-                case "createArVoucherNegativeBoundary" ->
+                case "createArVoucherNegativeBoundary", "createArVoucherNegativeBoundaryViaApi" ->
                         scenario == ArVoucherScenarioType.NEG_BLANK_CASHBANK
                                 || scenario == ArVoucherScenarioType.NEG_BLANK_SUBLEDGER
                                 || scenario == ArVoucherScenarioType.NEG_BLANK_MANDATORY_REFERENCE

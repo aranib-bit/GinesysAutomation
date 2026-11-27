@@ -40,6 +40,7 @@ import com.gsl.remote.parser.RegexLogParser;
 import com.gsl.remote.retry.RetryPolicy;
 import com.gsl.reports.ActionTrailBuffer;
 import com.gsl.reports.FinanceDomainReporter;
+import com.gsl.reports.master.SubLedgerDomainReporter;
 import com.gsl.reports.LogArchiver;
 import com.gsl.reports.SummaryReportBuilder;
 import com.gsl.reports.PopupTrailBuffer;
@@ -147,6 +148,7 @@ public class TestListener implements ITestListener, ISuiteListener {
         // own rollover to scope reports/runs/<runId>/logs.zip to just this run.
         LogArchiver.markRunStart();
         DomainReporterRegistry.register(new FinanceDomainReporter());
+        DomainReporterRegistry.register(new SubLedgerDomainReporter());
         beginCoverageRun(suite);
         ExtentReport.initReports();
 
@@ -322,6 +324,8 @@ public class TestListener implements ITestListener, ISuiteListener {
         boolean isRetry = RetryHistoryBuffer.totalAttempts() > 0;
 
         String methodName = result.getMethod().getMethodName();
+        com.gsl.execution.CurrentTest.start(result.getMethod().getConstructorOrMethod().getMethod()
+                .getAnnotation(FrameworkAnnotation.class));
         TestContextManager.setTestName(methodName);
         TestContextManager.setTestId();
         TestContextManager.setExecutionId();
@@ -436,6 +440,13 @@ public class TestListener implements ITestListener, ISuiteListener {
         } catch (Exception e) {
             Log.warn("[TestListener] SessionPool.updateCurrentLabel failed for '{}': {}", richTitle, e.getMessage());
         }
+        // An API test holds its account in UserPool without any browser session: give that holder the same rich label.
+        try {
+            com.gsl.testdata.UserCredential apiUser = DriverManager.getApiUser();
+            if (apiUser != null) UserPool.updateHolderLabel(apiUser.username(), richTitle);
+        } catch (Exception e) {
+            Log.warn("[TestListener] UserPool.updateHolderLabel failed for '{}': {}", richTitle, e.getMessage());
+        }
 
         FrameworkAnnotation fa = result.getMethod()
                 .getConstructorOrMethod()
@@ -470,7 +481,8 @@ public class TestListener implements ITestListener, ISuiteListener {
         String sessionLabel = com.gsl.driver.SessionPool.currentSessionLabel();
         String previousTestCase = com.gsl.driver.SessionPool.currentSessionPreviousLabel();
         if (ExtentManager.hasTest()) {
-            ExtentManager.getExtentTest().assignCategory("User: " + username);
+            // An API test has no browser login yet at this point: its "User: <name>" chip is added when its WEBAPI session is built (ApiSessionFactory), not a misleading "unknown".
+            if (currentUser != null) ExtentManager.getExtentTest().assignCategory("User: " + username);
             if (isRetry) {
                 ExtentManager.getExtentTest().assignCategory("RETRY");
             }
@@ -488,6 +500,14 @@ public class TestListener implements ITestListener, ISuiteListener {
                 username,
                 sessionLabel != null ? sessionLabel : "n/a",
                 previousTestCase != null ? previousTestCase : "n/a"));
+
+        // One line stating how this test ran: data source, run mode (UI/API/mobile) and validation switches, kept apart because
+        // testdata.source only says where data came from, never how the test runs. Best-effort, like the table below.
+        try {
+            ExtentLogger.info(com.gsl.reports.RunProfile.current(result.getTestClass().getRealClass(), fa));
+        } catch (Exception e) {
+            Log.warn("[TestListener] Run profile line skipped: {}", e.getMessage());
+        }
 
         renderUserPoolStatusTable();
 
@@ -516,6 +536,7 @@ public class TestListener implements ITestListener, ISuiteListener {
         try {
             java.util.Map<String, String> liveTestCaseIdsByUsername =
                     com.gsl.driver.SessionPool.currentTestCaseIdsByUsername();
+            java.util.Map<String, String> poolHolders = UserPool.holdersByUsername();
 
             List<UserPoolStatusRow> rows = new java.util.ArrayList<>();
             // Only the pools Selenium tests draw from: PERF accounts belong to k6 (there can be thousands) and a [UI, WEBAPI] user sits in two pools but is one row.
@@ -523,21 +544,28 @@ public class TestListener implements ITestListener, ISuiteListener {
             for (UserType type : List.of(UserType.UI, UserType.WEBAPI)) {
                 for (String username : UserPool.allUsernamesOfType(type)) {
                     if (!listed.add(username)) continue;
-                    String liveTestCaseId = liveTestCaseIdsByUsername.get(username);
-                    rows.add(liveTestCaseId != null
-                            ? new UserPoolStatusRow(username, UserPoolStatusRow.USED, liveTestCaseId)
-                            : new UserPoolStatusRow(username, UserPoolStatusRow.UNUSED, ""));
+                    // Browser sessions win (UI rows unchanged); an account held only through the pool (an API test) is Used too.
+                    String liveTestCaseId = liveTestCaseIdsByUsername.getOrDefault(username, poolHolders.get(username));
+                    if (liveTestCaseId == null) {
+                        rows.add(UserPoolStatusRow.unused(username));
+                        continue;
+                    }
+                    boolean browser = liveTestCaseIdsByUsername.containsKey(username);
+                    com.gsl.testdata.UserTokenModes.Mode api = com.gsl.testdata.UserTokenModes.of(username);
+                    String usedAs = browser && api != null ? "UI + WEBAPI" : api != null ? "WEBAPI" : browser ? "UI" : "WEBAPI";
+                    rows.add(new UserPoolStatusRow(username, UserPoolStatusRow.USED, liveTestCaseId, usedAs,
+                            api == null ? "" : api.tokenSource(), api == null ? "" : api.tokenUse()));
                 }
             }
             if (rows.isEmpty() || !ExtentManager.hasTest()) {
                 return;
             }
 
-            String[][] table = new String[rows.size() + 1][3];
-            table[0] = new String[]{"User", "Test Case ID", "Status"};
+            String[][] table = new String[rows.size() + 1][6];
+            table[0] = new String[]{"User", "Test Case ID", "Status", "Used As", "Token Source", "Token Use"};
             for (int i = 0; i < rows.size(); i++) {
                 UserPoolStatusRow row = rows.get(i);
-                table[i + 1] = new String[]{row.username(), row.testCaseId(), row.status()};
+                table[i + 1] = new String[]{row.username(), row.testCaseId(), row.status(), row.usedAs(), row.tokenSource(), row.tokenUse()};
             }
 
             ExtentLogger.infoHtmlOnChildNode("User Pool Status", FoldableSectionRenderer.foldableTable(
@@ -557,6 +585,7 @@ public class TestListener implements ITestListener, ISuiteListener {
      */
     @Override
     public void onTestSuccess(ITestResult result) {
+        com.gsl.execution.CurrentTest.clear();
         com.gsl.reports.ResultCollector.record(result, "PASS");
         SuiteCircuitBreaker.recordPass();
         String label = frameworkCheckLabel.get();
@@ -624,6 +653,7 @@ public class TestListener implements ITestListener, ISuiteListener {
      */
     @Override
     public void onTestFailure(ITestResult result) {
+        com.gsl.execution.CurrentTest.clear();
         com.gsl.reports.ResultCollector.record(result, "FAIL");
         SuiteCircuitBreaker.recordFail(result.getTestContext().getSuite());
         String label = frameworkCheckLabel.get();
@@ -717,6 +747,7 @@ public class TestListener implements ITestListener, ISuiteListener {
      */
     @Override
     public void onTestSkipped(ITestResult result) {
+        com.gsl.execution.CurrentTest.clear();
         com.gsl.reports.ResultCollector.record(result, "SKIP");
         Log.warn("TEST SKIPPED: {}", result.getName());
         ReportLogger.frameworkWarn("TEST SKIPPED: {}", result.getName());

@@ -123,7 +123,7 @@ public class ApiArVoucherDataSource extends DbArVoucherDataSource {
                         opts.getSubLedgerCount(), opts.getDocumentCount(), false, null,
                         scenario.usesUiFifoAllocation()),
                 neededQty,
-                new ApVoucherArBackfillStrategy(effectiveClsCode, owner.siteCode(), owner.ouCode(), owner.empCode(), scenario.usesUiFifoAllocation()));
+                new ApVoucherArBackfillStrategy(effectiveClsCode, owner.siteCode(), owner.ouCode(), owner.empCode(), scenario.usesUiFifoAllocation(), opts.getSubLedgerCount()));
         List<SlNameWithId> pendingSlNames = selection.getSelectedSls();
         Map<String, List<PendingSlDocument>> pendingDocsBySlName = selection.getDocsBySlKey();
         log.add("  Pending SL(s): " + pendingSlNames + " (probed " + selection.getTotalOverfetched() + " sub-ledger(s))");

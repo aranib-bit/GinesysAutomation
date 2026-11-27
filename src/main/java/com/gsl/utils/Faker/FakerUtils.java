@@ -126,4 +126,29 @@ public final class FakerUtils {
     public static String randomRemarks() {
         return FakerContext.current().faker().company().catchPhrase();
     }
+
+    /**
+     * Generic parameterized code generator (e.g. VAT/CST/Excise/ServiceTax/SSI/MSME registration codes).
+     * Respects {@code prefix} + {@code digits} digits, clamped to {@code maxLength}.
+     */
+    public static String randomPrefixedCode(String prefix, int digitCount, int maxLength) {
+        String safePrefix = prefix != null ? prefix : "";
+        int digits = Math.max(1, digitCount);
+        String pattern = "#".repeat(digits);
+        String generated = safePrefix + FakerContext.current().faker().numerify(pattern);
+        if (maxLength > 0 && generated.length() > maxLength) {
+            return generated.substring(0, maxLength);
+        }
+        return generated;
+    }
+
+    /**
+     * Generates a deterministic dd/MM/yyyy date string within the last {@code maxDaysBack} days
+     * using the active thread's {@link FakerContext} random stream.
+     */
+    public static String randomRecentDate(int maxDaysBack) {
+        int days = randomInt(1, Math.max(2, maxDaysBack));
+        java.time.LocalDate date = java.time.LocalDate.now().minusDays(days);
+        return date.format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy"));
+    }
 }

@@ -108,6 +108,17 @@ public final class ApiGvRefsResolver {
 
         // Shortfall -> create the missing ledger(s) through the API (same backfill the DB path has), re-read the lookup, retry.
         if (rows.size() < glCount && caller.ledgerClient() != null) {
+          try (com.gsl.database.reservation.DataClaims.Hold ledgerClaim = com.gsl.database.reservation.DataClaims.hold(
+                  com.gsl.database.reservation.DataClaims.Namespace.MD, "gv-ledger:" + typeCode + ":" + siteApp + slApp + ":" + siteCount, 240)) {
+            // One ledger set per shape for N parallel tests: re-read inside the claim, another test may just have created what was missing.
+            fetchedGls = api.fetchLedgers(owner.siteCode(), caller.empCode(), owner.ouCode(), owner.workDate());
+            rows.clear();
+            candidates = collectRows(api, caller, owner, fetchedGls, opts, typeCode, siteApp, slApp, lineType,
+                    glCount, siteCount, rows, log);
+            if (rows.size() >= glCount) {
+                log.add("  Another test created the missing GL(s) while this one waited - using them");
+            }
+          if (rows.size() < glCount) {
             int missing = glCount - rows.size();
             log.add("  Shortfall of " + missing + " GL(s) for type=" + opts.getAccountType() + " (" + lineType + ", " + siteCount
                     + " site(s)) - creating via Ledger API");
@@ -126,6 +137,8 @@ public final class ApiGvRefsResolver {
             rows.clear();
             candidates = collectRows(api, caller, owner, fetchedGls, opts, typeCode, siteApp, slApp, lineType,
                     glCount, siteCount, rows, log);
+          }
+          }
         }
         if (rows.size() < glCount) {
             List<GlLedgerLookupResult> allGls = fetchedGls == null ? List.of() : fetchedGls;
@@ -208,6 +221,20 @@ public final class ApiGvRefsResolver {
     private static List<SubLedgerLookupResult> backfillSubLedger(GeneralVoucherApiClient api, Caller caller, ApiVoucherSupport.Owner owner,
                                                                  GlLedgerLookupResult gl, List<String> log) {
         if (caller.subLedgerOthersClient() == null) return List.of();
+        // One new sub-ledger per GL for N parallel tests: wait for the claim and re-check the lookup inside it.
+        try (com.gsl.database.reservation.DataClaims.Hold subLedgerClaim = com.gsl.database.reservation.DataClaims.hold(
+                com.gsl.database.reservation.DataClaims.Namespace.MD, "gv-sl:" + gl.getGlCode(), 240)) {
+            List<SubLedgerLookupResult> existing = api.fetchSubLedgers(gl.getGlCode(), owner.siteCode(), caller.empCode(), owner.ouCode(), owner.workDate());
+            if (existing != null && !existing.isEmpty()) {
+                log.add("  A Sub Ledger for GL '" + gl.getGlName() + "' appeared while this test waited - using it");
+                return existing;
+            }
+            return backfillSubLedgerLocked(api, caller, owner, gl, log);
+        }
+    }
+
+    private static List<SubLedgerLookupResult> backfillSubLedgerLocked(GeneralVoucherApiClient api, Caller caller, ApiVoucherSupport.Owner owner,
+                                                                       GlLedgerLookupResult gl, List<String> log) {
         Long siteCode = null;
         if ("Y".equalsIgnoreCase(gl.getSiteApplicable())) {
             List<CostCenterSiteLookupResult> sites = api.fetchCostCenterSites(gl.getGlCode(), null, owner.ouCode(), owner.siteCode(),

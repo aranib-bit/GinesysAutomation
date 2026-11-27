@@ -30,6 +30,7 @@ public enum LogCategory {
     JS(false),              // JavaScript console, browser errors
     PERF(true),             // Performance metrics and timing
     FRAMEWORK(false),       // Internal framework operations
+    API(false),             // API-flow decisions: reference resolution, created-document lines, token source — always visible
     RCA(true),              // Root cause analysis hints
     SESSION(true),          // Browser/login lifecycle — startSession/login/logout/recoverSession
     NAVIGATION(false),      // Module/submodule navigation — real navigation vs. checkpoint-skip

@@ -1,5 +1,6 @@
 package com.gsl.validation.snapshot;
 
+import com.gsl.enums.SubLedgerDomain;
 import com.gsl.enums.VoucherType;
 import lombok.Builder;
 import lombok.Getter;
@@ -8,7 +9,7 @@ import java.util.Collections;
 import java.util.Set;
 
 /**
- * Identifies one document (voucher) for the snapshot/diff engine — doc §11, plan §1, adapted:
+ * Identifies one document (voucher or master entity) for the snapshot/diff engine — doc §11, plan §1, adapted:
  * {@link #getAuditActiveTables()} is a <em>set of currently audit-active base table names</em>
  * (per {@code aud2_active_table}), not one document-level boolean — audit activation in this
  * schema is per-table, not per-document-type (see the plan's Context section).
@@ -22,6 +23,11 @@ public class DocumentContext {
     private final VoucherType documentType;
     private final String currentUser;
     private final VoucherPersistenceMap persistenceMap;
+
+    @Builder.Default
+    private final long slcode = 0L;
+    private final String slid;
+    private final SubLedgerDomain subLedgerDomain;
 
     /** Base table names (e.g. {@code "finvchmain"}, {@code "finvchdet"}) currently audit-active
      *  per {@code Aud2AuditStateResolver} — empty when audit tracking is off for all of them, or

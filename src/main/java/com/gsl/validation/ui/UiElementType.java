@@ -8,7 +8,7 @@ import java.util.Locale;
  * the EXPECTED type is supplied by the caller (ultimately from the Excel baseline).
  */
 public enum UiElementType {
-    TEXT_FIELD, NUMERIC_FIELD, DATE_FIELD, DROPDOWN, SEARCH_FIELD, SEARCH_ICON, TEXT_AREA, CHECKBOX,
+    TEXT_FIELD, NUMERIC_FIELD, DATE_FIELD, DROPDOWN, SEARCH_FIELD, SEARCH_ICON, TEXT_AREA, CHECKBOX, RADIO,
     BUTTON, LABEL, DISPLAY_FIELD, FLOATING_GRID, UNKNOWN;
 
     /** Parses an Excel cell value ("Text Field", "TEXT_FIELD", "dropdown" ...); null/blank/"-" = null (not checked). */
@@ -56,6 +56,7 @@ public enum UiElementType {
         String type = inputType == null ? "" : inputType.toLowerCase(Locale.ROOT);
         String c = " " + (classes == null ? "" : classes.toLowerCase(Locale.ROOT)) + " ";
         if (c.contains(" x-grid ") || c.contains(" x-grid-panel ") || c.contains(" x-boundlist ")) return FLOATING_GRID;
+        if (type.equals("radio") || c.contains("x-form-type-radio") || c.contains("x-form-radio") || c.contains("x-form-cb-radio")) return RADIO;
         if (type.equals("checkbox") || c.contains("x-form-type-checkbox") || c.contains(" x-form-cb ")) return CHECKBOX;
         if (t.equals("textarea") || c.contains("x-form-type-textarea") || c.contains(" x-form-textarea ")) return TEXT_AREA;
         if (c.contains("x-form-display-field") || c.contains(" x-form-type-displayfield ")) return DISPLAY_FIELD;

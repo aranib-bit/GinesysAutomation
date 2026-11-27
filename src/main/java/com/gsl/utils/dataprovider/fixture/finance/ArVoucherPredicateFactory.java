@@ -104,6 +104,7 @@ public final class ArVoucherPredicateFactory {
             StepExecutor.step("UI Validation", () ->
                     page.endFillUiDeferred(com.gsl.validation.ui.UiValidationLevel.CONTRACT));
 
+            com.gsl.flow.Finance.Operations.Common.VoucherAttachmentFlowSteps.attach(ctx, VoucherDomain.AR, page.attachmentPanel(), data);   // optional (runs only in a test tagged AppFeature.ATTACHMENT)
             VoucherSaveFlowSteps.clickSave(ctx, VoucherDbContextBuilder::markSaveStart, page::clickSave);
             VoucherSaveFlowSteps.handlePostSaveDialogs(ctx, VoucherDomain.AR, data);
             VoucherSaveFlowSteps.verifySaveResult(ctx);
@@ -116,6 +117,7 @@ public final class ArVoucherPredicateFactory {
             VoucherSaveFlowSteps.deferLogout();
             VoucherSaveFlowSteps.databaseValidation(ctx, docNo ->
                     new ARVoucherDbValidator().validate(VoucherDbContextBuilder.build(docNo, data)));
+            com.gsl.flow.Finance.Operations.Common.VoucherAttachmentFlowSteps.verifyStored(ctx, VoucherDomain.AR);
             VoucherSaveFlowSteps.finalizeAsserts(ctx);
 
             return ctx.docNo != null;

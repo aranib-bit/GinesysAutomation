@@ -7,7 +7,9 @@ import com.gsl.database.DatabaseManager;
 import com.gsl.database.dao.finance.FinVchDetDao;
 import com.gsl.database.dao.finance.FinVchMainDao;
 import com.gsl.driver.DriverManager;
+import com.gsl.enums.AppFeature;
 import com.gsl.enums.AppOperation;
+import com.gsl.enums.ExecutionSpeed;
 import com.gsl.enums.TestAuthor;
 import com.gsl.enums.VoucherDomain;
 import com.gsl.flow.Finance.Operations.Common.VoucherEditFlowSteps;
@@ -95,6 +97,16 @@ import java.util.TreeSet;
 @ApiFlow(FinanceApiPattern.AP_VOUCHER)
 public class EditApVoucher extends WebTest {
 
+    /** Attachment test (AppFeature.ATTACHMENT): the header edit on ONE tagged voucher with a file attached before Save. */
+    @FrameworkAnnotation(value = TestAuthor.ARANI, module = MainModuleType.FINANCE, subModule = "FinanceAPVoucher", operation = AppOperation.MODIFY,
+            features = AppFeature.ATTACHMENT)
+    @TestCaseId("FIN-AP-EDIT-ATTACH")
+    @Test(description = "Edit an existing AP Voucher's header and attach a document",
+            dataProvider = "FinanceApVoucherData", dataProviderClass = MergedFinApVoucherDataSupplier.class)
+    public void editApVoucherAttachment(UserCredential user, MergedFinanceApVoucherData data) {
+        runEditFlow(data, ApVoucherEditScenarioType.HEADER_ONLY);
+    }
+
     @FrameworkAnnotation(value = TestAuthor.ARANI, module = MainModuleType.FINANCE, subModule = "FinanceAPVoucher", operation = AppOperation.MODIFY)
     @TestCaseId("FIN-AP-EDIT-HEADER")
     @Test(description = "Edit an existing AP Voucher's document header (reference/remarks/date)",
@@ -111,7 +123,7 @@ public class EditApVoucher extends WebTest {
      * the data source per claimed candidate, not fixed by this method (see
      * {@code MergedFinanceApVoucherData#getEditScenarioType()}).
      */
-    @FrameworkAnnotation(value = TestAuthor.ARANI, module = MainModuleType.FINANCE, subModule = "FinanceAPVoucher", operation = AppOperation.MODIFY)
+    @FrameworkAnnotation(value = TestAuthor.ARANI, module = MainModuleType.FINANCE, subModule = "FinanceAPVoucher", operation = AppOperation.MODIFY, speeds = ExecutionSpeed.SLOW)
     @TestCaseId("FIN-AP-EDIT-DETAIL-LINE")
     @Test(description = "Edit an existing AP Voucher's Sub-Ledger row amount (Advance or Document mode)",
             dataProvider = "FinanceApVoucherData", dataProviderClass = MergedFinApVoucherDataSupplier.class)
@@ -121,7 +133,7 @@ public class EditApVoucher extends WebTest {
 
     /** Edits an existing AP Voucher's Cheque/RTGS payment instrument number (see
      *  {@code ApVoucherEditPredicateFactory.PAYMENT_INFO_EDIT_BEHAVIOR}). */
-    @FrameworkAnnotation(value = TestAuthor.ARANI, module = MainModuleType.FINANCE, subModule = "FinanceAPVoucher", operation = AppOperation.MODIFY)
+    @FrameworkAnnotation(value = TestAuthor.ARANI, module = MainModuleType.FINANCE, subModule = "FinanceAPVoucher", operation = AppOperation.MODIFY, speeds = ExecutionSpeed.SLOW)
     @TestCaseId("FIN-AP-EDIT-PAYMENT-INFO")
     @Test(description = "Edit an existing AP Voucher's Payment Information (Cheque/RTGS instrument no.)",
             dataProvider = "FinanceApVoucherData", dataProviderClass = MergedFinApVoucherDataSupplier.class)
@@ -217,6 +229,10 @@ public class EditApVoucher extends WebTest {
         com.gsl.utils.dataprovider.fixture.finance.ApVoucherEditPredicateFactory
                 .ADJUSTMENT_RESTORE_OR_CHANGE_BEHAVIOR.get().test(testData, editRef[0]);
 
+        // ── Step 9c: optional attachment (no-op unless the test is tagged AppFeature.ATTACHMENT) ──
+        com.gsl.flow.Finance.Operations.Common.VoucherAttachmentFlowSteps
+                .attach(ctx, VoucherDomain.AP, editRef[0].attachmentPanel(), testData);
+
         // ── Steps 10-14: Save → dialogs → verify → close → logout (shared tail) ────
         VoucherSaveFlowSteps.clickSave(ctx, null, () -> editRef[0].clickSave());
         VoucherSaveFlowSteps.handlePostSaveDialogs(ctx, VoucherDomain.AP, testData);
@@ -229,6 +245,8 @@ public class EditApVoucher extends WebTest {
 
         // ── Step 15: Capture AFTER Snapshot ─────────────────────────────────────────
         if (!noDb) StepExecutor.step("Capture AFTER Snapshot", () -> afterRef[0] = snapshotService.capture(contextRef[0]));
+
+        com.gsl.flow.Finance.Operations.Common.VoucherAttachmentFlowSteps.verifyStored(ctx, VoucherDomain.AP);
 
         // ── Step 16: Database Validation ──────────────────────────────────────────
         // HEADER_ONLY reuses the snapshot/ExpectedChangeSet engine. Detail-line/payment-info types
@@ -248,6 +266,8 @@ public class EditApVoucher extends WebTest {
                         "[API-Validate] remarks after Edit");
                 ReportLogger.pass("API validated — reference and remarks updated for voucher: " + ctx.docNo);
             });
+            // Always asserted: reports the deferred UI-validation failures (and any soft attachment step), which were silent before.
+            VoucherSaveFlowSteps.finalizeAsserts(ctx);
             return;
         }
         StepExecutor.step("Database Validation", () -> {
@@ -260,7 +280,11 @@ public class EditApVoucher extends WebTest {
                 ExpectedChangeSet changeSet = APVoucherEditChangeSets.headerEdit(contextRef[0], beforeRef[0],
                         testData.getDocumentInformation().getReference(),
                         testData.getDocumentInformation().getRemarks(),
-                        testData.getDocumentInformation().getDocumentdate());
+                        testData.getDocumentInformation().getDocumentdate(),
+                        // BEFORE snapshot was taken after the API untag (adjamt=0); the shared restore step re-applies
+                        // the captured tags before Save, so adjamt legitimately returns to the captured total.
+                        testData.getCapturedTags().stream().map(c -> c.getAmount())
+                                .reduce(BigDecimal.ZERO, BigDecimal::add));
 
                 VoucherSnapshotValidator validator = new VoucherSnapshotValidator();
                 validator.validate("AP Voucher Edit — Snapshot Validation — [" + docNo + "]",
@@ -335,6 +359,8 @@ public class EditApVoucher extends WebTest {
                         + testData.getExistingVoucherNo());
             }
         });
+        // Always asserted: reports the deferred UI-validation failures (e.g. AP Date must be disabled on edit) and any soft attachment step.
+        VoucherSaveFlowSteps.finalizeAsserts(ctx);
     }
 
     /**
@@ -348,7 +374,7 @@ public class EditApVoucher extends WebTest {
      * check. Diverges at Step 9: no field is changed, no Save is clicked, no DB validation
      * follows — a pure UI-state assertion, so the form is simply closed once the check completes.
      */
-    @FrameworkAnnotation(value = TestAuthor.ARANI, module = MainModuleType.FINANCE, subModule = "FinanceAPVoucher", operation = AppOperation.MODIFY)
+    @FrameworkAnnotation(value = TestAuthor.ARANI, module = MainModuleType.FINANCE, subModule = "FinanceAPVoucher", operation = AppOperation.MODIFY, speeds = ExecutionSpeed.SLOW)
     @TestCaseId("FIN-AP-EDIT-DATE-DISABLED")
     @Test(description = "Confirm AP Voucher's Date field is disabled on Edit (business rule, negative case)",
             dataProvider = "FinanceApVoucherData", dataProviderClass = MergedFinApVoucherDataSupplier.class)

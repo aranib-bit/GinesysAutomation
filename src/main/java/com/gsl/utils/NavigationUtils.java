@@ -5,6 +5,7 @@ import com.gsl.driver.DriverManager;
 import com.gsl.driver.ExecutionContext;
 import com.gsl.driver.ExecutionManager;
 import com.gsl.enums.LogCategory;
+import com.gsl.enums.WaitType;
 import com.gsl.pages.HomePage;
 import com.gsl.pages.VerifiablePage;
 import com.gsl.pages.enums.Inventory.MainMenuType;
@@ -278,6 +279,118 @@ public final class NavigationUtils {
     }
 
     /**
+     * Navigates from the application's home page to a specific side menu item within Procurement Setup.
+     */
+    public static <T> T navigateToProcurementSetupSideMenu(
+            HomePage homePage,
+            com.gsl.pages.enums.Procurement.Setup.SetupMenuType sideMenu,
+            Class<T> expectedPage) {
+
+        ExecutionContext ctx = ExecutionContext.current();
+        long navStart = System.currentTimeMillis();
+        com.gsl.pages.pagecomponent.Procurement.Setup.SetupHomePage setupHomePage;
+
+        if (isCachedSubMenuStillValid(ctx, "PROCUREMENT", "Procurement", "SETUP",
+                () -> homePage.getTopModuleMenuComponent().getActiveModuleName(),
+                () -> new ProcurementTopMenuComponent().getSelectedMenu())
+                && ctx.getCurrentSubModulePage() instanceof com.gsl.pages.pagecomponent.Procurement.Setup.SetupHomePage cached) {
+            NavigationLogger.alreadyLoaded("Procurement");
+            NavigationLogger.alreadyLoaded("SETUP");
+            setupHomePage = cached;
+        } else {
+            long moduleStart = System.currentTimeMillis();
+            ProcurementHomePage procurementHomePage = homePage.getTopModuleMenuComponent()
+                    .navigateToModule(MainModuleType.PROCUREMENT);
+            NavigationLogger.navigated("Procurement", System.currentTimeMillis() - moduleStart);
+            ctx.setModuleCheckpoint("PROCUREMENT");
+
+            SeleniumUtils.elementDisappear(FrameworkConstants.getLoadingMask(), "Loading Mask");
+
+            long subMenuStart = System.currentTimeMillis();
+            setupHomePage = procurementHomePage.getProcurementTopMenuComponent()
+                    .navigateToSubMenu(com.gsl.pages.enums.Procurement.MainMenuType.SETUP, com.gsl.pages.pagecomponent.Procurement.Setup.SetupHomePage.class);
+            NavigationLogger.navigated("SETUP", System.currentTimeMillis() - subMenuStart);
+            ctx.setSubModuleCheckpoint("SETUP", setupHomePage);
+        }
+
+        waitForSideMenuClickable();
+
+        T page = setupHomePage.getSetupSideMenuComponent()
+                .clickMenuItem(sideMenu, expectedPage);
+
+        SeleniumUtils.elementDisappear(FrameworkConstants.getLoadingMask(), "Loading Mask");
+        verifyAndRecordPage(ctx, page, sideMenu.getName(), true);
+        ReportLogger.business(sideMenu.getName() + " list page opened");
+        StepSummaryBuffer.record("Navigated: <b>Procurement --&gt; SETUP --&gt; "
+                + sideMenu.getName() + " List Page</b> — <b>Success</b>");
+        ExecutionManager.logState("navigation:Procurement/SETUP/" + sideMenu.getName());
+        finishColdStartIfInProgress(ctx, navStart);
+        return page;
+    }
+
+    /**
+     * Navigates from the application's home page to a specific side menu item within Sales &amp; Distribution Setup.
+     */
+    public static <T> T navigateToSalesDistributionSetupSideMenu(
+            HomePage homePage,
+            com.gsl.pages.enums.SalesDistribution.Setup.SetupMenuType sideMenu,
+            Class<T> expectedPage) {
+
+        ExecutionContext ctx = ExecutionContext.current();
+        long navStart = System.currentTimeMillis();
+
+        long moduleStart = System.currentTimeMillis();
+        homePage.getTopModuleMenuComponent().navigateToModule(MainModuleType.SALESDISTRUBTION);
+        NavigationLogger.navigated("Sales & Distribution", System.currentTimeMillis() - moduleStart);
+        ctx.setModuleCheckpoint("SALESDISTRUBTION");
+
+        SeleniumUtils.elementDisappear(FrameworkConstants.getLoadingMask(), "Loading Mask");
+        waitForSideMenuClickable();
+
+        String group = sideMenu.getGroup();
+        String name = sideMenu.getName();
+        String sideMenuItemXpath = "//span[text()='%s']";
+        By leafLocator = By.xpath(String.format(sideMenuItemXpath, name));
+        if (!SeleniumUtils.isElementPresent(leafLocator, 2)) {
+            if (sideMenu == com.gsl.pages.enums.SalesDistribution.Setup.SetupMenuType.CHANNEL) {
+                By retailTabLocator = By.xpath("//div[@id='dataview-1026']//a[normalize-space()='Retail']");
+                if (SeleniumUtils.isElementPresent(retailTabLocator, 2)) {
+                    SeleniumUtils.click(retailTabLocator, WaitType.CLICKABLE, "Retail", LogCategory.SUB_MODULE);
+                    SeleniumUtils.elementDisappear(FrameworkConstants.getLoadingMask(), "Loading Mask");
+                }
+            } else {
+                By setupTabLocator = By.xpath("//div[@id='dataview-1026']//a[normalize-space()='Setup']");
+                if (SeleniumUtils.isElementPresent(setupTabLocator, 2)) {
+                    SeleniumUtils.click(setupTabLocator, WaitType.CLICKABLE, "Setup", LogCategory.SUB_MODULE);
+                    SeleniumUtils.elementDisappear(FrameworkConstants.getLoadingMask(), "Loading Mask");
+                }
+            }
+            By groupLocator = By.xpath(String.format(sideMenuItemXpath, group));
+            if (SeleniumUtils.isElementPresent(groupLocator, 2)) {
+                SeleniumUtils.click(groupLocator, WaitType.CLICKABLE, group, LogCategory.SUB_MODULE);
+            }
+        }
+
+        SeleniumUtils.click(leafLocator, WaitType.CLICKABLE, name, LogCategory.SUB_MENU);
+        SeleniumUtils.elementDisappear(FrameworkConstants.getLoadingMask(), "Loading Mask");
+
+        T page;
+        try {
+            page = expectedPage.getDeclaredConstructor().newInstance();
+        } catch (Exception e) {
+            throw new RuntimeException("Failed to create instance of " + expectedPage.getName(), e);
+        }
+
+        verifyAndRecordPage(ctx, page, sideMenu.getName(), true);
+        ReportLogger.business(sideMenu.getName() + " list page opened");
+        StepSummaryBuffer.record("Navigated: <b>Sales &amp; Distribution --&gt; SETUP --&gt; "
+                + sideMenu.getName() + " List Page</b> — <b>Success</b>");
+        ExecutionManager.logState("navigation:SalesDistribution/SETUP/" + sideMenu.getName());
+        finishColdStartIfInProgress(ctx, navStart);
+        return page;
+    }
+
+    /**
      * Clears both loading-overlay flavors that can still be blocking the side-menu tree node
      * about to be clicked. {@code getLoadingMask()} (.x-mask-fixed) is the routine ExtJS loading
      * mask; {@code getSplashScreen()} (#splashScreen) is the app-level splash screen, which
@@ -369,6 +482,8 @@ public final class NavigationUtils {
      * confirmed live).
      */
     private static void verifyAndRecordPage(ExecutionContext ctx, Object page, String pageLabel, boolean isListPage) {
+        // A known informational notice raised by opening the page (e.g. the software-update warning) is OK'd before the page is verified.
+        com.gsl.popup.PopupHandler.dismissKnownNotice();
         if (page instanceof VerifiablePage verifiable) {
             String suffix = isListPage ? " list page is opened" : " page is opened";
             try {

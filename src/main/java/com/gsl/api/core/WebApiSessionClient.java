@@ -218,24 +218,23 @@ public final class WebApiSessionClient {
      * so without this they'd be the only calls in the framework with no request/response trace.
      */
     private static void logRedactedCall(String method, String url, String payload, Response response, long durationMs) {
-        String[][] table = {
-            {"Field", "Value"},
-            {"Method", method},
-            {"URL", url},
-            {"Payload", payload},
-            {"Response", prettyJson(redactTokens(response.getBody().asString()))},
-        };
-        ReportLogger.infoLabeledTable(
-                method + " " + url + " (" + durationMs + "ms, HTTP " + response.getStatusCode() + ")", table);
+        // Same renderer as every other API call (Method/URL table + collapsible Payload/Response); only the bodies are redacted here.
+        com.gsl.reports.ApiCallReportLogger.logCall(method, url, payload,
+                prettyJson(redactTokens(response.getBody().asString())), response.getStatusCode(), durationMs);
     }
 
-    /** Masks {@code access_token}/{@code access_token2} (and their camelCase multi-tenant forms) values in a JSON body for logging. */
-    private static String redactTokens(String json) {
+    /**
+     * Masks every credential-bearing value in a login/auth JSON body for logging: any string property whose name contains "token" -
+     * {@code access_token}, {@code accessToken2}, {@code encryptedAccessToken}, {@code encryptedAccessToken2}, {@code licenseToken}, refresh/id tokens -
+     * except plain descriptors ({@code token_type}, {@code loginTokenSource}). The live login response (run 20261117_135654) carried the two
+     * encrypted tokens and the licence token into the report unmasked.
+     */
+    static String redactTokens(String json) {
         if (json == null) {
             return json;
         }
         return json.replaceAll(
-                "(\"(?:access_token2?|accessToken2?)\"\\s*:\\s*\")[^\"]*(\")",
+                "(\"(?![A-Za-z0-9_.]*(?:[Tt]ype|[Ss]ource))[A-Za-z0-9_.]*[Tt]oken[A-Za-z0-9_]*\"\\s*:\\s*\")[^\"]*(\")",
                 "$1***REDACTED***$2");
     }
 

@@ -3,6 +3,7 @@ package com.tests.Finance.Operations.Vouchers;
 import com.gsl.annotations.ApiFlow;
 import com.gsl.annotations.FrameworkAnnotation;
 import com.gsl.annotations.TestCaseId;
+import com.gsl.enums.AppFeature;
 import com.gsl.api.model.generalvoucher.GeneralVoucherRootView;
 import com.gsl.database.DatabaseManager;
 import com.gsl.database.DbAvailability;
@@ -102,12 +103,23 @@ import java.util.Set;
 @ApiFlow(FinanceApiPattern.GENERAL_VOUCHER)
 public class EditGeneralVoucher extends WebTest {
 
-    @FrameworkAnnotation(value = TestAuthor.ARANI, module = MainModuleType.FINANCE, subModule = "FinanceGenVoucher", operation = AppOperation.MODIFY)
+    @FrameworkAnnotation(value = TestAuthor.ARANI, module = MainModuleType.FINANCE, subModule = "FinanceGenVoucher", operation = AppOperation.MODIFY, features = AppFeature.AUDIT)
     @TestCaseId("FIN-GV-EDIT-HEADER")
     @Test(description = "Edit an existing General Voucher's document header (reference/remarks/date)",
             dataProvider = "FinanceGeneralVoucherData", dataProviderClass = MergedFinGeneralVoucherDataSupplier.class)
     public void editGeneralVoucherHeader(UserCredential user, MergedFinanceGeneralVoucherData data) {
         Log.info("Edit General Voucher — header edit: {}", data.getExistingVoucherNo());
+        runEditFlow(data, GeneralVoucherEditVariant.ScenarioType.HEADER_ONLY);
+    }
+
+    /** Attachment test (AppFeature.ATTACHMENT): ONE header edit with a file attached before Save. */
+    @FrameworkAnnotation(value = TestAuthor.ARANI, module = MainModuleType.FINANCE, subModule = "FinanceGenVoucher", operation = AppOperation.MODIFY,
+            features = AppFeature.ATTACHMENT)
+    @TestCaseId("FIN-GV-EDIT-ATTACH")
+    @Test(description = "Edit an existing General Voucher's header and attach a document",
+            dataProvider = "FinanceGeneralVoucherData", dataProviderClass = MergedFinGeneralVoucherDataSupplier.class)
+    public void editGeneralVoucherAttachment(UserCredential user, MergedFinanceGeneralVoucherData data) {
+        Log.info("Edit General Voucher — header edit with attachment: {}", data.getExistingVoucherNo());
         runEditFlow(data, GeneralVoucherEditVariant.ScenarioType.HEADER_ONLY);
     }
 
@@ -458,6 +470,7 @@ public class EditGeneralVoucher extends WebTest {
         });
 
         // ── Step 9: Click Save ────────────────────────────────────────────────────
+        com.gsl.flow.Finance.Operations.Common.VoucherAttachmentFlowSteps.attach(ctx, VoucherDomain.GV, editRef[0].attachmentPanel(), data);   // only in a test tagged AppFeature.ATTACHMENT
         com.gsl.flow.Finance.Operations.Common.VoucherSaveFlowSteps.clickSave(ctx, null, () -> editRef[0].clickSave());
         popupRef[0] = ctx.popup;
 
@@ -526,6 +539,9 @@ public class EditGeneralVoucher extends WebTest {
             logSnapshotTable("📸 AFTER Snapshot", afterRef[0], contextRef[0]);
         });
 
+        // Attachment: stored-row check (no-op unless an attachment was uploaded in this test)
+        com.gsl.flow.Finance.Operations.Common.VoucherAttachmentFlowSteps.verifyStored(ctx, VoucherDomain.GV);
+
         // ── Step 13b: Populate Actual Results (DB read-back) ──────────────────────
         // Plan §9c: a fresh, targeted re-query mirroring GeneralVoucherDbValidator's OWN setter
         // calls (holder.setHeader/.setVoucherNo/.setDetRowCount/.setPostEntryCount/.setPostEntries)
@@ -581,6 +597,7 @@ public class EditGeneralVoucher extends WebTest {
         // site-redistribution check is Step 14b below, not this snapshot-diff pass).
         StepExecutor.step(noDb ? "API Rootview Validation" : "Database Snapshot Validation", () -> {
             if (noDb) {
+                if (com.gsl.validation.ValidationSwitches.skipNonAudit()) return;   // the DB snapshot below carries the audit rows, so it stays
                 if (!apiValidation) {
                     ExtentLogger.skip("Validation skipped — db.available=no and validation.nodb.mode=SKIP");
                     return;
@@ -624,7 +641,7 @@ public class EditGeneralVoucher extends WebTest {
             ReportLogger.pass("Snapshot validation complete. Document No: " + docNoRef[0]);
         });
 
-        if (noDb && apiValidation) {
+        if (noDb && apiValidation && com.gsl.validation.ValidationSwitches.auditEnabled()) {
             StepExecutor.step("API Audit Validation", () -> {
                 var before = AuditApiReader.before();
                 if (before == null) {
@@ -651,6 +668,7 @@ public class EditGeneralVoucher extends WebTest {
         if (scenarioType == GeneralVoucherEditVariant.ScenarioType.DETAIL_LINE
                 && testData.getEditedDetailLine().getShape() == DetailLineEditTarget.EditShape.SITE_SPLIT_ONLY) {
             StepExecutor.step("Verify Site Reallocation", () -> {
+                if (com.gsl.validation.ValidationSwitches.skipNonAudit()) return;
                 if (noDb) {
                     // Covered by "API Rootview Validation" (the edited line's cost-centre allocations are compared there).
                     ExtentLogger.skip(apiValidation ? "Covered by API Rootview Validation (site allocation of the edited line)"
@@ -697,6 +715,7 @@ public class EditGeneralVoucher extends WebTest {
 
         // Reports the deferred UI-contract failures (if any) now that every other area has run.
         StepExecutor.step("Finalize UI assertions", com.gsl.validation.ui.UiFailureCollector::assertNoPending);
+        if (ctx.attachment != null) com.gsl.flow.Finance.Operations.Common.VoucherSaveFlowSteps.finalizeAsserts(ctx);
     }
 
     /** {@code context} is passed alongside the snapshot so BOTH the BEFORE and AFTER capture

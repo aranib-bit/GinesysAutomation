@@ -65,6 +65,12 @@ public final class DocumentReservationRegistry {
      */
     public static boolean tryReserve(String documentNo) {
         boolean claimed = RESERVED.add(documentNo);
+        if (claimed && !com.gsl.database.reservation.FileClaimStore.tryAcquire("DOC", documentNo, Thread.currentThread().getName())) {
+            // another JVM (a UI run, another API run) holds it: the in-memory claim alone is not enough
+            RESERVED.remove(documentNo);
+            Log.debug("[DocReservation] Document '{}' already held by another JVM - skipping.", documentNo);
+            return false;
+        }
         if (claimed) {
             THREAD_RESERVATIONS.get().add(documentNo);
             Log.debug("[DocReservation] Thread '{}' reserved document '{}'.",
@@ -211,6 +217,30 @@ public final class DocumentReservationRegistry {
     }
 
     /**
+     * Holds every one of {@code numbers} for the current thread or none of them, counting numbers this thread already holds as held: a FIFO set-off
+     * lets the UI/API allocate across a sub-ledger's whole pending list, and the data source (DB path) may have reserved only the few documents the
+     * scenario nominally needs. Newly taken numbers are given back when any number is held by someone else; the thread's earlier holds stay.
+     *
+     * @return {@code true} when the thread now holds all of them
+     */
+    public static boolean reserveAllAllowingOwn(String label, java.util.Collection<String> numbers) {
+        java.util.List<String> sorted = numbers.stream().sorted().toList();
+        java.util.List<String> added = new java.util.ArrayList<>();
+        Set<String> mine = THREAD_RESERVATIONS.get();
+        for (String number : sorted) {
+            if (mine.contains(number)) continue;
+            if (tryReserve(number)) {
+                added.add(number);
+            } else {
+                release(added);
+                Log.warn("[DocReservation] '{}': exclusive claim refused, '{}' is held by another thread or run (released the {} newly taken).", label, number, added.size());
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
      * Releases all documents reserved by the current thread and clears its thread-local set.
      * Call from {@code BaseTest.@AfterMethod} so every test cleans up regardless of pass/fail.
      */
@@ -218,6 +248,7 @@ public final class DocumentReservationRegistry {
         Set<String> mine = THREAD_RESERVATIONS.get();
         if (!mine.isEmpty()) {
             RESERVED.removeAll(mine);
+            mine.forEach(k -> com.gsl.database.reservation.FileClaimStore.release("DOC", k));
             Log.debug("[DocReservation] Thread '{}' released {} document(s): {}",
                     Thread.currentThread().getName(), mine.size(), mine);
             mine.clear();
@@ -232,11 +263,17 @@ public final class DocumentReservationRegistry {
     public static void release(String documentNo) {
         RESERVED.remove(documentNo);
         THREAD_RESERVATIONS.get().remove(documentNo);
+        com.gsl.database.reservation.FileClaimStore.release("DOC", documentNo);
     }
 
     /** Releases a collection of document numbers. */
     public static void release(Collection<String> documentNos) {
         documentNos.forEach(DocumentReservationRegistry::release);
+    }
+
+    /** What the current thread holds right now (documents, vouchers, cheque leaves), for the report's "Reserved data" table. */
+    public static java.util.List<String> heldByCurrentThread() {
+        return new java.util.ArrayList<>(THREAD_RESERVATIONS.get());
     }
 
     /** Returns an unmodifiable snapshot of all currently reserved document numbers. */
@@ -312,5 +349,6 @@ public final class DocumentReservationRegistry {
     public static void clearAll() {
         RESERVED.clear();
         THREAD_RESERVATIONS.remove();
+        com.gsl.database.reservation.FileClaimStore.releaseNamespaceOwnedByThisJvm("DOC");
     }
 }

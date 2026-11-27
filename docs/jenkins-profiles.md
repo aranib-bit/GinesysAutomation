@@ -18,6 +18,15 @@ One build = one browser. For all three browsers run the job three times with
 | `SeleniumFramework-AR-UI-Validation` | `ar-ui` |
 | `SeleniumFramework-AP-UI-Validation` | `ap-ui` |
 | `SeleniumFramework-GV-UI-Validation` | `gv-ui` |
+| `SeleniumFramework-Vendor-Create` | `vendor-create` |
+| `SeleniumFramework-Customer-Create` | `customer-create` |
+| `SeleniumFramework-Channel-Create` | `channel-create` |
+| `SeleniumFramework-SubLedger-Other` | `subledger-other-create` |
+| `SeleniumFramework-SubLedger-Employee` | `subledger-employee-create` |
+| `SeleniumFramework-SubLedger-Master-All` | `subledger-master-all` |
+| `SeleniumFramework-AR-API` / `-GV-API` / `-List-Verify` | `ar-api` / `gv-api` / `list-verify` |
+
+Adding a profile or job for a new test: see Step 9a of `docs/ai/NEW_TEST_FROM_SCRATCH_GUIDE.md` and the gap list in `docs/execution/JENKINS_PIPELINE_GUIDE.md`.
 
 Use `MAVEN_PROFILE` to override per build. The allowed list lives in
 `allowedProfiles()` in the `Jenkinsfile`; keep it in sync with the profile ids in `pom.xml`.
@@ -42,7 +51,7 @@ Local run: `mvn clean test -Par-regression-phase1 -Denv=clone-staging -Dbrowser=
   the Jenkinsfile only carries fallback defaults.
 
 ## qaprod (no database)
-`ENV_NAME=qaprod` has `db.available=no` and `testdata.source=EXCEL`: no database connection is ever attempted
+`ENV_NAME=qaprod` has `db.available=no` and `testdata.source=API`: no database connection is ever attempted
 (`DatabaseManager` refuses), and DB-derived validation is replaced by API/audit validation
 (`validation.nodb.mode=API`, or `SKIP`). Profiles whose data sources or validators still need the database
 (the `*-mandatory` / `*-regression-*` DB-mode suites) fail fast with "DB disabled by config" until the API

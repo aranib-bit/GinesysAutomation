@@ -35,6 +35,12 @@ public interface VoucherUiSpec {
         return List.of();
     }
 
+    /** Expected Date state on an EDIT form. Default: whatever the caller expects of the form; a voucher whose Date is locked on
+     *  edit (AP - business rule, FIN-AP-EDIT-DATE-DISABLED) overrides to DISABLED. */
+    default UiFieldState dateStateOnEdit(UiFieldState requested) {
+        return requested;
+    }
+
     /** Is the field's required marker expected? Keyed by the validator's component name. */
     default boolean required(String component) {
         return switch (component) {

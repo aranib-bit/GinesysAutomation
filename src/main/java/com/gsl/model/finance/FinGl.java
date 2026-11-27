@@ -38,6 +38,16 @@ public class FinGl {
     @ColumnName("type")
     private String type;      // 'A'/'L'/'I'/'E' — Assets/Liability/Income/Expense
 
+    /** Bank integration with the bank for this Cash/Bank ledger; null status = no integration (all NULL on clone-staging, probe 2026-11-27). */
+    @ColumnName("bank_intg_status")
+    private String bankIntgStatus;
+
+    @ColumnName("bank_intg_activated_on")
+    private java.time.LocalDateTime bankIntgActivatedOn;
+
+    @ColumnName("bank_intg_deactivated_on")
+    private java.time.LocalDateTime bankIntgDeactivatedOn;
+
     /** True when {@link #slapp} = {@code "Y"} (Sub Ledger Applicable). */
     public boolean isSubLedgerApplicable() {
         return "Y".equalsIgnoreCase(slapp);

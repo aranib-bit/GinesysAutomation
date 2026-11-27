@@ -93,7 +93,84 @@ public final class PopupHandler {
         }
     }
 
+    /**
+     * Non-waiting check for an application message box that is already on screen: returns its details and dismisses it
+     * (OK / Close) when it is a single-button notice, or {@code null} when none is showing. A dialog with several
+     * action buttons (Yes/No ...) is reported but left alone, since choosing for the user could trigger an action.
+     * Used right after an operation that should not raise a dialog (e.g. a column filter), so an application error
+     * is reported against that operation instead of silently blocking every later click.
+     */
+    public static PopupResult detectAndDismissNow() {
+        try {
+            java.util.List<WebElement> boxes = DriverManager.getDriver().findElements(AppPopupLocators.MESSAGEBOX_CONTAINER);
+            if (boxes.isEmpty() || !boxes.get(0).isDisplayed()) {
+                return null;
+            }
+            String header  = safeText(AppPopupLocators.MESSAGEBOX_HEADER);
+            String message = visibleMessageText();
+            PopupType type = PopupType.fromHeader(header);
+            // Visible buttons only: ExtJS keeps the unused Yes/No/Cancel buttons of a message box in the DOM, hidden.
+            boolean multi  = DriverManager.getDriver().findElements(AppPopupLocators.MESSAGEBOX_ACTION_BTNS).stream()
+                    .filter(WebElement::isDisplayed).count() >= 2;
+            LOG.warn("[PopupHandler] Dialog on screen after an operation — header='{}' message='{}' multiButton={}", header, message, multi);
+            PopupResult result = new PopupResult(header, message, multi ? PopupType.CONFIRM : type, safeUrl(), safeTitle(),
+                    LocalDateTime.now(), safeScreenshot());
+            if (!multi) {
+                dismissPopup();
+            }
+            return result;
+        } catch (Exception e) {
+            LOG.warn("[PopupHandler] detectAndDismissNow error (ignored): {}", e.getMessage());
+            return null;
+        }
+    }
+
+    /**
+     * Non-waiting: if a KNOWN informational notice ({@link KnownPopupNotice}) is on screen with a single visible
+     * button, clicks OK, records it as a MAYBE popup and returns {@code true}; otherwise does nothing and returns
+     * {@code false}. Safe to call before any click that a stray notice could intercept — it never touches a dialog that
+     * is not in the known list, and never chooses for the user in a multi-button dialog.
+     */
+    public static boolean dismissKnownNotice() {
+        try {
+            java.util.List<WebElement> boxes = DriverManager.getDriver().findElements(AppPopupLocators.MESSAGEBOX_CONTAINER);
+            if (boxes.isEmpty() || !boxes.get(0).isDisplayed()) {
+                return false;
+            }
+            String message = visibleMessageText();
+            KnownPopupNotice name = KnownPopupNotice.match(message);
+            if (name == null) {
+                return false;
+            }
+            long visibleButtons = DriverManager.getDriver().findElements(AppPopupLocators.MESSAGEBOX_ACTION_BTNS).stream()
+                    .filter(WebElement::isDisplayed).count();
+            if (visibleButtons >= 2) {
+                return false;
+            }
+            String header = safeText(AppPopupLocators.MESSAGEBOX_HEADER);
+            LOG.warn("[PopupHandler] Known notice '{}' ({}) on screen — clicking OK and continuing: {}", name, header, message);
+            dismissPopup();
+            if (com.gsl.reports.ExtentManager.hasTest()) {
+                com.gsl.reports.ReportLogger.popup(com.gsl.enums.PopupOutcome.MAYBE,
+                        "Known notice '" + name + "' (" + header + ") dismissed with OK: " + message);
+            }
+            return true;
+        } catch (Exception e) {
+            LOG.warn("[PopupHandler] dismissKnownNotice error (ignored): {}", e.getMessage());
+            return false;
+        }
+    }
+
     // ── Helpers ───────────────────────────────────────────────────────────────
+
+    /**
+     * The message text a user would SEE in the open message box. Unlike {@link #safeFullText} (innerHTML of the reused
+     * body element, which can still hold text from an earlier dialog while the one on screen is blank), this reads only
+     * rendered text — so a blank "Error" dialog stays blank and is never mistaken for a known notice.
+     */
+    private static String visibleMessageText() {
+        return safeText(AppPopupLocators.MESSAGEBOX_BODY);
+    }
 
     /** Clicks the messagebox's OK/Close button to dismiss it; failures are swallowed since dismissal is best-effort. */
     private static void dismissPopup() {
@@ -113,7 +190,7 @@ public final class PopupHandler {
         }
     }
 
-    /** True when the messagebox shows 2+ action buttons (Yes/No, Ignore/Close, etc.) — signals a CONFIRM-style dialog regardless of header text. */
+    /** True when the messagebox has 2+ action buttons in the DOM (ExtJS keeps unused Yes/No/Cancel hidden, so every message box counts) — signals a CONFIRM-style dialog regardless of header text. Deliberately NOT visible-only: that would let detect() auto-dismiss single-button save-result dialogs the flow clicks itself. */
     private static boolean hasMultipleActionButtons() {
         return DriverManager.getDriver()
                 .findElements(AppPopupLocators.MESSAGEBOX_ACTION_BTNS)

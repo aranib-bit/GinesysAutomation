@@ -31,6 +31,7 @@ public class ApiGeneralVoucherDeleteDataSource implements TestDataSource<MergedF
             GeneralVoucherCreateResponse created = new com.gsl.service.GeneralVoucherService(session.getGeneralVoucherApiClient())
                     .createGeneralVoucherWithDefaults(GlAccountType.EXPENSE, 0, 0, empCode, false);
             List<String> log = GatheringLog.start("API DATA GATHERING - UNPOSTED VOUCHER CREATED (GENERAL VOUCHER DELETE)");
+            com.gsl.database.DocumentReservationRegistry.tryReserve(String.valueOf(created.vchcode()));   // as the DB sources claim theirs; released at test teardown
             log.add("  Created voucher scheme_docno='" + created.getDocScheme() + "' (vchcode=" + created.vchcode() + ")");
             GatheringLog.end(log);
             DocumentInformation docInfo = new DocumentInformation(

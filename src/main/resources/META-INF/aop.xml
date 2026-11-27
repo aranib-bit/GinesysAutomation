@@ -8,6 +8,7 @@
         <exclude within="com.gsl.testdata..*"/>
         <exclude within="com.gsl.utils.Selenium.ScreenshotUtils"/>
         <exclude within="com.gsl.listeners..*"/>
+        <exclude within="com.gsl.docsim..*"/>
     </weaver>
     <aspects>
         <aspect name="com.gsl.aspects.LoggingAspect"/>

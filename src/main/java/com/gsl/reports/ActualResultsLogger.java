@@ -308,13 +308,13 @@ public final class ActualResultsLogger {
         if (uiMode != ValidationSwitches.Mode.OFF) {
         // ── UI Validation section ──────────────────────────────────────────────
         sb.append(FoldableSectionRenderer.sectionOpen(SECTION_OPEN_PLACEHOLDER, "rs-top rs-ui", "",
-                FoldableSectionRenderer.headerLabel(ICO_MONITOR, "UI Validation", 8)));
+                FoldableSectionRenderer.headerLabel(ICO_MONITOR, h.isApiRun() ? "Header read-back (API)" : "UI Validation", 8)));
 
         // Document Information sub-section
         sb.append(FoldableSectionRenderer.sectionOpen("open", "rs-sub", "",
                 FoldableSectionRenderer.headerLabel(ICO_DOC, "Document Information", 6)));
         sb.append(tableOpen());
-        sb.append(headerRow("Field", "Expected (test input)", "Actual (UI)", "Status"));
+        sb.append(headerRow("Field", "Expected (test input)", actualColumnLabel(h), "Status"));
 
         // Doc No — label depends on whether it's auto-assigned
         String docNoLabel = "Doc no";
@@ -349,7 +349,7 @@ public final class ActualResultsLogger {
             sb.append(FoldableSectionRenderer.sectionOpen("open", "rs-sub", "",
                     FoldableSectionRenderer.headerLabel(ICO_FLAG, "Flags", 6)));
             sb.append(tableOpen());
-            sb.append(headerRow("Field", "SL Name", "SL ID", "Expected", "Actual (UI)", "Status"));
+            sb.append(headerRow("Field", "SL Name", "SL ID", "Expected", actualColumnLabel(h), "Status"));
             // Document-level flag — no SL row association
             sb.append(flagRow("On account", "—", "—", expOnAccount, uiOnAccount, matchExact(uiOnAccount, expOnAccount)));
             sb.append("</tbody>").append(TABLE_CLOSE).append(FoldableSectionRenderer.sectionClose());
@@ -742,6 +742,7 @@ public final class ActualResultsLogger {
      * (AP adds Deduct-TDS/TDS-Info columns) plus the shared Payment Info blank-warning footer.
      */
     private static String buildSubLedgerSection(ActualResultsHolder h) {
+        if (h.isApiRun()) return "";   // the sub-ledger rows' UI cells were never filled on a screen
         Object td = h.getTestData();
 
         // GV's Expense/Income Detail rows have no sub-ledger-class/adjustment-type/payment-mode
@@ -971,7 +972,16 @@ public final class ActualResultsLogger {
      * {@link #buildSiteAllocationSection}) when none of the 3 fields were ever populated (Create/
      * Revert/Delete never reach this measurement).
      */
+    /**
+     * Heading of the "actual" column of the header tables: "Actual (UI)" where a screen was read (every UI test, unchanged), "Actual (API read-back)"
+     * where the values were read back from the saved voucher through the API (no screen exists to read).
+     */
+    static String actualColumnLabel(ActualResultsHolder h) {
+        return h != null && h.isApiRun() ? "Actual (API read-back)" : "Actual (UI)";
+    }
+
     private static String buildPageStylingSection(ActualResultsHolder h) {
+        if (h.isApiRun()) return "";   // fonts of a page that was never opened
         if (h.getUiBreadcrumbFont() == null && h.getUiWindowTitleFont() == null
                 && h.getUiSavedDocumentNoFont() == null) {
             return "";
@@ -1168,6 +1178,7 @@ public final class ActualResultsLogger {
      *  is null (flows that never call {@code validateUiContract}, e.g. Revert/Delete) or when no
      *  result matches the given prefixes (e.g. "Reference" has no contract check yet). */
     private static void appendUiContractRows(StringBuilder sb, ActualResultsHolder h, String... componentPrefixes) {
+        if (h.isApiRun()) return;   // component style/state checks come from a rendered page
         if (h.getUiValidationResults() == null) return;
         for (UiValidationFailure f : UiValidationReporter.rowsFor(h.getUiValidationResults(), componentPrefixes)) {
             if (!f.path().isEmpty()) continue; // row/popup-scoped results render in their own section

@@ -21,6 +21,8 @@ public final class VoucherSaveCtx {
     public String docNo;
     public DocumentMessageBox msgBox;
     public DocumentPopup popup;
+    /** Set by {@link VoucherAttachmentFlowSteps#attach} when the optional attach step ran. */
+    public VoucherAttachmentFlowSteps.Run attachment;
     public final SoftAssert softAssert = new SoftAssert();
     public final List<CombinedValidationError.Area> deferred = new ArrayList<>();
 }

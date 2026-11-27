@@ -75,8 +75,18 @@ public class SuiteDataLoader implements ISuiteListener {
     public void onStart(ISuite suite) {
         SuiteCircuitBreaker.reset();
         Log.info("[SuiteDataLoader] Initializing UserPool from UsersList.xlsx...");
+        java.util.List<com.gsl.testdata.UserCredential> loadedUsers = java.util.List.of();
         try {
-            UserPool.initialize(UserCredentialLoader.loadAll());
+            loadedUsers = UserCredentialLoader.loadAll();
+        } catch (Exception e) {
+            Log.warn("[SuiteDataLoader] UserPool init failed: {}. Tests needing user pool will fail.", e.getMessage());
+        }
+        // Stops the suite here, before any test runs, on a bad user list (duplicate account, missing password); see
+        // UsersListPreflight for what is checked and -Dusers.preflight=warn|off to relax it. Deliberately outside the
+        // try/catch above: that one only tolerates a workbook that cannot be read.
+        com.gsl.testdata.UsersListPreflight.run(loadedUsers);
+        try {
+            UserPool.initialize(loadedUsers);
         } catch (Exception e) {
             Log.warn("[SuiteDataLoader] UserPool init failed: {}. Tests needing user pool will fail.", e.getMessage());
         }

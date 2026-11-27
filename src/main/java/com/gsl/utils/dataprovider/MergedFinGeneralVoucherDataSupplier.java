@@ -89,6 +89,16 @@ public class MergedFinGeneralVoucherDataSupplier {
      * @param context supplies the TestNG XML {@code gv.group}/{@code gv.tag}/{@code gv.edit.group}
      *                parameters
      */
+    /**
+     * The same rows as {@link #dataSupplier} for the WebAPI twin tests, which may run them in parallel: they hold no browser, and each row acquires and
+     * releases its own WEBAPI login in {@code APITest.setUp/tearDown}, so the per-method executor threads never die holding a pool user (the reason the UI
+     * supplier below stays sequential).
+     */
+    @DataSupplier(name = "FinanceGeneralVoucherDataApi", flatMap = true, runInParallel = true)
+    public StreamEx<Object[]> dataSupplierForApi(Method method, ITestContext context) {
+        return dataSupplier(method, context);
+    }
+
     @DataSupplier(name = "FinanceGeneralVoucherData", flatMap = true, runInParallel = false)
     public StreamEx<Object[]> dataSupplier(Method method, ITestContext context) {
         String source = ConfigFactory.getConfig().testDataSource();
@@ -116,14 +126,14 @@ public class MergedFinGeneralVoucherDataSupplier {
                                 case "revertGeneralVoucher" -> new ApiGeneralVoucherRevertDataSource(xmlGroupParam, xmlTagParam);
                                 case "deleteGeneralVoucher" -> new ApiGeneralVoucherDeleteDataSource();
                                 case "editGeneralVoucherHeader", "editGeneralVoucherDetailLine",
-                                     "editGeneralVoucherPaymentInfo" -> new ApiGeneralVoucherEditDataSource(xmlEditGroupParam);
+                                     "editGeneralVoucherPaymentInfo", "editGeneralVoucherAttachment" -> new ApiGeneralVoucherEditDataSource(xmlEditGroupParam);
                                 default -> new ApiGeneralVoucherDataSource(xmlGroupParam, xmlTagParam);
                               }
                     : sourceMode == TestDataSourceMode.DB
                             ? switch (method.getName()) {
                                 case "revertGeneralVoucher" -> new DbGeneralVoucherRevertDataSource(xmlGroupParam, xmlTagParam);
                                 case "editGeneralVoucherHeader", "editGeneralVoucherDetailLine",
-                                     "editGeneralVoucherPaymentInfo" ->
+                                     "editGeneralVoucherPaymentInfo", "editGeneralVoucherAttachment" ->
                                         new DbGeneralVoucherEditDataSource(xmlEditGroupParam);
                                 case "deleteGeneralVoucher" -> new DbGeneralVoucherDeleteDataSource();
                                 default -> new DbGeneralVoucherDataSource(xmlGroupParam, xmlTagParam);
@@ -131,7 +141,7 @@ public class MergedFinGeneralVoucherDataSupplier {
                             : switch (method.getName()) {
                                 case "revertGeneralVoucher" -> new ExcelGeneralVoucherRevertDataSource();
                                 case "editGeneralVoucherHeader", "editGeneralVoucherDetailLine",
-                                     "editGeneralVoucherPaymentInfo" ->
+                                     "editGeneralVoucherPaymentInfo", "editGeneralVoucherAttachment" ->
                                         new ExcelGeneralVoucherEditDataSource();
                                 default -> new ExcelGeneralVoucherDataSource();
                               };
@@ -183,7 +193,9 @@ public class MergedFinGeneralVoucherDataSupplier {
                     + "users assigned by pool at runtime.", scenarios.size(), method.getName());
 
             // null credential → WebTest.setUp() acquires from UserPool (blocking)
-            return StreamEx.of(scenarios).map(data -> new Object[]{null, data});
+            return StreamEx.of(scenarios)
+                    .filter(data -> ApiRowFilter.selected(method.getName(), data.getInvocationIndex()))
+                    .map(data -> new Object[]{null, data});
 
         } catch (org.testng.SkipException se) {
             String msg = String.format("[DataSupplier] SKIPPED '%s' (source=%s) — %s",
@@ -210,7 +222,8 @@ public class MergedFinGeneralVoucherDataSupplier {
 
     /** Methods that already have an API data source. */
     private static boolean isApiSupported(String methodName) {
-        return "createGeneralVoucher".equals(methodName) || "createGeneralVoucherMixedTypes".equals(methodName)
+        return "createGeneralVoucher".equals(methodName) || "createGeneralVoucherAttachment".equals(methodName) || "createGeneralVoucherMixedTypes".equals(methodName)
+                || "createGeneralVoucherViaApi".equals(methodName) || "createGeneralVoucherMixedTypesViaApi".equals(methodName)
                 || "revertGeneralVoucher".equals(methodName) || "deleteGeneralVoucher".equals(methodName)
                 || "editGeneralVoucherHeader".equals(methodName) || "editGeneralVoucherDetailLine".equals(methodName)
                 || "editGeneralVoucherPaymentInfo".equals(methodName);

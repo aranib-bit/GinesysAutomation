@@ -162,8 +162,13 @@ public final class UserPool {
                 roster.put(type, new java.util.ArrayList<>());
             }
 
+            Set<String> excluded = excludedUsernames();
             int shared = 0;
             for (UserCredential cred : credentials) {
+                if (isExcluded(excluded, cred.username())) {
+                    Log.info("[UserPool] User '{}' excluded from this run (userpool.excluded.usernames).", cred.username());
+                    continue;
+                }
                 if (cred.executionSet() == ExecutionSet.SET1) {
                     // A [UI, WEBAPI] user is in the queue and the count of BOTH types (one login, held for one use at a time).
                     for (UserType type : cred.types()) {
@@ -190,6 +195,26 @@ public final class UserPool {
         } finally {
             LOCK.unlock();
         }
+    }
+
+    private static Set<String> excludedUsernames() {
+        Set<String> out = new HashSet<>();
+        try {
+            String csv = ConfigFactory.getConfig().userPoolExcludedUsernames();
+            if (csv != null) {
+                for (String p : csv.split(",")) {
+                    if (!p.isBlank()) out.add(p.trim().toLowerCase(java.util.Locale.ROOT));
+                }
+            }
+        } catch (Exception ignored) {
+            // config unavailable (unit tests): exclude nobody
+        }
+        return out;
+    }
+
+    /** Pure rule, unit-tested: case-insensitive username match against the exclusion set. */
+    public static boolean isExcluded(Set<String> excluded, String username) {
+        return username != null && excluded.contains(username.trim().toLowerCase(java.util.Locale.ROOT));
     }
 
     // ─── Queries ──────────────────────────────────────────────────────────────
@@ -221,6 +246,27 @@ public final class UserPool {
         List<UserCredential> creds = ALL_SET1_USERS.get(type);
         if (creds == null) return List.of();
         return creds.stream().map(UserCredential::username).toList();
+    }
+
+    /**
+     * Every account that is held right now, whatever it is held for (a browser test, an API test, a backfill login), mapped to the label of the
+     * test holding it. Unlike the browser-session map this also covers holders that never opened a browser, so a "used / unused" table can
+     * show an API test's account as used.
+     */
+    public static Map<String, String> holdersByUsername() {
+        Map<String, String> held = new java.util.LinkedHashMap<>();
+        for (ConcurrentHashMap<String, ActiveUserEntry> byType : ACTIVE_USERS.values()) {
+            byType.forEach((username, entry) -> held.putIfAbsent(username, entry.testName()));
+        }
+        return held;
+    }
+
+    /** Replaces the holder label of a held account (e.g. the bare method name with the report's test-case title); no-op when it is not held. */
+    public static void updateHolderLabel(String username, String label) {
+        if (username == null || label == null || label.isBlank()) return;
+        for (ConcurrentHashMap<String, ActiveUserEntry> byType : ACTIVE_USERS.values()) {
+            byType.computeIfPresent(username, (u, e) -> new ActiveUserEntry(label, e.threadName(), e.startMs()));
+        }
     }
 
     // ─── Acquire / Release ────────────────────────────────────────────────────

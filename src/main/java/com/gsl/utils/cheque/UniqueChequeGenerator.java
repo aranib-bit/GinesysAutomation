@@ -9,9 +9,9 @@ import java.util.concurrent.ConcurrentHashMap;
  * Public entry point for cheque number generation: resolves the configured {@link
  * ChequeNumberStrategy} (via {@link ChequeStrategyRotator#resolve(String)} and the
  * {@code cheque.country} finance config), then retries generation until a number not yet
- * handed out by this JVM is produced. Backed by a process-wide {@link ConcurrentHashMap}-based
- * set, so uniqueness is enforced across all threads/tests sharing this classloader — not
- * against the database.
+ * handed out is produced. Backed by a process-wide {@link ConcurrentHashMap}-based set (all threads of this
+ * classloader) and a short-lived claim file per number (other JVMs running at the same time) — not against
+ * the database.
  */
 public class UniqueChequeGenerator {
 
@@ -24,7 +24,8 @@ public class UniqueChequeGenerator {
         String cheque;
         do {
             cheque = strategy.generate();
-        } while (!generated.add(cheque)); // atomic check-and-add, retries on collision
+        } while (!generated.add(cheque)
+                || !com.gsl.database.reservation.FileClaimStore.tryAcquire("CHQGEN", cheque, "generated")); // atomic check-and-add in this JVM and across JVMs (the claim file expires with the claim TTL), retries on collision
         return cheque;
     }
 

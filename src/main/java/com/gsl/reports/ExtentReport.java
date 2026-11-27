@@ -82,8 +82,9 @@ public final class ExtentReport {
             ".step-time, .test-time-info, td:first-child.timestamp-cell {" +
             "  min-width: 160px !important;" +
             "  white-space: nowrap !important;" +
-            "}"
+            "}" + resource("report/sidebar-toggle.css")
         );
+        sparkReporter.config().setJs(resource("report/sidebar-toggle.js"));
         extent.attachReporter(sparkReporter);
 
         // Emergency flush on JVM shutdown (OOM, SIGTERM, etc.) — best-effort so any
@@ -113,6 +114,20 @@ public final class ExtentReport {
 
         // R-02: Register per-module/submodule/operation shard files
         initShards();
+    }
+
+    /** Text of a classpath resource (the report's side-bar toggle CSS/JS); empty if it cannot be read. */
+    private static String resource(String name) {
+        try (java.io.InputStream in = ExtentReport.class.getClassLoader().getResourceAsStream(name)) {
+            if (in == null) {
+                Log.warn("[ExtentReport] Resource not found: {}", name);
+                return "";
+            }
+            return new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+        } catch (IOException e) {
+            Log.warn("[ExtentReport] Could not read resource {}: {}", name, e.getMessage());
+            return "";
+        }
     }
 
     /** Registers one shard {@link ExtentReports} file per module/sub-module/operation combination
@@ -194,7 +209,9 @@ public final class ExtentReport {
         spark.config().setDocumentTitle(sm.getName()
             + (op == NONE ? "" : " — " + op.getDisplayName()));
         spark.config().setCss(
-            ".col-timestamp{min-width:160px!important;white-space:nowrap!important}");
+            ".col-timestamp{min-width:160px!important;white-space:nowrap!important}"
+            + resource("report/sidebar-toggle.css"));
+        spark.config().setJs(resource("report/sidebar-toggle.js"));
 
         ExtentReports shardExtent = new ExtentReports();
         shardExtent.attachReporter(spark);
@@ -294,19 +311,32 @@ public final class ExtentReport {
      *  {@code reports/latest/index.html} for CI pickup (see {@link #copyToLatest()}). Called
      *  directly by {@link #recordTestResult}'s batching logic; safe to call more often. */
     public static void flushReports() {
+        long t0 = System.nanoTime();
+        long waitedMs;
+        long flushMs;
         // Serialised: data-provider threads all reach here via recordTestResult. Extent walks its
         // internal HashMaps while flushing, so a concurrent flush or test/attribute add surfaces as a
         // ConcurrentModificationException — run 20261031_031748 (AP-P1) lost a SKIP to it because it
         // was thrown out of TestListener.onTestSkipped and aborted that method's data-provider pool.
         // A reporting hiccup must never change a test's outcome, so it is retried once and then logged.
         synchronized (FLUSH_LOCK) {
+            long t1 = System.nanoTime();
+            waitedMs = (t1 - t0) / 1_000_000;
             flushQuietly(extent, "main");
             SHARD_EXTENTS.values().forEach(e -> flushQuietly(e, "shard"));
+            flushMs = (System.nanoTime() - t1) / 1_000_000;
         }
         // Phase0: every flush (per-test, batched, or suite-end) also republishes
         // reports/latest/index.html, so the fixed-path file CI publishes/serves stays
         // live throughout the run instead of only updating once at suite finish.
+        long t2 = System.nanoTime();
         copyToLatest();
+        long copyMs = (System.nanoTime() - t2) / 1_000_000;
+        // Profiling: where report time goes (lock wait / Extent flush / patch+copy), per call, for parallel-run diagnosis.
+        long size = 0;
+        try { size = Files.size(Paths.get(FrameworkConstants.getRunReportDir()).resolve("index.html")); } catch (Exception ignored) { }
+        Log.info("[ReportFlushTiming] thread={} lockWait={}ms extentFlush={}ms patchAndCopy={}ms indexSize={}KB",
+                Thread.currentThread().getName(), waitedMs, flushMs, copyMs, size / 1024);
     }
 
     private static final Object FLUSH_LOCK = new Object();

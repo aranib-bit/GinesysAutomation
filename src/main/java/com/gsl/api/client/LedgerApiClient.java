@@ -72,6 +72,27 @@ public class LedgerApiClient extends ApiClient {
         return response.jsonPath().getList("result.items", SiteLookupResult.class);
     }
 
+    /** POST /Shared/GetCityLookup — resolves first active city name via WebAPI (for DB-free API mode). */
+    public String fetchFirstCityName() {
+        Response response = postRaw(WebApiEndpoints.Party.CITY_LOOKUP, Map.of(),
+                MasterDataSupport.simpleLookupPaging());
+        List<Map<String, Object>> items = response.jsonPath().getList("result.items");
+        if (items == null || items.isEmpty()) return null;
+        Object name = items.get(0).get("name");
+        if (name == null) name = items.get(0).get("ctname");
+        return name != null ? String.valueOf(name).trim() : null;
+    }
+
+    /** POST /Shared/GetTDSSourceLookup — resolves first active TDS source name via WebAPI (optional). */
+    public String fetchFirstTdsSourceName() {
+        Response response = postRaw(WebApiEndpoints.Lookup.TDS_SOURCE, Map.of(),
+                MasterDataSupport.simpleLookupPaging());
+        List<Map<String, Object>> items = response.jsonPath().getList("result.items");
+        if (items == null || items.isEmpty()) return null;
+        Object name = items.get(0).get("name");
+        return name != null ? String.valueOf(name).trim() : null;
+    }
+
     /** POST /Ledger/Create?code=0 — the final save call. */
     public SimpleResultResponse createLedger(LedgerCreateRequest request) {
         return post(WebApiEndpoints.Ledger.CREATE, request, SimpleResultResponse.class);

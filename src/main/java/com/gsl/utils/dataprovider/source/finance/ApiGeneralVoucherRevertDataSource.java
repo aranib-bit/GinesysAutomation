@@ -86,6 +86,7 @@ public class ApiGeneralVoucherRevertDataSource implements TestDataSource<MergedF
         GeneralVoucherCreateResponse created = new com.gsl.service.GeneralVoucherService(api).createGeneralVoucherWithDefaults(accountType, 0, 0, empCode);
         List<String> log = GatheringLog.start("API DATA GATHERING - POSTED VOUCHER CREATED (GENERAL VOUCHER REVERT)");
         log.add("  Combination='" + variant.getVariantId() + "', account type=" + accountType);
+        com.gsl.database.DocumentReservationRegistry.tryReserve(String.valueOf(created.vchcode()));   // as the DB sources claim theirs; released at test teardown
         log.add("  Created and released voucher scheme_docno='" + created.getDocScheme() + "' (vchcode=" + created.vchcode() + ")");
         GatheringLog.end(log);
 

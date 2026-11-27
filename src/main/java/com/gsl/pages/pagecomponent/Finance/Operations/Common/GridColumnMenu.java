@@ -91,7 +91,18 @@ public final class GridColumnMenu {
      *  {@code isElementPresent} polls up to {@code SHORT_TIMEOUT_SECONDS}, which also closes the
      *  race the previous JS-based version had (a one-shot query with no retry). */
     public static boolean isColumnCurrentlyVisible(IVoucherListColumn column) {
-        return SeleniumUtils.isElementPresent(visibleHeaderDiv(column), SHORT_TIMEOUT_SECONDS);
+        // DOM presence of a non-hidden header — NOT Selenium isDisplayed(): a shown column laid out
+        // beyond the grid's viewport (wide grids, e.g. AP past ~1350px) is clipped by the scroll
+        // container and reported "not displayed" even though the Columns chooser has it checked
+        // (seen live on qaprod: Released By header at x=1654 of a 1350px viewport).
+        try {
+            new org.openqa.selenium.support.ui.WebDriverWait(DriverManager.getDriver(),
+                    java.time.Duration.ofSeconds(SHORT_TIMEOUT_SECONDS))
+                    .until(d -> !d.findElements(visibleHeaderDiv(column)).isEmpty());
+            return true;
+        } catch (org.openqa.selenium.TimeoutException e) {
+            return false;
+        }
     }
 
     /** {@code column}'s header div, only matching when it is NOT hidden (no
@@ -114,6 +125,12 @@ public final class GridColumnMenu {
     public static void openColumnMenu(IVoucherListColumn column) {
         closeAnyOpenMenu();
         ActionUtils.scrollToElement(headerDiv(column));
+        // A column shown far right in a wide grid can still sit partly outside the grid's horizontal viewport
+        // after the native scroll (seen live: GV Created By / Year Name — hover revealed no trigger). Centre it
+        // explicitly, then hover.
+        ((org.openqa.selenium.JavascriptExecutor) DriverManager.getDriver()).executeScript(
+                "arguments[0].scrollIntoView({block:'nearest', inline:'center'});",
+                DriverManager.getDriver().findElement(headerDiv(column)));
         ActionUtils.moveToElement(headerDiv(column));
         WaitUtils.untilVisible(triggerEl(column), SHORT_TIMEOUT_SECONDS);
         SeleniumUtils.clickWithStaleRetry(triggerEl(column), WaitType.CLICKABLE,
@@ -217,10 +234,19 @@ public final class GridColumnMenu {
         String targetDirection = ascending ? "ascending" : "descending";
         String actualDirection = getSortDirection(column).orElse("none");
         if (!targetDirection.equalsIgnoreCase(actualDirection)) {
-            Log.warn("GridColumnMenu.addSort: column [{}] landed as aria-sort='{}' (requested '{}') — "
-                    + "not retried, since re-clicking an already-ordered column reassigns its "
-                    + "priority as a side effect (confirmed live 2026-08-28).",
+            // A column already in the sort (the grid keeps up to 3 sorters) has its direction TOGGLED by the
+            // Shift+click, so it can land opposite to the request. Re-clicking keeps it at priority 1 (a
+            // Shift+click always promotes the clicked column), so one more click corrects the direction
+            // without disturbing the order sortByPriority builds (higher priorities are clicked after it).
+            Log.warn("GridColumnMenu.addSort: column [{}] landed as aria-sort='{}' (requested '{}') — clicking once more to flip its direction.",
                     column.headerText(), actualDirection, targetDirection);
+            ActionUtils.shiftClick(headerDiv(column));
+            JavascriptExecutorUtils.waitForExtJS();
+            actualDirection = getSortDirection(column).orElse("none");
+            if (!targetDirection.equalsIgnoreCase(actualDirection)) {
+                Log.warn("GridColumnMenu.addSort: column [{}] is still aria-sort='{}' after the corrective click (requested '{}').",
+                        column.headerText(), actualDirection, targetDirection);
+            }
         }
         return true;
     }
@@ -294,6 +320,31 @@ public final class GridColumnMenu {
 
     /** The column's current sort direction ("ascending"/"descending"), if it's part of the
      *  active sort at all. Empty if unsorted, or if the column isn't currently visible. */
+    /** One sorted column as the grid currently shows it. {@code priority} is the (1), (2), (3) badge; 1 when a single sort shows none. */
+    public record SortState(String headerText, String direction, int priority) { }
+
+    /**
+     * Every sorted column currently shown, in priority order, read in one DOM pass — {@code aria-sort} for the
+     * direction and the (n) badge for the priority. A sorted column with no badge is the single sort (priority 1).
+     * Hidden or clipped headers are included (no visibility wait), unlike {@link #getSortDirection}.
+     */
+    @SuppressWarnings("unchecked")
+    public static List<SortState> readSortState() {
+        Object raw = ((org.openqa.selenium.JavascriptExecutor) DriverManager.getDriver()).executeScript(
+                "return [].slice.call(document.querySelectorAll('div.x-column-header[aria-sort]')).filter(function(h){"
+                + "var s=h.getAttribute('aria-sort');return s==='ascending'||s==='descending';}).map(function(h){"
+                + "var t=h.querySelector('[data-ref=textInnerEl]');var b=t?t.querySelector('small span'):null;"
+                + "var name=t?(t.firstChild?t.firstChild.textContent:t.textContent):'';"
+                // collapse whitespace: the GV grid renders "Voucher  No." (two spaces) for the header the enum calls "Voucher No."
+                + "return [name.replace(/\\s+/g,' ').trim(), h.getAttribute('aria-sort'), b?b.textContent.replace(/[^0-9]/g,''):''];});");
+        List<SortState> out = new java.util.ArrayList<>();
+        for (List<String> row : (List<List<String>>) raw) {
+            out.add(new SortState(row.get(0), row.get(1), row.get(2).isEmpty() ? 1 : Integer.parseInt(row.get(2))));
+        }
+        out.sort(Comparator.comparingInt(SortState::priority));
+        return out;
+    }
+
     public static Optional<String> getSortDirection(IVoucherListColumn column) {
         if (!isColumnCurrentlyVisible(column)) {
             return Optional.empty();
@@ -466,15 +517,84 @@ public final class GridColumnMenu {
         // of expanding the submenu. Hover, then wait for the flyout's own checkbox to render
         // before clicking it.
         ActionUtils.moveToElement(GridColumnMenuItem.COLUMNS.locator());
+        scrollChooserItemIntoView(column);
         WaitUtils.untilVisible(columnsSubmenuCheckbox(column), SHORT_TIMEOUT_SECONDS);
+        String checkedBefore = columnChooserItemState(column);
         SeleniumUtils.clickWithStaleRetry(columnsSubmenuCheckbox(column), WaitType.CLICKABLE,
                 column.headerText() + "_COLUMNS_CHECKBOX");
         JavascriptExecutorUtils.waitForExtJS();
+        String checkedAfter = columnChooserItemState(column);
         closeAnyOpenMenu();
 
+        // Evidence (qaprod, AP "Cheque Label"): the chooser can report a column CHECKED while its header is
+        // display:none, so the single click above UNchecks it instead of showing it. When the chooser's
+        // state before the click already matched the wanted state yet the header was hidden, the click
+        // moved it the wrong way — click once more to realign, logged, and still verify below.
+        boolean wantedChecked = targetVisible;
+        if (checkedBefore.contains("-checked") == wantedChecked && isColumnCurrentlyVisible(column) != targetVisible) {
+            Log.warn("[GridColumnMenu] chooser already showed [{}] as {} while its header was hidden — "
+                    + "the click flipped it the wrong way; clicking once more to realign.",
+                    column.headerText(), wantedChecked ? "checked" : "unchecked");
+            openColumnMenuOnFirstVisibleColumn();
+            ActionUtils.moveToElement(GridColumnMenuItem.COLUMNS.locator());
+            scrollChooserItemIntoView(column);
+            WaitUtils.untilVisible(columnsSubmenuCheckbox(column), SHORT_TIMEOUT_SECONDS);
+            SeleniumUtils.clickWithStaleRetry(columnsSubmenuCheckbox(column), WaitType.CLICKABLE,
+                    column.headerText() + "_COLUMNS_CHECKBOX_REALIGN");
+            JavascriptExecutorUtils.waitForExtJS();
+            checkedAfter = columnChooserItemState(column);
+            closeAnyOpenMenu();
+        }
+
         if (isColumnCurrentlyVisible(column) != targetVisible) {
+            logColumnToggleDiagnostics(column, targetVisible, checkedBefore, checkedAfter);
             throw new IllegalStateException("GridColumnMenu.setColumnVisibility: toggling column ["
                     + column.headerText() + "] to visible=" + targetVisible + " did not take effect.");
+        }
+    }
+
+    /** The Columns chooser lists every column and scrolls — items past the visible part (e.g. Entry Source, the last one) are
+     *  not "visible" until scrolled to. Waits briefly for the item to exist, then scrolls it into view. */
+    private static void scrollChooserItemIntoView(IVoucherListColumn column) {
+        By item = columnsSubmenuCheckbox(column);
+        new org.openqa.selenium.support.ui.WebDriverWait(DriverManager.getDriver(), java.time.Duration.ofSeconds(SHORT_TIMEOUT_SECONDS))
+                .until(d -> !d.findElements(item).isEmpty());
+        ((org.openqa.selenium.JavascriptExecutor) DriverManager.getDriver())
+                .executeScript("arguments[0].scrollIntoView({block:'nearest'});", DriverManager.getDriver().findElement(item));
+    }
+
+    /** Class attribute of the chooser item's row (carries the checked state), or "n/a" if unreadable. */
+    private static String columnChooserItemState(IVoucherListColumn column) {
+        try {
+            List<WebElement> items = DriverManager.getDriver().findElements(By.xpath(
+                    "(//div[contains(concat(' ', normalize-space(@class), ' '), ' x-menu ')][@aria-hidden='false'])[last()]"
+                    + "//span[normalize-space()='" + column.headerText() + "']"
+                    + "/ancestor::div[contains(concat(' ', normalize-space(@class), ' '), ' x-menu-item ')][1]"));
+            return items.isEmpty() ? "n/a"
+                    : items.get(0).getAttribute("class") + " aria-checked=" + items.get(0).getAttribute("aria-checked");
+        } catch (RuntimeException e) {
+            return "n/a";
+        }
+    }
+
+    /** Evidence for a toggle that did not take effect: what the chooser said before/after the click,
+     *  which headers actually rendered, and the header container's scroll geometry — to tell "column
+     *  toggled but not rendered (off-screen/buffered)" apart from "click never changed the model". */
+    private static void logColumnToggleDiagnostics(IVoucherListColumn column, boolean target,
+                                                   String checkedBefore, String checkedAfter) {
+        try {
+            Object geometry = ((org.openqa.selenium.JavascriptExecutor) DriverManager.getDriver()).executeScript(
+                    "var t=arguments[0];"
+                    + "var spans=[].slice.call(document.querySelectorAll('.x-column-header-text-inner')).filter(function(e){return e.textContent.trim().indexOf(t)===0;});"
+                    + "return 'header spans matching=' + spans.length + ' ' + spans.map(function(s){"
+                    + "var h=s.closest('.x-column-header');var r=h.getBoundingClientRect();"
+                    + "return '[class=' + h.className + '; style=' + h.getAttribute('style') + '; rect=' + Math.round(r.left) + ',' + Math.round(r.width)"
+                    + " + '; viewportW=' + window.innerWidth + ']';}).join(' ');",
+                    column.headerText());
+            Log.warn("[GridColumnMenu] toggle of [{}] to visible={} had no visible effect. chooser item class before='{}' after='{}'. {}",
+                    column.headerText(), target, checkedBefore, checkedAfter, geometry);
+        } catch (RuntimeException e) {
+            Log.warn("[GridColumnMenu] toggle diagnostics for [{}] unavailable: {}", column.headerText(), e.toString());
         }
     }
 
@@ -519,6 +639,21 @@ public final class GridColumnMenu {
                     + "(STRING columns) is implemented; DATE_RANGE/NUMBER_RANGE/DROPDOWN_SELECT/"
                     + "CHECKBOX_TOGGLE are deferred.");
         }
+        return applyTextFilter(column, mode, value);
+    }
+
+    /**
+     * Drives the column's text filter flyout ("Contains anywhere..." / "Exact match...") WITHOUT the data-type guard of
+     * {@link #filterByContains}/{@link #filterByExactMatch}: the filter flyout kind is the app's per-column choice (e.g.
+     * Release Status and On Account are text flyouts although our enums call them status/boolean), so the column-filter
+     * utility decides from the live flyout and calls this. Returns {@code false} when the column is hidden or the grid
+     * never showed the filtered result.
+     */
+    public static boolean filterByText(IVoucherListColumn column, FilterMatchMode mode, String value) {
+        return applyTextFilter(column, mode, value);
+    }
+
+    private static boolean applyTextFilter(IVoucherListColumn column, FilterMatchMode mode, String value) {
         if (!isColumnCurrentlyVisible(column)) {
             return false;
         }
@@ -781,15 +916,34 @@ public final class GridColumnMenu {
      *  has been observed to need this, so no speculative extractor override is added ahead of a
      *  real case. */
     public static List<String> getColumnCellValuesOnCurrentPage(IVoucherListColumn column) {
-        String headerId = SeleniumUtils.getAttribute(headerDiv(column), "id", column.headerText() + "_HEADER_ID");
+        // Header id read straight from the DOM (no visibility wait): a shown column laid out beyond the
+        // viewport is clipped, so Selenium reports it not displayed although its header and cells exist.
+        List<WebElement> headers = DriverManager.getDriver().findElements(headerDiv(column));
+        String headerId = headers.isEmpty() ? null : headers.get(0).getAttribute("id");
         if (headerId == null || headerId.isBlank()) {
             throw new IllegalStateException("GridColumnMenu.getColumnCellValuesOnCurrentPage: column ["
                     + column.headerText() + "] header has no id attribute — cannot join to its data cells.");
         }
         By dataCells = By.xpath("//td[@data-columnid='" + headerId + "']");
-        return DriverManager.getDriver().findElements(dataCells).stream()
-                .map(WebElement::getText)
-                .collect(Collectors.toList());
+        // The grid can re-render between findElements and getText (seen live: a filter/refresh store
+        // load landing mid-read) — re-find the cells and read again rather than failing on a stale one.
+        for (int attempt = 1; ; attempt++) {
+            try {
+                return DriverManager.getDriver().findElements(dataCells).stream()
+                        // textContent, not getText(): getText() is "" for cells clipped by the grid viewport
+                        .map(cell -> {
+                            String text = cell.getText();
+                            return text.isEmpty() && cell.getAttribute("textContent") != null
+                                    ? cell.getAttribute("textContent").replaceAll("\\s+", " ").trim() : text;
+                        })
+                        .collect(Collectors.toList());
+            } catch (StaleElementReferenceException e) {
+                if (attempt >= 3) throw e;
+                Log.warn("[GridColumnMenu] getColumnCellValuesOnCurrentPage: grid re-rendered mid-read for [{}] — re-reading (attempt {}/3)",
+                        column.headerText(), attempt + 1);
+                JavascriptExecutorUtils.waitForExtJS();
+            }
+        }
     }
 
     /** Counts, among rows currently rendered on this page, how many have {@code column}'s cell
@@ -903,7 +1057,9 @@ public final class GridColumnMenu {
      * unexercised until this feature; not fixed here, flagged as a follow-up).
      */
     private static By headerDiv(IVoucherListColumn column) {
-        return By.xpath(headerDivXpath(column));
+        // First header with this text that is not display:none — some grids carry two headers with the same
+        // text (AP has two "Reference" columns, one hidden), and the hidden one has no size or location.
+        return By.xpath("(" + headerDivXpath(column) + "[not(contains(@style,'display: none'))])[1]");
     }
 
     private static String headerDivXpath(IVoucherListColumn column) {
@@ -918,7 +1074,9 @@ public final class GridColumnMenu {
      *  ({@code //}) rather than hardcoding the {@code titleEl} hop, matching {@link #sortBadge}'s
      *  existing idiom for reaching into a header's internals. */
     private static By triggerEl(IVoucherListColumn column) {
-        return By.xpath(headerDivXpath(column) + "//div[@data-ref='triggerEl']");
+        // Scoped to the first NON-hidden header with this text (see headerDiv): two headers can share a text
+        // (AP has two "Reference" columns) and the unscoped path found the hidden one's trigger first.
+        return By.xpath("(" + headerDivXpath(column) + "[not(contains(@style,'display: none'))])[1]//div[@data-ref='triggerEl']");
     }
 
     /** The multi-sort priority badge, e.g. {@code <small><span>(1)</span></small>} inside the

@@ -52,4 +52,10 @@ public interface VoucherReportData {
 
     /** Human-readable label for the scenario (e.g. {@code "SELECT_DOCUMENT"}, {@code "FIFO_SETOFF"}). */
     String getScenarioTypeLabel();
+
+    /** Optional: the supporting-document type ({@code AttachmentType} name) this row wants when it is an attachment test. Null = decided by
+     *  configuration ({@code attachment.doctype.*}). A data class overrides it when its Excel/DB/API source carries such a column. */
+    default String getAttachmentDocType() {
+        return null;
+    }
 }

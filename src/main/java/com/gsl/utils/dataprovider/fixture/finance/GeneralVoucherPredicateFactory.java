@@ -153,6 +153,7 @@ public final class GeneralVoucherPredicateFactory {
                 }
             });
 
+            com.gsl.flow.Finance.Operations.Common.VoucherAttachmentFlowSteps.attach(ctx, VoucherDomain.GV, page.attachmentPanel(), data);   // only in a test tagged AppFeature.ATTACHMENT
             VoucherSaveFlowSteps.clickSave(ctx, () -> saveStartTimeRef[0] = LocalDateTime.now(), () -> {
                 DocumentPopup popup = page.clickSave();
                 com.gsl.reports.StepSummaryBuffer.record("Save clicked at <b>"
@@ -178,7 +179,8 @@ public final class GeneralVoucherPredicateFactory {
                 // db.available=no: the voucher is read back through the API instead of the database. validation.nodb.mode=SKIP reports the
                 // DB-derived checks as skipped; API (default) compares what the test entered with what the application now holds.
                 // validation.api.enabled=no skips the read-back altogether.
-                if (com.gsl.validation.ValidationSwitches.run(com.gsl.validation.ValidationSwitches.Area.API))
+                if (com.gsl.validation.ValidationSwitches.run(com.gsl.validation.ValidationSwitches.Area.API)
+                        && !com.gsl.validation.ValidationSwitches.auditOnly())
                 VoucherSaveFlowSteps.softStep(ctx, "API Validation", com.gsl.validation.CombinedValidationError.Kind.DATABASE, () -> {
                     if (com.gsl.database.DbAvailability.noDbValidation() != com.gsl.database.DbAvailability.NoDbValidation.API) {
                         com.gsl.reports.ExtentLogger.skip("Validation skipped — db.available=no and validation.nodb.mode=SKIP");
@@ -199,6 +201,7 @@ public final class GeneralVoucherPredicateFactory {
                 });
                 // The audit trail (aud2_*) is read through the Audit API instead of the database.
                 if (com.gsl.validation.ValidationSwitches.run(com.gsl.validation.ValidationSwitches.Area.API)
+                        && com.gsl.validation.ValidationSwitches.auditEnabled()
                         && com.gsl.database.DbAvailability.noDbValidation() == com.gsl.database.DbAvailability.NoDbValidation.API)
                 VoucherSaveFlowSteps.softStep(ctx, "API Audit Validation", com.gsl.validation.CombinedValidationError.Kind.DATABASE, () -> {
                     var api = com.gsl.validation.api.NoDbApiSession.current();
@@ -216,6 +219,8 @@ public final class GeneralVoucherPredicateFactory {
                             + ctx.docNo + "</b>");
                 });
             } else if (com.gsl.validation.ValidationSwitches.run(com.gsl.validation.ValidationSwitches.Area.DB)) {
+            // The hand-written Level 1-4 checks are not audit checks; an audit-only run keeps just the snapshot validation below.
+            if (!com.gsl.validation.ValidationSwitches.auditOnly())
             VoucherSaveFlowSteps.databaseValidation(ctx, docNo -> {
                 new GeneralVoucherDbValidator().validate(data, docNo, saveStartTimeRef[0]);
                 int detailRows = data.getExpenseIncomeDetailList() == null ? 0 : data.getExpenseIncomeDetailList().size();
@@ -252,6 +257,7 @@ public final class GeneralVoucherPredicateFactory {
 
             }
 
+            com.gsl.flow.Finance.Operations.Common.VoucherAttachmentFlowSteps.verifyStored(ctx, VoucherDomain.GV);   // no-op unless an attachment was uploaded
             VoucherSaveFlowSteps.finalizeAsserts(ctx, () ->
                     com.gsl.reports.StepSummaryBuffer.record(
                             "All soft assertions passed — Document No <b>" + ctx.docNo + "</b> finalized"));

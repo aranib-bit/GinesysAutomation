@@ -76,6 +76,16 @@ public final class ConfigFactory {
         return ConfigCache.getOrCreate(ReportConfig.class);
     }
 
+    /** Returns the shared {@link AttachmentConfig} instance. */
+    public static AttachmentConfig getAttachmentConfig() {
+        return ConfigCache.getOrCreate(AttachmentConfig.class);
+    }
+
+    /** Returns the shared {@link StorageConfig} instance (cloud-storage attachment validation). */
+    public static StorageConfig getStorageConfig() {
+        return ConfigCache.getOrCreate(StorageConfig.class);
+    }
+
     /** Returns the shared {@link RemoteLogConfig} instance. */
     public static RemoteLogConfig getRemoteLogConfig() {
         return ConfigCache.getOrCreate(RemoteLogConfig.class);

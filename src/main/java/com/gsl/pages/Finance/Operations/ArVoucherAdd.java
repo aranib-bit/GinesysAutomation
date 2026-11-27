@@ -28,6 +28,13 @@ public class ArVoucherAdd implements CashBankParent, VerifiablePage {
     private final ARVoucherDocumentInformation  arVoucherDocumentInformation;
     private final ARVoucherSubLedgerInformation arVoucherSubLedgerInformation;
     private final ARVoucherFooter               arVoucherFooter;
+    private final com.gsl.pages.pagecomponent.Finance.Operations.Common.VoucherAttachmentPanel attachmentPanel =
+            new com.gsl.pages.pagecomponent.Finance.Operations.Common.VoucherAttachmentPanel(com.gsl.enums.VoucherDomain.AR);
+
+    /** Header paperclip "Upload File" panel (generic attachment component, composition). */
+    public com.gsl.pages.pagecomponent.Finance.Operations.Common.VoucherAttachmentPanel attachmentPanel() {
+        return attachmentPanel;
+    }
 
     public ArVoucherAdd() {
         com.gsl.validation.ui.UiStyleScope.set(VoucherDomain.AR);   // style baseline: Common + AR sheet

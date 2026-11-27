@@ -136,7 +136,7 @@ public final class ApiVoucherSupport {
     public static DocNumberSchemeEntry pickDocScheme(List<DocNumberSchemeEntry> schemes, String voucherLabel, List<String> log, String menuShortcode, Owner owner) {
         String name;
         try {
-            name = com.gsl.api.integration.VoucherDocSchemeSupport.resolveSchemeName(menuShortcode, owner.siteCode(), owner.empCode());
+            name = com.gsl.api.integration.VoucherDocSchemeSupport.resolveSchemeNameClaimed(menuShortcode, owner.siteCode(), owner.empCode());
         } catch (IllegalStateException e) {
             throw new SkipException("Skipped due to lack of data: no " + voucherLabel + " doc scheme can still generate a number (" + e.getMessage() + ").");
         }

@@ -3,6 +3,7 @@ package com.tests.Finance.Operations.Vouchers;
 import com.gsl.annotations.ApiFlow;
 import com.gsl.annotations.FrameworkAnnotation;
 import com.gsl.annotations.TestCaseId;
+import com.gsl.enums.AppFeature;
 import com.gsl.api.model.generalvoucher.GeneralVoucherRootView;
 import com.gsl.database.DatabaseManager;
 import com.gsl.database.DbAvailability;
@@ -85,7 +86,7 @@ import java.util.Map;
 @ApiFlow(FinanceApiPattern.GENERAL_VOUCHER)
 public class DeleteGeneralVoucher extends WebTest {
 
-    @FrameworkAnnotation(value = TestAuthor.ARANI, module = MainModuleType.FINANCE, subModule = "FinanceGenVoucher", operation = AppOperation.DELETE)
+    @FrameworkAnnotation(value = TestAuthor.ARANI, module = MainModuleType.FINANCE, subModule = "FinanceGenVoucher", operation = AppOperation.DELETE, features = AppFeature.AUDIT)
     @TestCaseId("FIN-GV-DELETE")
     @Test(description = "Delete an existing General Voucher from the List Page",
             dataProvider = "FinanceGeneralVoucherData", dataProviderClass = MergedFinGeneralVoucherDataSupplier.class)
@@ -363,6 +364,7 @@ public class DeleteGeneralVoucher extends WebTest {
         // Closes that gap explicitly: the UI's "Deleted Successfully" Result dialog is a claim,
         // not proof, that the live row was actually removed.
         StepExecutor.step(noDb ? "API Validation — Voucher Removed" : "Database Validation — Live Row Removed", () -> {
+            if (com.gsl.validation.ValidationSwitches.skipNonAudit()) return;
             if (noDb) {
                 if (!apiValidation) {
                     com.gsl.reports.ExtentLogger.skip("Validation skipped — db.available=no and validation.nodb.mode=SKIP");
@@ -393,7 +395,7 @@ public class DeleteGeneralVoucher extends WebTest {
                     + testData.getExistingVoucherNo() + " no longer present");
         });
 
-        if (noDb && apiValidation) {
+        if (noDb && apiValidation && com.gsl.validation.ValidationSwitches.auditEnabled()) {
             StepExecutor.step("API Audit Validation", () -> {
                 var before = AuditApiReader.before();
                 if (before == null) {
@@ -416,6 +418,10 @@ public class DeleteGeneralVoucher extends WebTest {
         // validates that aud2_finvchmain recorded a DELETE row whose captured state matches what
         // the record held immediately before deletion.
         StepExecutor.step("Database Validation — Audit Trail", () -> {
+            if (!com.gsl.validation.ValidationSwitches.auditEnabled()) {
+                com.gsl.reports.ExtentLogger.skip("Audit validation skipped — validation.audit.enabled=no");
+                return;
+            }
             if (!noDb && !com.gsl.validation.ValidationSwitches.run(com.gsl.validation.ValidationSwitches.Area.DB)) {
                 com.gsl.reports.ExtentLogger.skip("DB validation skipped — validation.db.enabled=no");
                 return;
@@ -461,6 +467,7 @@ public class DeleteGeneralVoucher extends WebTest {
         // vchcode/entcode/entcode, all resolved via VoucherDocumentContextResolver/SnapshotService's
         // fk-scoped capture) were ALSO actually removed, not just finvchmain.
         StepExecutor.step("Database Validation — Full Table Deletion (finvchdet/finpost/fincosttag)", () -> {
+            if (com.gsl.validation.ValidationSwitches.skipNonAudit()) return;
             if (!noDb && !com.gsl.validation.ValidationSwitches.run(com.gsl.validation.ValidationSwitches.Area.DB)) {
                 com.gsl.reports.ExtentLogger.skip("DB validation skipped — validation.db.enabled=no");
                 return;

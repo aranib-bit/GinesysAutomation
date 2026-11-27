@@ -48,6 +48,37 @@ public class ApVoucherFixtureFactory {
                         scenario == ApVoucherScenarioType.ADVANCE_NO_TDS
                                 || scenario == ApVoucherScenarioType.ADVANCE_WITH_TDS;
 
+                // Attachment test (AppFeature.ATTACHMENT): exactly one scenario, the same ADVANCE_NO_TDS data the advance test uses.
+                case "createApVoucherAdvanceAttachment" ->
+                        scenario == ApVoucherScenarioType.ADVANCE_NO_TDS;
+
+                // API run mode (WebAPI): the same ADVANCE_NO_TDS data object, executed by posting a request instead of filling the form
+                // (ApVoucherApiTest). Further API scenarios are added here, one case each, as their mapping is built.
+                case "createApVoucherAdvanceNoTdsViaApi" ->
+                        scenario == ApVoucherScenarioType.ADVANCE_NO_TDS;
+                case "createApVoucherAdvanceTdsViaApi" ->
+                        scenario == ApVoucherScenarioType.ADVANCE_WITH_TDS;
+                case "createApVoucherSelectDocumentViaApi" ->
+                        scenario == ApVoucherScenarioType.DOC_SELECT_DOCUMENT;
+                case "createApVoucherFifoViaApi" ->
+                        scenario == ApVoucherScenarioType.DOC_FIFO;
+                case "createApVoucherRefSitewiseFifoViaApi" ->
+                        scenario == ApVoucherScenarioType.DOC_REFERENCE_SITEWISE_FIFO;
+                // The API twin of createApVoucherNegativeBoundary: the same scenarios, so every UI row has an API row (some skip with the reason).
+                case "createApVoucherNegativeBoundaryViaApi" ->
+                        scenario == ApVoucherScenarioType.NEG_BLANK_CASHBANK
+                                || scenario == ApVoucherScenarioType.NEG_BLANK_SUBLEDGER
+                                || scenario == ApVoucherScenarioType.NEG_BLANK_SUBLEDGER_RECOVER
+                                || scenario == ApVoucherScenarioType.NEG_EXTINCT_VENDOR_NOT_OFFERED
+                                || scenario == ApVoucherScenarioType.BLANK_REFERENCE_ALLOWED
+                                || scenario == ApVoucherScenarioType.NEG_DOC_SCHEME_EXHAUSTED
+                                || scenario == ApVoucherScenarioType.BOUND_AMOUNT_MIN_VALID
+                                || scenario == ApVoucherScenarioType.BOUND_AMOUNT_MIN_INVALID
+                                || scenario == ApVoucherScenarioType.NEG_BLANK_CASHBANK_ADD_ROW
+                                || scenario == ApVoucherScenarioType.NEG_BLANK_CASHBANK_ADD_ROW_RECOVER
+                                || scenario == ApVoucherScenarioType.DOC_AMOUNT_NOT_ADJUSTED_INVALID
+                                || scenario == ApVoucherScenarioType.DOC_AMOUNT_READ_ONLY;
+
                 case "createApVoucherDocumentPayment" ->
                         scenario == ApVoucherScenarioType.DOC_SELECT_DOCUMENT
                                 || scenario == ApVoucherScenarioType.DOC_FIFO

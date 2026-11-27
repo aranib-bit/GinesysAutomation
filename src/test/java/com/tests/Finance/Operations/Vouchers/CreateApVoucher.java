@@ -4,6 +4,7 @@ import com.gsl.annotations.ApiFlow;
 import com.gsl.annotations.FrameworkAnnotation;
 import com.gsl.annotations.TestCaseId;
 import com.gsl.driver.DriverManager;
+import com.gsl.enums.AppFeature;
 import com.gsl.enums.AppOperation;
 import com.gsl.enums.TestAuthor;
 import com.gsl.pages.enums.topmenucomponent.MainModuleType;
@@ -37,6 +38,20 @@ public class CreateApVoucher extends WebTest {
      * SelectDocument and FIFO are never present.
      * TDS & Net Payable section is filled when tdsProvided = true.
      */
+    /**
+     * Attachment test (AppFeature.ATTACHMENT): runs ONE advance-payment scenario through the same flow as
+     * {@link #createApVoucherAdvancePayment}, with the optional "Attach File" / "Attachment Storage Validation" steps switched on by the tag.
+     */
+    @FrameworkAnnotation(value = TestAuthor.ARANI, module = MainModuleType.FINANCE, subModule = "FinanceAPVoucher", operation = AppOperation.ADD,
+            features = AppFeature.ATTACHMENT)
+    @TestCaseId("FIN-AP-ADD-ATTACH")
+    @Test(description = "Create AP Voucher - Advance Payment with a document attachment",
+            dataProvider = "FinanceApVoucherData",
+            dataProviderClass = MergedFinApVoucherDataSupplier.class)
+    public void createApVoucherAdvanceAttachment(UserCredential user, MergedFinanceApVoucherData data) {
+        createApVoucherAdvancePayment(user, data);
+    }
+
     @FrameworkAnnotation(value = TestAuthor.ARANI, module = MainModuleType.FINANCE, subModule = "FinanceAPVoucher", operation = AppOperation.ADD)
     @TestCaseId("FIN-AP-ADD-ADV")
     @Test(description = "Create AP Voucher – Advance Payment",

@@ -63,6 +63,13 @@ public class TdsMasterService {
      * @throws SkipException when the environment lacks what a master needs (no agency class, no matching ledger, a mandatory user-defined field)
      */
     public int ensureSections(long sourceCode, int wanted, String preferredType) {
+        // N parallel tests share one set of sections: the first creates the missing ones, the others wait, re-read the list inside the claim and find
+        // nothing missing, instead of each creating its own (duplicate) sections.
+        return com.gsl.database.reservation.DataClaims.withClaim(com.gsl.database.reservation.DataClaims.Namespace.MD, "tds-sections:" + sourceCode, 180,
+                () -> ensureSectionsLocked(sourceCode, wanted, preferredType));
+    }
+
+    private int ensureSectionsLocked(long sourceCode, int wanted, String preferredType) {
         String preferred = typeOf(preferredType);
         List<TdsSectionItem> active = client.listSections(context).stream().filter(s -> LIST_NOT_EXTINCT.equalsIgnoreCase(s.getExtinct())).toList();
         boolean needPreferred = preferred != null && active.stream().noneMatch(s -> preferred.equalsIgnoreCase(s.getType()));

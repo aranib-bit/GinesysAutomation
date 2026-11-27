@@ -247,7 +247,12 @@ public class ApiApVoucherDataSource extends DbApVoucherDataSource {
      */
     private static SubLedgerLookupResult extinctVendorAsSubLedger(ApiSessionBundle session, ApiVoucherSupport.Owner owner, List<String> log) {
         VendorApiClient vc = session.getVendorApiClient();
-        VendorApiClient.Vendor extinct = vc.fetchVendors(owner.siteCode(), owner.ouCode(), owner.workDate()).stream()
+        VendorApiClient.Vendor extinct;
+        // One throw-away extinct vendor for N parallel tests: wait for the claim, re-check inside it, create only when still none exists. (Until it is
+        // marked extinct the new vendor is active, so the whole create-and-mark runs inside the claim.)
+        try (com.gsl.database.reservation.DataClaims.Hold extinctClaim = com.gsl.database.reservation.DataClaims.hold(
+                com.gsl.database.reservation.DataClaims.Namespace.MD, "extinct-vendor", 240)) {
+        extinct = vc.fetchVendors(owner.siteCode(), owner.ouCode(), owner.workDate()).stream()
                 .filter(VendorApiClient.Vendor::extinct).findFirst().orElse(null);
         if (extinct == null) {
             VendorApiClient.EnvCodes env = vc.fetchEnvCodesFromExistingVendor(owner.siteCode(), owner.ouCode(), owner.workDate());
@@ -263,6 +268,7 @@ public class ApiApVoucherDataSource extends DbApVoucherDataSource {
             vc.setExtinct(created.code(), true);
             ExtinctPartyFilter.invalidate();
             extinct = waitForVendor(vc, owner, v -> v.code() == created.code() && v.extinct(), "to show isextinct=Yes");
+        }
         }
         java.util.Map<String, Object> record = vc.fetchVendorRecord(extinct.code());
         log.add("  Extinct vendor: '" + extinct.name() + "' (slid=" + extinct.slId() + ", slcode=" + extinct.code() + ")");
@@ -335,6 +341,10 @@ public class ApiApVoucherDataSource extends DbApVoucherDataSource {
         for (SubLedgerLookupResult sl : classScoped) {
             if (out.size() >= need) break;
             if (!tdsVendorBySlCode.containsKey(sl.getSlCode())) continue;
+            // The API request mapper only accepts a sub-ledger the LOOKUP flags TDS-applicable (tdsApp=YES). The Vendor master and the lookup can
+            // disagree (run 20261117_141827: AARUCHI FASHIONS is TDS in the master but tdsApp=NO in the lookup, so the advance-with-TDS test skipped
+            // on every run); choosing only parties both agree on lets the test actually run.
+            if (!sl.isTdsApplicable()) continue;
             if (opts.getTdsNatureMode() != null) {
                 List<VendorApiClient.TdsNature> natures = vendorClient.fetchVendorTds(sl.getSlCode()).natures();
                 if (!matchesNatureMode(opts, natures)) continue;

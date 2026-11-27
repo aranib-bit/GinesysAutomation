@@ -8,17 +8,23 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
-import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Picks cheque leaves through the Finance API's cheque lookup — the {@code db.available=no} counterpart of the {@code finchqdet} reads in
  * {@link ChequeInstrumentResolver}. The lookup lists a bank GL's <em>usable</em> leaves, but keeps listing a leaf until some voucher holds
  * it, and the application treats a leaf held by ANY voucher — Unposted included — as "already in use". So every leaf handed out here is
- * claimed for the life of the JVM: two rows (or a source voucher and a later edit) never receive the same leaf.
+ * claimed: two rows (or a source voucher and a later edit) never receive the same leaf.
+ *
+ * <p>The claim is the shared {@code CHQ:<glcode>:<chqno>} key of {@link com.gsl.database.DocumentReservationRegistry} - the same one the database path
+ * ({@link ChequeInstrumentResolver}) uses, so a leaf taken through either path is invisible to the other, and (through the registry's cross-JVM layer) to
+ * another run. It is given back by the owning test's {@code releaseCurrentThread}; a saved voucher consumes the leaf on the server, so the lookup then no
+ * longer lists it.
  */
 public final class ApiChequeResolver {
 
-    private static final Set<String> CLAIMED = ConcurrentHashMap.newKeySet();
+    private static String key(long bankGlCode, String chequeNumber) {
+        return "CHQ:" + bankGlCode + ":" + chequeNumber;
+    }
 
     private ApiChequeResolver() {}
 
@@ -29,7 +35,7 @@ public final class ApiChequeResolver {
         for (ChequeLookupResult c : all) {
             if (c.getChequeNumber() == null || exclude.contains(c.getChequeNumber())) continue;
             if (c.getChequeStatus() != null && c.getChequeStatus().matches("(?i).*(used|cancel|stop|issued|clear|bounce).*")) continue;
-            if (CLAIMED.add(bankGlCode + "|" + c.getChequeNumber())) return Optional.of(c);
+            if (com.gsl.database.DocumentReservationRegistry.tryReserve(key(bankGlCode, c.getChequeNumber()))) return Optional.of(c);
         }
         return Optional.empty();
     }
@@ -43,7 +49,12 @@ public final class ApiChequeResolver {
     public static boolean ensureLeaves(GeneralVoucherApiClient api, long bankGlCode, long ownerSiteCode, long empCode, String workDate) {
         if (hasUnclaimed(api, bankGlCode, workDate)) return true;
         try {
-            new com.gsl.api.service.ChequeBookService(api.chequeBooks()).createFreeChequeBook(bankGlCode, ownerSiteCode, empCode, workDate);
+            // One cheque book per bank for N threads: the first creates, the others wait and find the new leaves (re-check inside the claim).
+            com.gsl.database.reservation.DataClaims.withClaim(com.gsl.database.reservation.DataClaims.Namespace.MD, "cheque-book:" + bankGlCode, 90, () -> {
+                if (!hasUnclaimed(api, bankGlCode, workDate)) {
+                    new com.gsl.api.service.ChequeBookService(api.chequeBooks()).createFreeChequeBook(bankGlCode, ownerSiteCode, empCode, workDate);
+                }
+            });
         } catch (RuntimeException e) {
             Log.warn("[ApiChequeResolver] Cheque book backfill failed for glcode={}: {}", bankGlCode, e.getMessage());
             return false;
@@ -64,7 +75,9 @@ public final class ApiChequeResolver {
     /** True when at least one leaf of {@code bankGlCode} could still be claimed; claims nothing. */
     public static boolean hasUnclaimed(GeneralVoucherApiClient api, long bankGlCode, String workDate) {
         List<ChequeLookupResult> all = api.fetchCheques(bankGlCode, workDate);
-        return all != null && all.stream().anyMatch(c -> c.getChequeNumber() != null && !CLAIMED.contains(bankGlCode + "|" + c.getChequeNumber()));
+        return all != null && all.stream().anyMatch(c -> c.getChequeNumber() != null
+                && !com.gsl.database.DocumentReservationRegistry.currentReservations().contains(key(bankGlCode, c.getChequeNumber()))
+                && !com.gsl.database.reservation.FileClaimStore.heldByOtherJvm("DOC", key(bankGlCode, c.getChequeNumber())));
     }
 
     /**

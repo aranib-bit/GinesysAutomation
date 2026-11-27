@@ -57,6 +57,12 @@ public final class ReferenceSiteAmountRegistry {
             return curr;
         });
 
+        if (succeeded[0] && !com.gsl.database.reservation.FileClaimStore.reserveAmount(key, amount, pendingAmount)) {
+            // another JVM already holds part of the pending: undo the in-memory add
+            RESERVED.computeIfPresent(key, (k, v) -> v.subtract(amount).max(BigDecimal.ZERO));
+            Log.warn("[RefSiteAmtReg] Ceiling breached across JVMs for key '{}' - requested={}, pending={}.", key, amount, pendingAmount);
+            return false;
+        }
         if (succeeded[0]) {
             THREAD_RESERVATIONS.get().merge(key, amount, BigDecimal::add);
             Log.debug("[RefSiteAmtReg] Thread '{}' reserved {} for key '{}'.",
@@ -75,13 +81,22 @@ public final class ReferenceSiteAmountRegistry {
     public static void releaseCurrentThread() {
         Map<String, BigDecimal> mine = THREAD_RESERVATIONS.get();
         if (!mine.isEmpty()) {
-            mine.forEach((key, amount) ->
-                RESERVED.computeIfPresent(key, (k, v) -> v.subtract(amount).max(BigDecimal.ZERO)));
+            mine.forEach((key, amount) -> {
+                RESERVED.computeIfPresent(key, (k, v) -> v.subtract(amount).max(BigDecimal.ZERO));
+                com.gsl.database.reservation.FileClaimStore.releaseAmount(key, amount);
+            });
             Log.debug("[RefSiteAmtReg] Thread '{}' released {} reservation(s): {}",
                     Thread.currentThread().getName(), mine.size(), mine.keySet());
             mine.clear();
         }
         THREAD_RESERVATIONS.remove();
+    }
+
+    /** What the current thread holds right now ({@code key=amount}), for the report's "Reserved data" table. */
+    public static java.util.List<String> heldByCurrentThread() {
+        java.util.List<String> out = new java.util.ArrayList<>();
+        THREAD_RESERVATIONS.get().forEach((k, v) -> out.add(k + " = " + v.toPlainString()));
+        return out;
     }
 
     /** Returns an unmodifiable snapshot of all currently reserved keys and amounts. */

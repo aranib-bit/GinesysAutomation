@@ -56,6 +56,12 @@ public final class ApVoucherUiSpec implements VoucherUiSpec {
         return documentInformation.validateOnAccountUi(level);
     }
 
+    /** Business rule: the Date field is disabled when an AP Voucher is opened for edit. */
+    @Override
+    public UiFieldState dateStateOnEdit(UiFieldState requested) {
+        return UiFieldState.DISABLED;
+    }
+
     /** Marks a shared column as user-optional for this voucher (the column menu can hide it). */
     record UserColumn(IVoucherGridColumnHeader delegate) implements IVoucherGridColumnHeader {
         @Override public String columnIdXPath() { return delegate.columnIdXPath(); }

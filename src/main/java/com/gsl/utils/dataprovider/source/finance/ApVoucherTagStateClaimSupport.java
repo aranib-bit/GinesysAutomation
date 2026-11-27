@@ -72,11 +72,34 @@ public final class ApVoucherTagStateClaimSupport {
         List<FinVchMain> candidates = jdbi.withHandle(handle ->
                 handle.createQuery(sql).mapToBean(FinVchMain.class).list());
 
+        com.gsl.utils.dataprovider.source.finance.common.AccountingPeriodCache periodCache =
+                new com.gsl.utils.dataprovider.source.finance.common.AccountingPeriodCache();
         for (FinVchMain header : candidates) {
+            if (!eligible(jdbi, header, periodCache)) continue;
             if (!DocumentReservationRegistry.tryReserve(String.valueOf(header.getVchcode()))) continue;
             return Optional.of(header);
         }
         return Optional.empty();
+    }
+
+    /**
+     * The central edit rules' claim check for an AP voucher (com.gsl.rules.edit.finance.VoucherEditRules): its own accounting year and
+     * finance month must be open, and it must not be bank-reconciled - the shared tests un-post a Posted AP voucher through the API first
+     * and the application refuses that for a reconciled voucher or in a closed month. Public so the payment-info claim applies the same check.
+     */
+    public static boolean eligible(Jdbi jdbi, FinVchMain header,
+                                   com.gsl.utils.dataprovider.source.finance.common.AccountingPeriodCache periodCache) {
+        com.gsl.rules.edit.finance.VoucherEditFacts facts = com.gsl.rules.edit.finance.VoucherEditFactsReader.read(
+                jdbi, com.gsl.enums.VoucherDomain.AP, header, periodCache, com.gsl.enums.PeriodDomain.FINANCE);
+        java.util.Optional<com.gsl.rules.edit.Verdict> block = com.gsl.rules.edit.finance.VoucherEditRules
+                .forPage(com.gsl.enums.VoucherDomain.AP)
+                .firstBlock(com.gsl.rules.edit.EditAction.CLAIM_FOR_EDIT, facts, com.gsl.rules.edit.finance.EditProposal.none());
+        if (block.isPresent()) {
+            Log.info("[AP-Claim] Skipping vchcode={} - central rule {} ({}): {}", header.getVchcode(), block.get().ruleId(),
+                    block.get().layer(), block.get().message());
+            return false;
+        }
+        return true;
     }
 
     /**

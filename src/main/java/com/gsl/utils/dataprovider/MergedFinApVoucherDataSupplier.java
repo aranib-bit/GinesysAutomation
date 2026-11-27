@@ -78,6 +78,15 @@ public class MergedFinApVoucherDataSupplier {
         };
     }
 
+    /** The API source for an API twin of Revert or Delete, or null for any other method. */
+    private static TestDataSource<MergedFinanceApVoucherData> apiLifecycleTwin(String methodName, String xmlGroupParam) {
+        return switch (methodName) {
+            case "revertApVoucherViaApi" -> new ApiApVoucherLifecycleDataSource(xmlGroupParam, "REVERT");
+            case "deleteApVoucherViaApi" -> new ApiApVoucherLifecycleDataSource(xmlGroupParam, "DELETE");
+            default -> null;
+        };
+    }
+
     @DataSupplier(name = "FinanceApVoucherData", flatMap = true, runInParallel = true)
     public StreamEx<Object[]> dataSupplier(Method method, ITestContext context) {
         String source = ConfigFactory.getConfig().testDataSource();
@@ -95,25 +104,28 @@ public class MergedFinApVoucherDataSupplier {
         String xmlGroupParam = context.getCurrentXmlTest().getParameter("apv.group");
         String xmlTagParam   = context.getCurrentXmlTest().getParameter("apv.tag");
 
-        TestDataSource<MergedFinanceApVoucherData> loader =
+        // The API twins of Revert/Delete always run on a voucher the API source created for them, whatever testdata.source says: the DB/Excel
+        // lifecycle sources claim live vouchers that the UI rows of the same run need.
+        TestDataSource<MergedFinanceApVoucherData> twin = apiLifecycleTwin(method.getName(), xmlGroupParam);
+        TestDataSource<MergedFinanceApVoucherData> loader = twin != null ? twin :
                 sourceMode == TestDataSourceMode.API
                         ? switch (method.getName()) {
                             case "revertApVoucher" -> new ApiApVoucherLifecycleDataSource(xmlGroupParam, "REVERT");
                             case "deleteApVoucher" -> new ApiApVoucherLifecycleDataSource(xmlGroupParam, "DELETE");
-                            case "editApVoucherHeader" -> new ApiApVoucherLifecycleDataSource(xmlGroupParam, "EDIT");
+                            case "editApVoucherHeader", "editApVoucherAttachment" -> new ApiApVoucherLifecycleDataSource(xmlGroupParam, "EDIT");
                             default -> new ApiApVoucherDataSource(xmlGroupParam, xmlTagParam);
                           }
                 : sourceMode == TestDataSourceMode.DB
                         ? switch (method.getName()) {
                             case "revertApVoucher" -> new DbApVoucherRevertDataSource(xmlGroupParam, xmlTagParam);
                             case "deleteApVoucher" -> new DbApVoucherDeleteDataSource(xmlGroupParam);
-                            case "editApVoucherHeader" -> new DbApVoucherEditDataSource(xmlGroupParam);
+                            case "editApVoucherHeader", "editApVoucherAttachment" -> new DbApVoucherEditDataSource(xmlGroupParam);
                             default -> new DbApVoucherDataSource(xmlGroupParam, xmlTagParam);
                           }
                         : switch (method.getName()) {
                             case "revertApVoucher" -> new ExcelApVoucherRevertDataSource();
                             case "deleteApVoucher" -> new ExcelApVoucherDeleteDataSource();
-                            case "editApVoucherHeader" -> new ExcelApVoucherEditDataSource();
+                            case "editApVoucherHeader", "editApVoucherAttachment" -> new ExcelApVoucherEditDataSource();
                             default -> new ExcelApVoucherDataSource();
                           };
 
@@ -124,7 +136,9 @@ public class MergedFinApVoucherDataSupplier {
                     scenarios.size(), method.getName());
 
             // null credential → WebTest.setUp() acquires from UserPool (blocking)
-            return StreamEx.of(scenarios).map(data -> new Object[]{null, data});
+            return StreamEx.of(scenarios)
+                    .filter(data -> ApiRowFilter.selected(method.getName(), data.getInvocationIndex()))
+                    .map(data -> new Object[]{null, data});
 
         } catch (org.testng.SkipException se) {
             throw se;

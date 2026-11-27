@@ -29,4 +29,9 @@ public interface IVoucherListColumn extends IVoucherGridColumnHeader {
      * its live position via {@code GridColumnMenu.getColumnPosition} instead.
      */
     boolean mandatory();
+
+    /** The checkbox choices of this column's filter flyout, or {@code null} when it is not a checkbox-list column. */
+    default Class<? extends com.gsl.utils.list.FilterChoice> choices() {
+        return null;
+    }
 }

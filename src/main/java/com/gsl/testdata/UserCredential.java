@@ -42,4 +42,15 @@ public record UserCredential(
     public boolean isShared() {
         return types.size() > 1;
     }
+
+    /**
+     * Never includes the password: a record's generated {@code toString()} prints every component, which would put the
+     * password into any log line, exception message, report parameter or assertion message that formats this object.
+     * The username is kept because it is the account's identity in pool diagnostics.
+     */
+    @Override
+    public String toString() {
+        return "UserCredential{username=" + username + ", password=<redacted>, types=" + types
+                + ", loginType=" + loginType + ", executionSet=" + executionSet + ", groupId=" + groupId + "}";
+    }
 }

@@ -349,7 +349,8 @@ public abstract class ApiClient {
             throw new ApiException("Call to " + endpoint + " failed with HTTP " + status
                     + (body == null || body.isBlank() ? "" : ": " + truncate(body, ERROR_BODY_MAX_CHARS)), status);
         }
-        Boolean success = response.jsonPath().get("success");
+        // Streamed top-level read: the body can be ~11 MB and the old jsonPath() parse of it per call dominated parallel runs.
+        Boolean success = ApiEnvelope.topLevelSuccess(response.getBody().asString());
         if (Boolean.FALSE.equals(success)) {
             String error = response.jsonPath().getString("error");
             ReportLogger.networkError("[ApiClient] {} -> success=false, error={}", endpoint, error);

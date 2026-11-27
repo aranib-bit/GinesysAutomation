@@ -1,7 +1,8 @@
 package com.gsl.utils.dataprovider.fixture.finance;
 
 import com.gsl.pages.enums.Finance.Operations.Common.CommonVoucherListColumn;
-import com.gsl.pages.pagecomponent.Finance.Operations.Common.GridColumnMenu;
+import com.gsl.pages.pagecomponent.Finance.Operations.Common.columnfilter.ListColumnOperations;
+import com.gsl.utils.list.ColumnOperation;
 import com.gsl.pages.pagecomponent.Finance.Operations.Common.VoucherListPageBase;
 import com.gsl.reports.StepExecutor;
 
@@ -41,13 +42,13 @@ public enum DocumentSearchStrategy {
 
     /** Filters the grid to an exact match on Voucher No. — fastest tier. */
     EXACT_MATCH((page, documentNumber) -> StepExecutor.call("Select via Exact-Match Filter", () ->
-            GridColumnMenu.filterByExactMatch(CommonVoucherListColumn.VOUCHER_NO, documentNumber)
+            ListColumnOperations.apply(CommonVoucherListColumn.VOUCHER_NO, ColumnOperation.exact(documentNumber)).success()
                     && page.getMainGrid().selectDocumentIfPresentOnCurrentPage(documentNumber))),
 
     /** Filters the grid via "Contains anywhere..." on Voucher No. — broader net than exact-match,
      *  still filter-based and fast. */
     PARTIAL_MATCH((page, documentNumber) -> StepExecutor.call("Select via Partial-Match Filter", () ->
-            GridColumnMenu.filterByContains(CommonVoucherListColumn.VOUCHER_NO, documentNumber)
+            ListColumnOperations.apply(CommonVoucherListColumn.VOUCHER_NO, ColumnOperation.contains(documentNumber)).success()
                     && page.getMainGrid().selectDocumentIfPresentOnCurrentPage(documentNumber))),
 
     /** Full page-by-page traversal — the existing, proven fallback if both filter tiers fail. */

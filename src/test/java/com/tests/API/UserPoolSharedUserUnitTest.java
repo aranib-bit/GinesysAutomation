@@ -106,6 +106,20 @@ public class UserPoolSharedUserUnitTest {
     }
 
     @Test
+    public void aHeldAccountIsListedWithItsLabelAndGoneAfterRelease() {
+        UserPool.initialize(List.of(user("api1", UserType.UI, UserType.WEBAPI), user("free", UserType.UI)));
+        UserCredential held = UserPool.acquireSet1User(UserType.WEBAPI, "createApVoucherViaApi");
+        assertEquals(UserPool.holdersByUsername().get("api1"), "createApVoucherViaApi");
+        assertFalse(UserPool.holdersByUsername().containsKey("free"));
+        UserPool.updateHolderLabel("api1", "[FIN-AP-API-ADD-ADV-NOTDS-01] Create AP Voucher");
+        assertEquals(UserPool.holdersByUsername().get("api1"), "[FIN-AP-API-ADD-ADV-NOTDS-01] Create AP Voucher");
+        UserPool.updateHolderLabel("free", "ignored: not held");   // no-op, must not invent a holder
+        assertFalse(UserPool.holdersByUsername().containsKey("free"));
+        UserPool.releaseSet1User(held);
+        assertTrue(UserPool.holdersByUsername().isEmpty());
+    }
+
+    @Test
     public void aTypeWithNoUsersSkipsInsteadOfHanging() {
         UserPool.initialize(List.of(user("ui1", UserType.UI)));
         assertFalse(UserPool.hasUsersOfType(UserType.PERF));

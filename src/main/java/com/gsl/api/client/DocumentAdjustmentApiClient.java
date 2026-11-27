@@ -64,6 +64,8 @@ public class DocumentAdjustmentApiClient extends ApiClient {
     /** {@code module} value (and path segment of the voucher list) for AR Voucher. */
     public static final String MODULE_AR = "arvoucher";
 
+    private static final com.fasterxml.jackson.databind.ObjectMapper PAGE_MAPPER = new com.fasterxml.jackson.databind.ObjectMapper();
+
     /**
      * GET {@code Finance/api/DocumentAdjustments/{apvoucher|arvoucher}} — every document with a pending balance for one sub-ledger
      * (the Select Document popup's list), paged until exhausted. Replaces the {@code v_pending_adj} document query.
@@ -81,10 +83,25 @@ public class DocumentAdjustmentApiClient extends ApiClient {
             params.put("start", (page - 1) * PENDING_PAGE_SIZE);
             params.put("limit", PENDING_PAGE_SIZE);
             Response response = getRaw(WebApiEndpoints.DocumentAdjustment.pending(module), params);
-            List<PendingDocument> items = response.jsonPath().getList("result.items", PendingDocument.class);
-            if (items == null || items.isEmpty()) break;
+            // One Jackson parse per page (a page body can be ~11 MB; two jsonPath() reads parsed it twice with the much slower Groovy slurper).
+            com.fasterxml.jackson.databind.JsonNode result;
+            try {
+                result = PAGE_MAPPER.readTree(response.getBody().asString()).path("result");
+            } catch (com.fasterxml.jackson.core.JsonProcessingException e) {
+                throw new IllegalStateException("Unreadable pending-documents response for " + module + " sub-ledger " + slCode + ": " + e.getOriginalMessage(), e);
+            }
+            com.fasterxml.jackson.databind.JsonNode itemsNode = result.path("items");
+            if (!itemsNode.isArray() || itemsNode.isEmpty()) break;
+            List<PendingDocument> items = new ArrayList<>(itemsNode.size());
+            for (com.fasterxml.jackson.databind.JsonNode n : itemsNode) {
+                try {
+                    items.add(PAGE_MAPPER.treeToValue(n, PendingDocument.class));
+                } catch (com.fasterxml.jackson.core.JsonProcessingException e) {
+                    throw new IllegalStateException("Unreadable pending document for " + module + " sub-ledger " + slCode + ": " + e.getOriginalMessage(), e);
+                }
+            }
             all.addAll(items);
-            Integer total = response.jsonPath().getInt("result.totalRecords");
+            Integer total = result.hasNonNull("totalRecords") ? result.get("totalRecords").asInt() : null;
             if (total == null || all.size() >= total || items.size() < PENDING_PAGE_SIZE) break;
             page++;
         }

@@ -19,6 +19,8 @@ public final class GeneralVoucherEditFixtureFactory {
     private static final BiPredicate<GeneralVoucherEditVariant.ScenarioType, String> SHOULD_RUN =
             (scenario, methodName) -> switch (methodName) {
                 case "editGeneralVoucherHeader" -> scenario == GeneralVoucherEditVariant.ScenarioType.HEADER_ONLY;
+                // Attachment test (AppFeature.ATTACHMENT): a header edit; DbGeneralVoucherEditDataSource keeps only the first matching variant.
+                case "editGeneralVoucherAttachment" -> scenario == GeneralVoucherEditVariant.ScenarioType.HEADER_ONLY;
                 case "editGeneralVoucherDetailLine" -> scenario == GeneralVoucherEditVariant.ScenarioType.DETAIL_LINE;
                 case "editGeneralVoucherPaymentInfo" -> scenario == GeneralVoucherEditVariant.ScenarioType.PAYMENT_INFO;
                 // Unknown method name — DbGeneralVoucherEditDataSource#load already throws its own

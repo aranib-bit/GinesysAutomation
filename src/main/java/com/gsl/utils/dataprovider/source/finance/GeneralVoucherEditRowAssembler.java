@@ -42,6 +42,19 @@ final class GeneralVoucherEditRowAssembler {
             String siteName, String cashBankName, List<ExpenseIncomeDetail> expenseIncomeRows, List<SiteAllocation> siteAllocations,
             DetailLineEditTarget editedDetailLine, PaymentInfoEditTarget paymentEditTarget,
             Function<VoucherEditDateVariant, LocalDate> editDateResolver, List<String> gatheringLog) {
+        return assemble(logTag, variant, vchcode, header, siteName, cashBankName, expenseIncomeRows, siteAllocations, editedDetailLine,
+                paymentEditTarget, editDateResolver, null, gatheringLog);
+    }
+
+    /**
+     * As above, with {@code dateVerdict}: the central edit rules' view of the chosen date (empty = accepted). When supplied it replaces
+     * the hard-coded cross-year / Cash-future expectations below; the API source passes null and keeps them.
+     */
+    static MergedFinanceGeneralVoucherData assemble(String logTag, GeneralVoucherEditVariant variant, long vchcode, EditHeader header,
+            String siteName, String cashBankName, List<ExpenseIncomeDetail> expenseIncomeRows, List<SiteAllocation> siteAllocations,
+            DetailLineEditTarget editedDetailLine, PaymentInfoEditTarget paymentEditTarget,
+            Function<VoucherEditDateVariant, LocalDate> editDateResolver,
+            Function<LocalDate, java.util.Optional<com.gsl.rules.edit.Verdict>> dateVerdict, List<String> gatheringLog) {
 
         // Scope fix: a DETAIL_LINE/PAYMENT_INFO scenario must edit ONLY its own target — the
         // header's date/reference/remarks stay exactly as they were before this Save. Generating a
@@ -117,12 +130,17 @@ final class GeneralVoucherEditRowAssembler {
             // accounting-year or post-dated-Cash grounds. See "Round 22" of the GV plan
             // (FIN-GV-EDIT-HEADER-04) — this was previously a single ambiguous FUTURE_DATE
             // variant with no Cash/Bank-type awareness at all.
-            expectedValidation = changeDate ? switch (dateVariant) {
-                case CROSS_YEAR_INVALID -> NegativeValidation.GV_EDIT_DATE_CROSSES_ACCOUNTING_YEAR;
-                case FUTURE_DATE -> variant.getRequiredCashBankType() == CashBankType.CASH
-                        ? NegativeValidation.GV_CASH_POST_DATED_NOT_ALLOWED : null;
-                default -> null;
-            } : null;
+            if (changeDate && dateVerdict != null) {
+                // Central rules (com.gsl.rules.edit.finance.VoucherEditRules): the verdict's code is the NegativeValidation constant name.
+                expectedValidation = dateVerdict.apply(newDate).map(v -> negativeValidationOf(v.code(), logTag, gatheringLog)).orElse(null);
+            } else {
+                expectedValidation = changeDate ? switch (dateVariant) {
+                    case CROSS_YEAR_INVALID -> NegativeValidation.GV_EDIT_DATE_CROSSES_ACCOUNTING_YEAR;
+                    case FUTURE_DATE -> variant.getRequiredCashBankType() == CashBankType.CASH
+                            ? NegativeValidation.GV_CASH_POST_DATED_NOT_ALLOWED : null;
+                    default -> null;
+                } : null;
+            }
 
             gatheringLog.add("  Header field scope=" + scope + " — date="
                     + (changeDate ? newDate + " (dateVariant=" + dateVariant
@@ -187,4 +205,14 @@ final class GeneralVoucherEditRowAssembler {
         return data;
     }
 
+
+    /** Maps a rule verdict code to its {@link NegativeValidation}; a code with no constant is logged and treated as "no expected rejection". */
+    private static NegativeValidation negativeValidationOf(String code, String logTag, List<String> gatheringLog) {
+        try {
+            return NegativeValidation.valueOf(code);
+        } catch (IllegalArgumentException e) {
+            gatheringLog.add("  " + logTag + " central rule '" + code + "' blocks the chosen date but has no NegativeValidation constant");
+            return null;
+        }
+    }
 }

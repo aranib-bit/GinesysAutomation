@@ -21,6 +21,18 @@ def pickDefaultProfile(jobName) {
     if (name.contains('AR-MANDATORY')) return 'ar-mandatory'
     if (name.contains('GV-MANDATORY')) return 'gv-mandatory'
     if (name.contains('AP-MANDATORY')) return 'ap-mandatory'
+    // Masters, one job each: SeleniumFramework-<Master>-Create (SUBLEDGER-MASTER-ALL runs every sub-ledger master).
+    // Order matters: the specific sub-ledger names are checked before the generic ones.
+    if (name.contains('SUBLEDGER-MASTER-ALL')) return 'subledger-master-all'
+    if (name.contains('SUBLEDGER-OTHER')) return 'subledger-other-create'
+    if (name.contains('SUBLEDGER-EMPLOYEE')) return 'subledger-employee-create'
+    if (name.contains('VENDOR-CREATE')) return 'vendor-create'
+    if (name.contains('CUSTOMER-CREATE')) return 'customer-create'
+    if (name.contains('CHANNEL-CREATE')) return 'channel-create'
+    // API / list-view suites.
+    if (name.contains('AR-API')) return 'ar-api'
+    if (name.contains('GV-API')) return 'gv-api'
+    if (name.contains('LIST-VERIFY')) return 'list-verify'
     return 'ap-mandatory' // safe fallback for any job not yet mapped
 }
 
@@ -41,7 +53,12 @@ def allowedProfiles() {
             'ar-regression-phase1', 'ar-regression-phase2', 'ar-regression-phase3',
             'ap-regression-phase1', 'ap-regression-phase2', 'ap-regression-phase3',
             'regression-generalvoucher-phase1', 'regression-generalvoucher-phase2', 'regression-generalvoucher-phase3',
-            'gv-edit-mandatory', 'ar-ui', 'ap-ui', 'gv-ui']
+            'gv-edit-mandatory', 'ar-ui', 'ap-ui', 'gv-ui',
+            // Masters: one job per master, like the voucher jobs (job-name -> profile in pickDefaultProfile).
+            'vendor-create', 'customer-create', 'channel-create',
+            'subledger-other-create', 'subledger-employee-create', 'subledger-master-all',
+            // API / list-view suites.
+            'ar-api', 'gv-api', 'list-verify']
 }
 
 // The environment / browser this run uses. Falls back to the dropdown defaults when the parameter is

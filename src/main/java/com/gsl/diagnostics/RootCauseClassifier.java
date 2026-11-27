@@ -31,6 +31,24 @@ public final class RootCauseClassifier {
         }
         String msg = in.message();
 
+        // 0 — a list column operation (filter by text/date/number/checkbox list) that could not be done: its typed
+        // reason is exact evidence, so it wins over any message pattern.
+        for (Throwable c = t; c != null; c = c.getCause()) {
+            if (c instanceof com.gsl.pages.pagecomponent.Finance.Operations.Common.columnfilter.ListOperationFailedException lof) {
+                var r = lof.result();
+                RootCauseCategory cat = switch (r.reason()) {
+                    case MASK_BLOCKING -> RootCauseCategory.EXTJS_MASK_BLOCKING;
+                    case POPUP_BLOCKING -> RootCauseCategory.UNEXPECTED_POPUP;
+                    case APP_ERROR_DIALOG -> RootCauseCategory.SERVER_ERROR;
+                    case CLICK_BLOCKED -> RootCauseCategory.CLICK_INTERCEPTED;
+                    default -> RootCauseCategory.LIST_OPERATION_FAILED;
+                };
+                return RootCause.of(cat, "List column operation failed (" + r.reason() + ") on [" + r.column() + "]: "
+                        + r.operation() + " — " + r.message() + "  | steps: " + String.join(" > ", r.trail()), "HIGH");
+            }
+            if (c.getCause() == c) break;
+        }
+
         // 0a–0b — PopupMonitor.diagnoseFailure() already confirmed these live, at the moment of
         // failure, by querying the DOM — not a message-pattern guess like the rules below. Always
         // wins over the heuristics further down.

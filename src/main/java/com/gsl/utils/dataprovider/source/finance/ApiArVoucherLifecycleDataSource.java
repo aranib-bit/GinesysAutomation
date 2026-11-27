@@ -54,6 +54,7 @@ public class ApiArVoucherLifecycleDataSource implements TestDataSource<MergedFin
         ArVoucherCreateResponse created = ArVoucherDataSetup.setupArVoucherForTest(
                 ar, 0, owner.siteCode(), owner.ouCode(), owner.empCode(), ApiVoucherSupport.DEFAULT_QTY, ApiVoucherSupport.DEFAULT_RATE);
         long vchcode = Long.parseLong(created.getVoucherCode());
+        com.gsl.database.DocumentReservationRegistry.tryReserve(String.valueOf(vchcode));   // as the DB sources claim theirs; released at test teardown
         String status = ar.fetchDocumentStatus(vchcode, owner.ouCode(), owner.empCode());
         BigDecimal amount = BigDecimal.valueOf((long) ApiVoucherSupport.DEFAULT_QTY * ApiVoucherSupport.DEFAULT_RATE);
 

@@ -117,7 +117,7 @@ public class GeneralVoucherDocumentInformation extends VoucherDocumentInformatio
     /** Matches {@link #getNetAmount()}'s raw text, e.g. {@code "22.00 Cr (Payment)"}: group 1 is
      *  the numeric amount, group 2 the Dr/Cr letter, group 3 the Payment/Receipt label. */
     private static final Pattern NET_AMOUNT_PATTERN =
-            Pattern.compile("((?:\\d{1,3}(?:,\\d{3})+|\\d+)\\.\\d{2})\\s*(Dr|Cr)\\s*\\((Payment|Receipt)\\)");
+            Pattern.compile("((?:\\d{1,3}(?:,\\d{3})+|\\d+)\\.\\d{2,4})\\s*(Dr|Cr)\\s*\\((Payment|Receipt)\\)");
 
     /** The Net Amount's numeric value, parsed from {@link #getNetAmount()} (which must already be
      *  rendered — see that method's Javadoc) — {@code null} only if the rendered text doesn't
